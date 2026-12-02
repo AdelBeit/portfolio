@@ -1,5 +1,5 @@
 # Portfolio
-
+ 
 This is made to showcase my technical abilities and creative capacity. It will house all my noteworthy projects as well as my contact info.
 
 This project was made possible with the following technologies:
