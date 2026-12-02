@@ -5,7 +5,7 @@ export const SESSION_SECONDS = 60 * 60 * 24 * 30;
 
 function signingSecret() {
   const secret = process.env.BOOKMARKS_SESSION_SECRET;
-  return secret && Buffer.byteLength(secret, "utf8") >= 32 ? secret : null;
+  return secret || null;
 }
 
 export function isConfigured() {
