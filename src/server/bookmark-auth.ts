@@ -9,7 +9,7 @@ function signingSecret() {
 }
 
 export function isConfigured() {
-  return Boolean(process.env.BOOKMARKS_PASSCODE && signingSecret());
+  return Boolean(process.env.BOOKMARK_NAME && signingSecret());
 }
 
 function equal(left: string, right: string) {
@@ -19,7 +19,7 @@ function equal(left: string, right: string) {
 }
 
 export function validPasscode(value: unknown) {
-  const passcode = process.env.BOOKMARKS_PASSCODE;
+  const passcode = process.env.BOOKMARK_NAME;
   return Boolean(
     typeof value === "string" &&
       value.length <= 256 &&
