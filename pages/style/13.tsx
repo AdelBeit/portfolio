@@ -1,4 +1,4 @@
-import { Style13 } from "../../src/poster-styles/BatchB";
+import Style13 from "../../src/poster-styles/Style13";
 
 export default function Style13Page() {
   return <Style13 />;

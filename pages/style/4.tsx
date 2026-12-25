@@ -1,5 +1,5 @@
-import { Style4 } from "../../src/poster-styles/BatchA";
+import { StyleFour } from "../../src/poster-styles/Style04";
 
-export default function Style4Page() {
-  return <Style4 />;
+export default function StyleFourPage() {
+  return <StyleFour />;
 }

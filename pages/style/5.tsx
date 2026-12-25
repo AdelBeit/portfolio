@@ -1,5 +1,5 @@
-import { Style5 } from "../../src/poster-styles/BatchA";
+import { StyleFive } from "../../src/poster-styles/Style05";
 
-export default function Style5Page() {
-  return <Style5 />;
+export default function StyleFivePage() {
+  return <StyleFive />;
 }

@@ -1,5 +1,5 @@
-import { Style11 } from "../../src/poster-styles/BatchB";
+import { Style11 } from "../../src/poster-styles/Style11";
 
-export default function Style11Page() {
+export default function StyleElevenPage() {
   return <Style11 />;
 }

@@ -1,5 +1,5 @@
-import { Style32 } from "../../src/poster-styles/BatchD";
+import { StyleThirtyTwo } from "../../src/poster-styles/Style32";
 
-export default function Style32Page() {
-  return <Style32 />;
+export default function StyleThirtyTwoPage() {
+  return <StyleThirtyTwo />;
 }

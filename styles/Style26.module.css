@@ -1,0 +1,1084 @@
+/* Style 26 — Industrial sci-fi. Opaque neutral-grey machine panels stepped
+   on shared edges over charcoal, one flat carrot-orange block, 45 degree
+   hatch / dot field as the only texture. Dead flat: no glow, grain, blur,
+   glass or shadow. */
+
+.page {
+  --charcoal: #222528;
+  --well: #1b1e21;
+  --panel-dark: #2e3236;
+  --panel-mid: #3d4247;
+  --panel-steel: #565d63;
+  --panel-pale: #d7d9d6;
+  --panel-fog: #b7bbb8;
+  --ink: #eceeed;
+  --muted: #c9cecb;
+  --dark-ink: #222528;
+  --dark-muted: #454b50;
+  --orange: #ff7d2e;
+  --orange-pale: #ffa25e;
+  --orange-ink: #241203;
+  --line: #5d646a;
+  --line-dark: #8f9591;
+  --display: "Chakra Petch", "Arial Narrow", Arial, sans-serif;
+  --mono: "IBM Plex Mono", "Courier New", monospace;
+
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(14px, 3vw, 36px) clamp(14px, 3.5vw, 44px) 56px;
+  background: var(--charcoal);
+  color: var(--ink);
+  font-family: var(--display);
+  overflow-x: clip;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+.page a {
+  color: inherit;
+}
+
+.page a:focus-visible {
+  outline: 3px solid var(--orange-pale);
+  outline-offset: 3px;
+}
+
+.page h1,
+.page h2,
+.page h3,
+.page h4,
+.page p,
+.page ol,
+.page ul,
+.page figure {
+  margin: 0;
+}
+
+/* ---------- Machine bar ---------- */
+
+.machineBar {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--line);
+  background: var(--panel-dark);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.barCell,
+.barCellStrong {
+  padding: 12px 16px;
+  border-right: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.barCellStrong {
+  background: var(--panel-pale);
+  color: var(--dark-ink);
+  font-weight: 600;
+}
+
+.barCell:last-child {
+  border-right: 0;
+}
+
+/* ---------- Hero assembly ---------- */
+
+.hero {
+  margin-top: 22px;
+}
+
+.codePanel {
+  background: var(--panel-pale);
+  color: var(--dark-ink);
+  padding: clamp(18px, 3vw, 34px) clamp(18px, 4vw, 48px) clamp(64px, 8vw, 104px);
+  clip-path: polygon(
+    38px 0,
+    100% 0,
+    100% calc(100% - 38px),
+    calc(100% - 38px) 100%,
+    0 100%,
+    0 38px
+  );
+}
+
+.codeLabel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dark-muted);
+}
+
+.squareMark {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  background: var(--orange);
+}
+
+.giantCode {
+  margin-top: 6px;
+  font-size: clamp(68px, 23.5vw, 330px);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.codeSlash {
+  color: #b84a08;
+}
+
+.codeFoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 2px solid var(--dark-ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dark-muted);
+}
+
+/* Stepped assembly breaking the code panel */
+.heroStep {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) 44px minmax(0, 0.98fr);
+  align-items: stretch;
+  margin: clamp(-72px, -6vw, -44px) clamp(0px, 4vw, 56px) 0;
+  position: relative;
+}
+
+.orangeBlock {
+  background: var(--orange);
+  color: var(--orange-ink);
+  padding: clamp(22px, 3.5vw, 42px);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 30px) 0,
+    100% 30px,
+    100% 100%,
+    30px 100%,
+    0 calc(100% - 30px)
+  );
+}
+
+.orangeRole {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.name {
+  margin-top: 12px;
+  font-size: clamp(36px, 4.6vw, 68px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+
+.name span {
+  display: block;
+}
+
+.intro {
+  margin-top: 18px;
+  max-width: 34ch;
+  font-size: clamp(17px, 1.6vw, 20px);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.hatchBand {
+  background-color: var(--panel-steel);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--charcoal) 0,
+    var(--charcoal) 2px,
+    transparent 2px,
+    transparent 10px
+  );
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.drawingPanel {
+  background-color: var(--panel-mid);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(236, 238, 237, 0.08) 0,
+    rgba(236, 238, 237, 0.08) 1px,
+    transparent 1px,
+    transparent 9px
+  );
+  border: 1px solid var(--line);
+  border-left: 0;
+  padding: clamp(18px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.machineSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.machineSvg path,
+.machineSvg rect,
+.machineSvg circle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.machineSvg .svgOrange {
+  stroke: var(--orange);
+  stroke-width: 4;
+}
+
+.drawingCaption {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* Adjoining hero panels */
+.heroPanels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr) minmax(0, 0.9fr);
+  margin-top: 22px;
+  border: 1px solid var(--line);
+}
+
+.summaryPanel,
+.recordPanel,
+.contactPanel {
+  padding: clamp(20px, 3vw, 34px);
+}
+
+.summaryPanel {
+  background: var(--panel-dark);
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.recordPanel {
+  background: var(--panel-fog);
+  color: var(--dark-ink);
+  border-left: 1px solid var(--line);
+}
+
+.contactPanel {
+  background: var(--panel-mid);
+  border-left: 1px solid var(--line);
+}
+
+.panelLabel {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.summaryPanel .panelLabel,
+.contactPanel .panelLabel {
+  color: var(--orange-pale);
+}
+
+.recordPanel .panelLabel,
+.logRecord .panelLabel {
+  color: var(--dark-muted);
+}
+
+.recordSchool {
+  font-size: clamp(21px, 2.2vw, 27px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.recordDegree {
+  margin-top: 8px;
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.recordMeta {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-dark);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--dark-muted);
+}
+
+/* Contact ports */
+.ports {
+  display: flex;
+  flex-direction: column;
+}
+
+.port {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 10px 4px;
+  border-top: 1px solid var(--line);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.port:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.portNo {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--orange-pale);
+}
+
+.port span:last-child {
+  margin-left: auto;
+}
+
+.port:hover {
+  background: var(--panel-pale);
+  color: var(--dark-ink);
+}
+
+.port:hover .portNo {
+  color: #b84a08;
+}
+
+/* ---------- Section rails ---------- */
+
+.register,
+.modules,
+.log,
+.inventory,
+.transmissions {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+.sectionRail {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--line);
+  background: var(--panel-dark);
+}
+
+.railNo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 58px;
+  background: var(--panel-pale);
+  color: var(--dark-ink);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.sectionRail h2 {
+  align-self: center;
+  padding: 14px 20px;
+  font-size: clamp(24px, 3.4vw, 40px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.railMeta {
+  align-self: center;
+  margin-left: auto;
+  padding: 14px 20px 14px 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* ---------- Parameter register ---------- */
+
+.parameterGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-top: 0;
+  background-color: var(--well);
+  background-image: radial-gradient(
+    rgba(236, 238, 237, 0.13) 1px,
+    transparent 1.5px
+  );
+  background-size: 14px 14px;
+}
+
+.parameterGrid li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 14px 16px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(34, 37, 40, 0.72);
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.parameterGrid li span {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--orange-pale);
+}
+
+/* ---------- Project modules ---------- */
+
+.module {
+  margin-top: 22px;
+  border: 1px solid var(--line);
+  background: var(--panel-dark);
+}
+
+.moduleAlt {
+  margin-left: clamp(0px, 5vw, 72px);
+  background: var(--panel-mid);
+}
+
+.module:not(.moduleAlt) {
+  margin-right: clamp(0px, 5vw, 72px);
+}
+
+.moduleRail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.moduleNo {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.moduleNo::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+  background: var(--orange);
+}
+
+.moduleBody {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+}
+
+.moduleAlt .moduleScreen {
+  order: 2;
+  border-left: 1px solid var(--line);
+  border-right: 0;
+}
+
+.moduleScreen {
+  border-right: 1px solid var(--line);
+  background-color: var(--well);
+  background-image: radial-gradient(
+    rgba(236, 238, 237, 0.11) 1px,
+    transparent 1.5px
+  );
+  background-size: 14px 14px;
+  padding: clamp(16px, 2.5vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.moduleScreen img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  border: 1px solid var(--line);
+  filter: grayscale(35%) contrast(1.03);
+}
+
+.diagramStrip {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.diagramStrip .diagramSvg {
+  max-height: 150px;
+}
+
+.moduleScreen figcaption {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.diagramSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.diagramSvg path,
+.diagramSvg rect,
+.diagramSvg circle,
+.diagramSvg ellipse {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.diagramSvg .svgOrangeFill {
+  fill: var(--orange);
+  stroke: var(--orange);
+}
+
+.diagramSvg .svgDashed {
+  stroke-dasharray: 7 7;
+  stroke: var(--muted);
+}
+
+.diagramSvg .svgText {
+  fill: var(--ink);
+  stroke: none;
+  font-family: var(--mono);
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.moduleCopy {
+  padding: clamp(20px, 3vw, 36px);
+}
+
+.moduleCopy h3 {
+  font-size: clamp(27px, 3.4vw, 42px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+.moduleCopy > p {
+  margin-top: 14px;
+  max-width: 62ch;
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.copyLabel {
+  margin-top: 24px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--orange-pale);
+}
+
+.stackCells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+}
+
+.stackCells li {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  background: var(--charcoal);
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.outputPorts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.outputPorts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 1px solid var(--panel-pale);
+  background: var(--panel-pale);
+  color: var(--dark-ink);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+}
+
+.outputPorts a:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--orange-ink);
+}
+
+/* ---------- Operator log ---------- */
+
+.logGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-top: 0;
+}
+
+.logEntry {
+  padding: clamp(20px, 3vw, 34px);
+  background: var(--panel-dark);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.logEntry:nth-child(2) {
+  background: var(--panel-mid);
+  border-right: 0;
+}
+
+.logEntry:nth-child(3) {
+  background-color: var(--panel-dark);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(236, 238, 237, 0.05) 0,
+    rgba(236, 238, 237, 0.05) 1px,
+    transparent 1px,
+    transparent 10px
+  );
+}
+
+.logHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--panel-pale);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.logHead span:last-child {
+  color: var(--orange-pale);
+  font-weight: 500;
+}
+
+.logEntry > p {
+  margin-top: 16px;
+  font-size: 16.5px;
+  line-height: 1.68;
+}
+
+.paraNo {
+  display: inline-block;
+  min-width: 44px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--orange-pale);
+}
+
+.logRecord {
+  padding: clamp(20px, 3vw, 34px);
+  background: var(--panel-fog);
+  color: var(--dark-ink);
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- System inventory ---------- */
+
+.inventoryGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-top: 0;
+  background: var(--panel-dark);
+}
+
+.inventoryGrid li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 15px 16px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  overflow-wrap: anywhere;
+}
+
+.inventoryGrid li span {
+  font-size: 11.5px;
+  color: var(--orange-pale);
+}
+
+/* ---------- Transmission log ---------- */
+
+.transmissionList {
+  list-style: none;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-top: 0;
+  background: var(--panel-dark);
+}
+
+.transmissionList li {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  align-items: stretch;
+  border-bottom: 1px solid var(--line);
+}
+
+.transmissionList li:last-child {
+  border-bottom: 0;
+}
+
+.txNo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 10px;
+  border-right: 1px solid var(--line);
+  background: var(--panel-mid);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--orange-pale);
+}
+
+.transmissionList a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 14px 20px;
+  font-size: clamp(17px, 2vw, 21px);
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.transmissionList a:hover {
+  background: var(--panel-pale);
+  color: var(--dark-ink);
+}
+
+/* ---------- Colophon ---------- */
+
+.colophon {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(20px, 4vw, 52px);
+  margin-top: clamp(40px, 6vw, 72px);
+  padding: clamp(22px, 3.5vw, 40px);
+  border: 1px solid var(--line);
+  background-color: var(--panel-dark);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(236, 238, 237, 0.045) 0,
+    rgba(236, 238, 237, 0.045) 1px,
+    transparent 1px,
+    transparent 10px
+  );
+}
+
+.colophonCode {
+  align-self: start;
+  padding: 14px 18px;
+  background: var(--panel-pale);
+  color: var(--dark-ink);
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1;
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+
+.colophonMain {
+  min-width: 0;
+}
+
+.colophon .panelLabel {
+  color: var(--orange-pale);
+}
+
+.colophonName {
+  font-size: clamp(22px, 2.8vw, 32px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.colophonMeta {
+  margin-top: 14px;
+  max-width: 56ch;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1020px) {
+  .heroPanels {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .summaryPanel {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .recordPanel {
+    border-left: 0;
+  }
+
+  .parameterGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .inventoryGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .colophon {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .colophon .ports {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 820px) {
+  .heroStep {
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: 0;
+  }
+
+  .hatchBand {
+    height: 28px;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
+
+  .drawingPanel {
+    border-left: 1px solid var(--line);
+    border-top: 0;
+  }
+
+  .moduleBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .moduleScreen,
+  .moduleAlt .moduleScreen {
+    order: 0;
+    border-right: 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .module,
+  .moduleAlt,
+  .module:not(.moduleAlt) {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .logGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .logEntry {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .barCell,
+  .barCellStrong {
+    padding: 10px 12px;
+  }
+
+  .codePanel {
+    padding-bottom: 76px;
+    clip-path: polygon(
+      24px 0,
+      100% 0,
+      100% calc(100% - 24px),
+      calc(100% - 24px) 100%,
+      0 100%,
+      0 24px
+    );
+  }
+
+  .giantCode {
+    font-size: clamp(62px, 22.5vw, 130px);
+  }
+
+  .heroStep {
+    margin-top: -52px;
+  }
+
+  .name {
+    font-size: clamp(34px, 10.5vw, 52px);
+  }
+
+  .heroPanels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .recordPanel {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .contactPanel {
+    border-left: 0;
+  }
+
+  .railNo {
+    width: 44px;
+    font-size: 21px;
+  }
+
+  .sectionRail h2 {
+    padding: 12px 14px;
+  }
+
+  .railMeta {
+    display: none;
+  }
+
+  .parameterGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .inventoryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .transmissionList li {
+    grid-template-columns: 78px minmax(0, 1fr);
+  }
+
+  .colophon {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .colophonCode {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 380px) {
+  .parameterGrid,
+  .inventoryGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .codeFoot {
+    gap: 6px 18px;
+  }
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .port,
+  .outputPorts a,
+  .transmissionList a {
+    transition: background-color 120ms linear, color 120ms linear;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after {
+    transition: none;
+    animation: none;
+  }
+}
