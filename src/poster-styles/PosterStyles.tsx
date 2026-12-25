@@ -7,7 +7,7 @@ import {
   PRODUCTS,
   TECHSTACK,
 } from "../data/portfolio.data";
-import { StylePager } from "./StylePager";
+import { FavoritesFooter, StylePager } from "./StylePager";
 import styles from "../../styles/PosterStyles.module.css";
 
 const contactLinks = [
@@ -253,6 +253,7 @@ export function StyleOne() {
           </p>
         </footer>
       </main>
+      <FavoritesFooter />
       <StylePager currentStyle={1} variant="utilitarian" />
     </>
   );
@@ -406,6 +407,7 @@ export function StyleTwo() {
           </div>
         </footer>
       </main>
+      <FavoritesFooter />
       <StylePager currentStyle={2} variant="supergraphics" />
     </>
   );

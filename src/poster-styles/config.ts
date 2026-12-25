@@ -1,1 +1,1 @@
-export const TOTAL_STYLES = 2;
+export const TOTAL_STYLES = 34;
