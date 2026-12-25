@@ -865,4 +865,4 @@ export function StyleFiveArchive() {
   );
 }
 
-export default StyleFive;
+export default StyleFiveArchive;
