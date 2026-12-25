@@ -1,0 +1,822 @@
+/* Style 16, Torn paper portrait, Path A.
+   One off-white sheet, one black-and-white print, one ink.
+   Tokens are the look's own numbers: paper #ECEDE8, black #0B0C0A,
+   ultramarine #0E11B8, reversed type #F2F1ED. The grey core shows on
+   one long edge of a torn piece only, its width swinging; the other
+   edge shows no white, only a contact shadow that darkens what is
+   below it and is clear again within about 1% of the sheet's width.
+   No border, no keyline, no soft drop shadow: paper lies flat. */
+
+.sheet {
+  --paper: #ecede8;
+  --paper-deep: #e2e3dd;
+  --black: #0b0c0a;
+  --ink-soft: #3f4340;
+  --ultramarine: #0e11b8;
+  --core: #a9aaa2;
+  --core-lip: #e6e6de;
+  --margin: clamp(1rem, 4vw, 4rem);
+  --serif: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, serif;
+  --grotesk: "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+  min-height: 100vh;
+  overflow-x: clip;
+  background:
+    radial-gradient(rgba(11, 12, 10, 0.05) 1px, transparent 1.4px),
+    linear-gradient(172deg, #f0f1ec, var(--paper) 38%, #e7e8e1);
+  background-size: 9px 9px, auto;
+  color: var(--black);
+  font-family: var(--grotesk);
+  -webkit-font-smoothing: antialiased;
+  isolation: isolate;
+}
+
+.sheet a:focus-visible {
+  outline: 3px solid var(--ultramarine);
+  outline-offset: 3px;
+}
+
+.sheet ::selection {
+  background: var(--ultramarine);
+  color: #f2f1ed;
+}
+
+/* The poster */
+
+.hero {
+  padding: clamp(1rem, 2.5vw, 2rem) var(--margin) 0;
+}
+
+.heroTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-stretch: 87.5%;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.heroTop p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.heroTop span {
+  display: block;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.cornerRight {
+  text-align: right;
+}
+
+/* Paint order, bottom to top: the base print, the title's first line,
+   the eye strip over its feet, the title's second line over the chin,
+   the caption on calm paper. Nothing blends; every layer is opaque. */
+.portrait {
+  position: relative;
+  height: clamp(560px, 62vw, 940px);
+  margin: 0 calc(var(--margin) * -1);
+  overflow: hidden;
+}
+
+.basePrint {
+  position: absolute;
+  z-index: 0;
+  top: -3%;
+  right: -1vw;
+  width: min(68vw, 820px);
+  aspect-ratio: 900 / 1100;
+}
+
+.faceSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--serif);
+  color: var(--ultramarine);
+  text-transform: uppercase;
+}
+
+.nameFirst {
+  position: absolute;
+  z-index: 1;
+  top: 23%;
+  left: var(--margin);
+  font-size: clamp(4.6rem, 16vw, 15rem);
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.012em;
+}
+
+.nameLast {
+  position: absolute;
+  z-index: 4;
+  top: 63%;
+  left: calc(var(--margin) + 0.4vw);
+  font-size: clamp(2.7rem, 9.2vw, 8.8rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+}
+
+/* The break. The strip runs off both sides of the sheet, rises toward
+   the left, and is turned against the base print. Its top edge is
+   torn with the core showing; its bottom edge is bare. */
+.eyeStrip {
+  position: absolute;
+  z-index: 3;
+  top: 37%;
+  left: -4vw;
+  width: 108vw;
+  height: clamp(128px, 15.5vw, 226px);
+  transform: rotate(-3.2deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+.stripPrint {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    0% 9%, 6% 4%, 13% 8%, 21% 2.5%, 29% 7%, 37% 3%, 46% 8.5%,
+    54% 2%, 62% 6.5%, 70% 3.5%, 78% 8%, 86% 3%, 93% 7%, 100% 4%,
+    100% 94%, 93% 98.5%, 85% 93%, 77% 97%, 68% 92.5%, 59% 96.5%,
+    50% 93%, 41% 97.5%, 32% 92%, 24% 96%, 15% 93.5%, 7% 97%, 0% 93%
+  );
+}
+
+/* The core: grey fibrous paper brightening to a lip a shade under
+   white, behind the strip and lifted so only the top edge shows, its
+   width swinging from almost nothing to twice its mean along the
+   tear. No core on the bottom edge, none on the ends. */
+.stripCore {
+  position: absolute;
+  inset: 0;
+  transform: translateY(-9px);
+  background: linear-gradient(180deg, var(--core-lip), var(--core) 78%);
+  clip-path: polygon(
+    0% 12%, 5% 3%, 11% 10%, 18% 1%, 26% 9%, 34% 4%, 42% 11%,
+    50% 0.5%, 58% 8%, 66% 2%, 74% 10.5%, 82% 3.5%, 90% 9%,
+    96% 2.5%, 100% 7%, 100% 94%, 0% 94%
+  );
+}
+
+/* The contact shadow: what is below the strip darkens at its lower
+   edge and is clear again within a short fall. Not a drop shadow. */
+.stripShadow {
+  position: absolute;
+  right: 1%;
+  bottom: -16px;
+  left: 1%;
+  height: 18px;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 12, 10, 0.34),
+    rgba(11, 12, 10, 0.12) 45%,
+    rgba(11, 12, 10, 0)
+  );
+}
+
+.caption {
+  position: absolute;
+  z-index: 4;
+  bottom: 1.2rem;
+  left: var(--margin);
+  width: min(36ch, 72vw);
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.heroFoot {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3rem, 7vw, 6rem);
+  border-top: 2px solid var(--black);
+}
+
+.intro {
+  max-width: 22ch;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 3.6vw, 3.4rem);
+  font-weight: 520;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.intro em {
+  color: var(--ultramarine);
+  font-style: italic;
+  font-weight: 800;
+}
+
+.extras {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  margin-top: 2rem;
+}
+
+.contacts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--black);
+  font-size: 0.86rem;
+  font-weight: 700;
+  font-stretch: 87.5%;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-bottom: 3px solid var(--ultramarine);
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contacts a:hover,
+  .projectLinks a:hover {
+    color: var(--ultramarine);
+  }
+
+  .blogPost h3 a:hover {
+    color: var(--ultramarine);
+  }
+}
+
+.contacts a:active,
+.projectLinks a:active {
+  transform: scale(0.97);
+}
+
+/* The keywords as a film's credits: condensed capitals, one weight,
+   one narrow column, centred at the foot of the poster. */
+.credits {
+  padding: 0 0 clamp(3.5rem, 8vw, 7rem);
+  text-align: center;
+}
+
+.creditsHead {
+  margin: 0 0 1.6rem;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 520;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+.creditsList {
+  width: min(780px, 100%);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-weight: 600;
+  font-stretch: 62%;
+  letter-spacing: 0.04em;
+  line-height: 1.55;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  text-wrap: balance;
+}
+
+.creditsList li {
+  display: inline;
+}
+
+.creditsList li:not(:last-child)::after {
+  content: " \00b7  ";
+  color: var(--ultramarine);
+}
+
+/* Below the poster: the same sheet, calmer */
+
+.section {
+  padding: clamp(3.5rem, 8vw, 7rem) var(--margin);
+  border-top: 2px solid var(--black);
+}
+
+.sectionHead {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) minmax(0, 2fr);
+  align-items: baseline;
+  gap: 1.5rem 3rem;
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+
+.sectionLabel {
+  margin: 0;
+  color: var(--ultramarine);
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-stretch: 87.5%;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.sectionHead h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 5vw, 4.6rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.sectionHead h2 em {
+  font-weight: 520;
+  font-style: italic;
+}
+
+.sectionCount {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  font-weight: 600;
+  font-stretch: 87.5%;
+  letter-spacing: 0.1em;
+  text-align: right;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Projects: each print torn along its top edge only, core above,
+   contact shadow below, laid at a slight turn that varies. The text
+   stands on calm paper beside it. No frames, no cards. */
+.projects {
+  display: grid;
+  gap: clamp(4rem, 9vw, 8rem);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: start;
+}
+
+.projectAlt {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.projectAlt .projectFigure {
+  order: 2;
+}
+
+.projectAlt .projectBody {
+  order: 1;
+  padding-left: clamp(0rem, 4vw, 4rem);
+}
+
+.projectFigure {
+  margin: 0;
+}
+
+.projectFigure figcaption {
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.tornPiece {
+  position: relative;
+}
+
+.tilt1 {
+  transform: rotate(-1.1deg);
+}
+
+.tilt2 {
+  transform: rotate(0.8deg);
+}
+
+.tilt3 {
+  transform: rotate(-0.5deg);
+}
+
+.piecePrint {
+  position: relative;
+  aspect-ratio: 640 / 420;
+  overflow: hidden;
+  background: var(--paper-deep);
+  clip-path: polygon(
+    0% 3.2%, 9% 1%, 19% 2.8%, 30% 0.4%, 42% 2.4%, 54% 0.8%,
+    66% 3%, 77% 1.2%, 88% 2.6%, 100% 0.6%, 100% 100%, 0% 100%
+  );
+}
+
+.pieceCore {
+  position: absolute;
+  inset: 0;
+  transform: translateY(-7px);
+  background: linear-gradient(180deg, var(--core-lip), var(--core) 80%);
+  clip-path: polygon(
+    0% 4.5%, 8% 0.5%, 17% 3.8%, 27% 0%, 38% 3.4%, 49% 0.8%,
+    60% 4.2%, 71% 0.4%, 82% 3.6%, 92% 0.6%, 100% 3%, 100% 100%, 0% 100%
+  );
+}
+
+.pieceShadow {
+  position: absolute;
+  right: 0.5%;
+  bottom: -14px;
+  left: 0.5%;
+  height: 16px;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 12, 10, 0.3),
+    rgba(11, 12, 10, 0.1) 45%,
+    rgba(11, 12, 10, 0)
+  );
+}
+
+.projectImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.12) brightness(1.06);
+  outline: 1px solid rgba(11, 12, 10, 0.1);
+  outline-offset: -1px;
+}
+
+.pieceSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pieceNumber {
+  fill: var(--black);
+  font-family: var(--serif);
+  font-size: 250px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.projectIndex {
+  margin: 0 0 0.9rem;
+  color: var(--ultramarine);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-stretch: 62%;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+}
+
+.projectBody h3 {
+  margin: 0 0 1.1rem;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.6vw, 3.3rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.projectText {
+  max-width: 56ch;
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin: 1.4rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid rgba(11, 12, 10, 0.28);
+  list-style: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-stretch: 62%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.projectLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  margin-top: 1.2rem;
+}
+
+.projectLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--black);
+  font-size: 0.88rem;
+  font-weight: 800;
+  font-stretch: 87.5%;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-bottom: 3px solid var(--ultramarine);
+  transition: color 150ms ease;
+}
+
+/* About: three printings of the same person, staggered, the middle
+   one dropped and set in the ink's column. */
+.aboutGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.aboutPassage h3 {
+  margin: 0 0 1.2rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 2px solid var(--black);
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-stretch: 87.5%;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.aboutMiddle {
+  margin-top: clamp(2rem, 6vw, 5.5rem);
+}
+
+.aboutMiddle h3 {
+  color: var(--ultramarine);
+  border-bottom-color: var(--ultramarine);
+}
+
+.aboutPassage p {
+  margin: 0 0 1.05rem;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.68;
+  text-wrap: pretty;
+}
+
+.aboutPassage .aboutLead {
+  color: var(--black);
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  font-weight: 520;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+
+.education {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) minmax(0, 2fr);
+  align-items: baseline;
+  gap: 1rem 3rem;
+  margin-top: clamp(3rem, 7vw, 6rem);
+  padding-top: 1.6rem;
+  border-top: 2px solid var(--black);
+}
+
+.educationTitle {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 3.2vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.educationDegree {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-stretch: 87.5%;
+  letter-spacing: 0.08em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+/* The stack, credited like the keywords: condensed capitals, numbered,
+   in columns that step down rather than shrink. */
+.toolCredits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.02rem;
+  font-weight: 600;
+  font-stretch: 62%;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.toolCredits li {
+  display: flex;
+  gap: 0.8rem;
+  align-items: baseline;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(11, 12, 10, 0.18);
+}
+
+.toolCredits span {
+  color: var(--ultramarine);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* Writing: large serif lines, the ink only on hover. */
+.blogList {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.blogPost {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 9fr);
+  gap: 1.5rem 3rem;
+  align-items: baseline;
+}
+
+.blogPost h3 {
+  max-width: 26ch;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 4vw, 3.6rem);
+  font-weight: 520;
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.blogPost h3 a {
+  color: var(--black);
+  text-decoration: none;
+  border-bottom: 0.06em solid var(--ultramarine);
+  transition: color 150ms ease;
+}
+
+/* Colophon, with clearance for the fixed pager. */
+.colophon {
+  padding: clamp(3.5rem, 8vw, 6rem) var(--margin) 9.5rem;
+  border-top: 2px solid var(--black);
+}
+
+.colophonName {
+  margin: 0;
+  color: var(--ultramarine);
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 7vw, 6.5rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+.colophonRole {
+  max-width: 52ch;
+  margin: 1.2rem 0 0;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+/* Smaller sheets, recomposed, not shrunk */
+
+@media (max-width: 900px) {
+  .aboutGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aboutMiddle {
+    margin-top: 0;
+  }
+
+  .toolCredits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sectionHead,
+  .education {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sectionCount,
+  .educationDegree {
+    text-align: left;
+  }
+}
+
+@media (max-width: 720px) {
+  .portrait {
+    height: clamp(560px, 148vw, 680px);
+  }
+
+  .basePrint {
+    top: -2%;
+    right: -30vw;
+    width: 128vw;
+  }
+
+  .nameFirst {
+    top: 24%;
+    font-size: 21vw;
+  }
+
+  .eyeStrip {
+    top: 32.5%;
+    height: 36vw;
+    transform: rotate(-3.6deg);
+  }
+
+  .nameLast {
+    top: 63%;
+    font-size: 11vw;
+  }
+
+  .caption {
+    bottom: 0.8rem;
+    width: min(34ch, 84vw);
+    font-size: 0.82rem;
+  }
+
+  .heroFoot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project,
+  .projectAlt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projectAlt .projectFigure {
+    order: 0;
+  }
+
+  .projectAlt .projectBody {
+    order: 1;
+    padding-left: 0;
+  }
+
+  .toolCredits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .blogPost {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .heroTop {
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+  }
+
+  .toolCredits {
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contacts a,
+  .projectLinks a,
+  .blogPost h3 a {
+    transition: none;
+  }
+
+  .contacts a:active,
+  .projectLinks a:active {
+    transform: none;
+  }
+}

@@ -1,0 +1,623 @@
+/* Style 25, Fragmented photography, Path A.
+   One flat ink at a time: white on the deep sky and the field,
+   slate on the pale horizon ground. No card, frame, shadow or
+   rounded corner anywhere; the pieces themselves are the only
+   rectangles, and the type sits apart from them. */
+
+.page {
+  --sky-deep: #2e6882;
+  --sky: #6fa7ba;
+  --sky-pale: #d7e6e2;
+  --horizon: #eef3f0;
+  --field: #47643a;
+  --field-deep: #3c5731;
+  --ink: #1b3c49;
+  --ink-soft: #33565f;
+  --white: #f7fbfa;
+  --white-soft: #edf3f3;
+  --barn: #9c4636;
+  box-sizing: border-box;
+  margin: 0;
+  background: var(--horizon);
+  color: var(--ink);
+  font-family: "Outfit", "Century Gothic", Futura, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+.page a {
+  color: inherit;
+}
+.page a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.page h2,
+.page h3 {
+  text-wrap: balance;
+}
+.page p {
+  text-wrap: pretty;
+}
+
+.caps {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  line-height: 1.9;
+}
+
+/* The opening sheet: untouched sky, subject right of centre,
+   label apart at the left, catalogue column top right. */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  background: linear-gradient(180deg, var(--sky-deep) 0%, var(--sky) 52%, #b7d4d8 80%, var(--field) 100%);
+  color: var(--white);
+  overflow: hidden;
+}
+.heroArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.label {
+  position: absolute;
+  top: 4.2vw;
+  left: 4.4vw;
+  width: min(31vw, 30rem);
+  text-shadow: 0 0 0.6px rgba(247, 251, 250, 0.65);
+}
+.name {
+  margin: 0;
+  font-family: "Noto Serif Display", Didot, "Bodoni MT", serif;
+  font-weight: 400;
+  font-stretch: 68%;
+  font-size: clamp(3.2rem, 5.6vw, 6.2rem);
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.name span {
+  display: block;
+}
+.subtitle {
+  margin: clamp(1.4rem, 2.6vw, 2.4rem) 0 0;
+  font-size: clamp(0.85rem, 1.05vw, 1rem);
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  line-height: 2.1;
+  color: var(--white-soft);
+}
+.rule {
+  display: block;
+  width: clamp(2.2rem, 3vw, 3.4rem);
+  height: 3px;
+  margin: clamp(1.1rem, 2vw, 1.8rem) 0;
+  background: var(--white);
+}
+.nouns {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  line-height: 2.2;
+  color: var(--white-soft);
+}
+.catalogue {
+  position: absolute;
+  top: 4.2vw;
+  right: 4.7vw;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  line-height: 2.2;
+  color: var(--white-soft);
+  text-shadow: 0 0 0.6px rgba(247, 251, 250, 0.65);
+}
+.catalogue p {
+  margin: 0;
+}
+.footLines {
+  position: absolute;
+  left: 4.4vw;
+  bottom: 3.4vw;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  line-height: 2.2;
+  color: var(--white);
+}
+.footLines p {
+  margin: 0;
+}
+
+/* The label continued, on the pale horizon ground. */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(2.5rem, 7vw, 7rem);
+  padding: clamp(4rem, 8vw, 7.5rem) clamp(1.25rem, 6vw, 6rem);
+  background: linear-gradient(180deg, var(--sky-pale), var(--horizon) 55%);
+}
+.intro h2,
+.work h2,
+.about h2,
+.stack h2,
+.writing h2 {
+  margin: 0.6rem 0 1.2rem;
+  font-family: "Noto Serif Display", Didot, "Bodoni MT", serif;
+  font-weight: 450;
+  font-stretch: 82%;
+  font-size: clamp(2.4rem, 4.6vw, 4.2rem);
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+}
+.introText {
+  min-width: 0;
+}
+.introLead {
+  margin: 0 0 1.6rem;
+  max-width: 34ch;
+  font-family: "Noto Serif Display", Didot, "Bodoni MT", serif;
+  font-weight: 450;
+  font-stretch: 88%;
+  font-size: clamp(1.45rem, 2.4vw, 2.05rem);
+  line-height: 1.4;
+}
+.keywords {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 2.3;
+  color: var(--ink-soft);
+}
+.slash {
+  color: var(--barn);
+  font-weight: 600;
+}
+.contacts {
+  align-self: start;
+  margin-top: clamp(0rem, 4vw, 3.5rem);
+}
+.contacts .caps {
+  margin-bottom: 0.8rem;
+}
+.contacts a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.55rem 0.15rem;
+  border-top: 1px solid rgba(27, 60, 73, 0.35);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+.contacts a:last-child {
+  border-bottom: 1px solid rgba(27, 60, 73, 0.35);
+}
+.contacts a:active {
+  transform: scale(0.99);
+}
+
+/* The work: each picture cut into pieces over sky, text apart. */
+.work {
+  padding: clamp(4rem, 8vw, 7.5rem) clamp(1.25rem, 6vw, 6rem);
+  background: var(--horizon);
+}
+.sectionHead {
+  max-width: 40rem;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+.entries {
+  display: grid;
+  gap: clamp(4.5rem, 9vw, 8rem);
+}
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+.entryShift {
+  margin-left: clamp(0rem, 6vw, 6rem);
+}
+.entryShiftFar {
+  margin-left: clamp(0rem, 12vw, 12rem);
+}
+.picture {
+  margin: 0;
+}
+.picture figcaption {
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1.9;
+  color: var(--ink-soft);
+}
+.thumbField {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(180deg, #7fb0c0, #c4dbda);
+  overflow: hidden;
+}
+.thumbPiece {
+  position: absolute;
+  overflow: hidden;
+  outline: 1px solid rgba(27, 60, 73, 0.14);
+  outline-offset: -1px;
+}
+.thumbPiece img {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+  filter: saturate(0.86) contrast(1.02);
+}
+.thumbWhole {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.miniArt {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #8fb8c4;
+}
+.entryText {
+  max-width: 38rem;
+}
+.entryText h3 {
+  margin: 0.5rem 0 1rem;
+  font-family: "Noto Serif Display", Didot, "Bodoni MT", serif;
+  font-weight: 500;
+  font-stretch: 84%;
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1.1;
+}
+.entryText p {
+  margin: 0 0 1.1rem;
+  max-width: 62ch;
+}
+.stackLine {
+  border-top: 1px solid rgba(27, 60, 73, 0.35);
+  padding-top: 1rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+.stackLine .caps {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+}
+.entryLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.8rem;
+  margin-top: 1.2rem;
+}
+.entryLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  transition: color 150ms ease;
+}
+.entryLinks a:active {
+  transform: scale(0.97);
+}
+
+/* About, on the field. */
+.about {
+  padding: clamp(4rem, 8vw, 7.5rem) clamp(1.25rem, 6vw, 6rem);
+  background: linear-gradient(180deg, #55744a, var(--field) 30%, var(--field-deep));
+  color: var(--white);
+}
+.aboutColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 5fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+.aboutDrop {
+  margin-top: clamp(0rem, 4vw, 3.5rem);
+}
+.aboutDropFar {
+  margin-top: clamp(0rem, 2vw, 1.75rem);
+}
+.aboutColumn {
+  min-width: 0;
+}
+.aboutColumn p {
+  margin: 0 0 1.2rem;
+  max-width: 58ch;
+  color: var(--white-soft);
+}
+.extras {
+  margin: clamp(3rem, 6vw, 5rem) 0 0;
+  max-width: 30ch;
+  font-family: "Noto Serif Display", Didot, "Bodoni MT", serif;
+  font-weight: 450;
+  font-stretch: 88%;
+  font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+  line-height: 1.45;
+}
+.education {
+  display: grid;
+  gap: 0.3rem;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  max-width: 28rem;
+  border-top: 2px solid var(--white);
+  padding-top: 1.2rem;
+}
+.education strong {
+  font-family: "Noto Serif Display", Didot, "Bodoni MT", serif;
+  font-weight: 500;
+  font-stretch: 84%;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+/* The stack, as catalogue lines with slivers. */
+.stack {
+  padding: clamp(4rem, 8vw, 7.5rem) clamp(1.25rem, 6vw, 6rem);
+  background: var(--horizon);
+}
+.stackList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+}
+.stackList li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 52px;
+  padding: 0.7rem 0.1rem;
+  border-bottom: 1px solid rgba(27, 60, 73, 0.28);
+}
+.stackSliver {
+  flex: 0 0 auto;
+  width: 4px;
+  height: 30px;
+  background: var(--sky);
+}
+.stackList li:nth-child(3n) .stackSliver {
+  width: 8px;
+  background: var(--barn);
+}
+.stackList li:nth-child(4n) .stackSliver {
+  height: 18px;
+}
+.stackList li:nth-child(5n) .stackSliver {
+  width: 2px;
+  height: 38px;
+  background: var(--field);
+}
+.stackList strong {
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+.stackCount {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+/* Writing, back in the sky. */
+.writing {
+  padding: clamp(4rem, 8vw, 7.5rem) clamp(1.25rem, 6vw, 6rem);
+  background: linear-gradient(180deg, #35708c, var(--sky-deep));
+  color: var(--white);
+}
+.noteList {
+  display: grid;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  border-top: 1px solid rgba(247, 251, 250, 0.55);
+}
+.noteList a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.5rem;
+  gap: 1.5rem;
+  align-items: center;
+  min-height: 76px;
+  padding: 1.4rem 0.2rem;
+  border-bottom: 1px solid rgba(247, 251, 250, 0.55);
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+.noteList strong {
+  font-family: "Noto Serif Display", Didot, "Bodoni MT", serif;
+  font-weight: 500;
+  font-stretch: 86%;
+  font-size: clamp(1.45rem, 3vw, 2.4rem);
+  line-height: 1.3;
+  max-width: 34ch;
+}
+.noteList a span {
+  font-size: 1.4rem;
+  text-align: right;
+}
+.noteList a:active {
+  background-color: rgba(247, 251, 250, 0.14);
+}
+
+/* Colophon, with clearance for the pager and favorites footer. */
+.colophon {
+  padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 6vw, 6rem) 9rem;
+  background: var(--horizon);
+}
+.colophon p {
+  margin: 0 0 0.6rem;
+  max-width: 44rem;
+}
+.colophonName {
+  font-family: "Noto Serif Display", Didot, "Bodoni MT", serif;
+  font-weight: 500;
+  font-stretch: 84%;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  line-height: 1.25;
+}
+.colophon nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.8rem;
+  margin-top: 1.4rem;
+}
+.colophon nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+  transition: color 150ms ease;
+}
+.colophon nav a:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contacts a:hover {
+    background-color: rgba(111, 167, 186, 0.18);
+    color: var(--sky-deep);
+  }
+  .entryLinks a:hover,
+  .colophon nav a:hover {
+    color: var(--barn);
+  }
+  .noteList a:hover {
+    background-color: rgba(247, 251, 250, 0.12);
+  }
+}
+
+@media (max-width: 1080px) {
+  .entryShift,
+  .entryShiftFar {
+    margin-left: 0;
+  }
+  .aboutColumns {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stackList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .hero {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, var(--sky-deep), #2a617c);
+  }
+  .heroArt {
+    position: relative;
+    inset: auto;
+    order: 1;
+    width: 175%;
+    margin-left: -38%;
+    height: 56svh;
+    min-height: 22rem;
+  }
+  .label {
+    position: relative;
+    top: auto;
+    left: auto;
+    order: 2;
+    width: auto;
+    padding: 2.2rem 1.25rem 3rem;
+  }
+  .name {
+    font-size: clamp(2.9rem, 13.5vw, 4.4rem);
+  }
+  .catalogue,
+  .footLines,
+  .nouns {
+    display: none;
+  }
+  .intro,
+  .entry {
+    grid-template-columns: 1fr;
+  }
+  .contacts {
+    margin-top: 0;
+  }
+  .aboutColumns {
+    grid-template-columns: 1fr;
+  }
+  .aboutDrop,
+  .aboutDropFar {
+    margin-top: 0;
+  }
+  .colophon {
+    padding-bottom: 12rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .stackList {
+    grid-template-columns: 1fr;
+  }
+  .subtitle {
+    letter-spacing: 0.2em;
+  }
+  .keywords {
+    letter-spacing: 0.1em;
+    line-height: 2.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after {
+    transition: none !important;
+  }
+  .contacts a:active,
+  .entryLinks a:active,
+  .colophon nav a:active {
+    transform: none;
+  }
+}

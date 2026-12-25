@@ -1,0 +1,1004 @@
+/* Style 33 — Museum archive placard.
+   A gallery wall: title wall, picture rail, framed objects with white
+   placards set low beside them, catalogue essay panel, collection
+   register, reading-room slips. */
+
+.page {
+  --wall: #e7e0d2;
+  --wall-deep: #ddd2bd;
+  --matte: #f6f1e6;
+  --placard: #fdfbf5;
+  --ink: #2b2721;
+  --ink-soft: #4d463a;
+  --ink-faint: #655c4c;
+  --bronze: #7a5a24;
+  --bronze-bright: #a97e35;
+  --panel: #26302a;
+  --panel-deep: #1d2620;
+  --cream: #f2ecdd;
+  --cream-soft: #d8d0ba;
+  --rule: rgba(43, 39, 33, 0.28);
+  --rule-soft: rgba(43, 39, 33, 0.16);
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Libre Franklin", Helvetica, Arial, sans-serif;
+
+  position: relative;
+  overflow-x: clip;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 239px,
+      rgba(43, 39, 33, 0.07) 239px,
+      rgba(43, 39, 33, 0.07) 240px
+    ),
+    linear-gradient(180deg, #ece4d4 0%, var(--wall) 22%, #e2d8c4 78%, var(--wall-deep) 100%);
+  color: var(--ink);
+  font-family: var(--sans);
+  padding-bottom: 7.5rem;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+.page a {
+  color: inherit;
+}
+
+.page a:focus-visible {
+  outline: 3px solid var(--bronze);
+  outline-offset: 3px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Title wall ---------- */
+
+.titleWall {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+  margin: clamp(0.75rem, 2.5vw, 2rem);
+  padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4.5rem)
+    clamp(2.5rem, 6vw, 4.5rem);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 34%),
+    linear-gradient(160deg, #2e3a31 0%, var(--panel) 46%, var(--panel-deep) 100%);
+  color: var(--cream);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35),
+    0 24px 48px -24px rgba(43, 39, 33, 0.55);
+}
+
+.titleWall::before {
+  /* picture rail across the title wall */
+  content: "";
+  position: absolute;
+  top: 1.1rem;
+  left: clamp(1.25rem, 5vw, 4.5rem);
+  right: clamp(1.25rem, 5vw, 4.5rem);
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--bronze-bright) 12%,
+    var(--bronze-bright) 88%,
+    transparent
+  );
+  opacity: 0.75;
+}
+
+.titleWallInner {
+  min-width: 0;
+}
+
+.wallEyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 0 0 clamp(1.75rem, 4vw, 3rem);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+
+.titleName {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2.9rem, 9.5vw, 8.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+
+.titleName span {
+  display: block;
+}
+
+.titleName span:last-child {
+  font-style: italic;
+  font-weight: 400;
+  margin-left: clamp(0rem, 6vw, 5.5rem);
+}
+
+.titleRole {
+  margin: clamp(1.25rem, 3vw, 2rem) 0 0;
+  font-size: clamp(0.85rem, 1.6vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+
+.titleRole::after {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 2px;
+  margin-top: 1.1rem;
+  background: var(--bronze-bright);
+}
+
+.wallText {
+  max-width: 34rem;
+  margin: 1.4rem 0 0;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  line-height: 1.45;
+}
+
+.wallText em {
+  color: #e9d9ae;
+}
+
+.wallTextSmall {
+  max-width: 38rem;
+  margin: 1.1rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--cream-soft);
+}
+
+/* ---------- Placards (shared) ---------- */
+
+.artistPlacard,
+.placard,
+.fileCard,
+.colophonPlacard {
+  background:
+    linear-gradient(180deg, #fffefa, var(--placard) 30%, #f7f2e4);
+  color: var(--ink);
+  border: 1px solid rgba(43, 39, 33, 0.14);
+  box-shadow:
+    0 1px 2px rgba(43, 39, 33, 0.18),
+    0 18px 34px -22px rgba(43, 39, 33, 0.55);
+}
+
+.artistPlacard {
+  padding: 1.6rem 1.6rem 1.2rem;
+}
+
+.placardKicker {
+  margin: 0 0 0.9rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.artistName {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.artistRole {
+  margin: 0.3rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+}
+
+.recordList {
+  margin: 1.2rem 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.recordList > div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.recordList dt {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding-top: 0.2rem;
+}
+
+.recordList dd {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.recordList dd span {
+  display: block;
+  color: var(--ink-soft);
+  font-style: italic;
+  font-family: var(--serif);
+}
+
+.placardLinks {
+  display: grid;
+  margin-top: 0.6rem;
+}
+
+.placardLinks a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.1rem;
+  border-bottom: 1px solid var(--rule-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.placardLinks a:last-child {
+  border-bottom: 0;
+}
+
+.placardLinks a:hover {
+  color: var(--bronze);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Section heads ---------- */
+
+.wallSection,
+.gallery,
+.readingRoom {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 3rem) 0;
+}
+
+.sectionHead,
+.sectionHeadDark {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.sectionHeadDark {
+  border-bottom-color: var(--cream);
+}
+
+.sectionNo {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.sectionHeadDark .sectionNo {
+  color: #d9b96a;
+}
+
+.sectionHead h2,
+.sectionHeadDark h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 4.5vw, 3rem);
+  line-height: 1.05;
+}
+
+.sectionCount {
+  margin-left: auto;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.sectionHeadDark .sectionCount {
+  color: var(--cream-soft);
+}
+
+/* ---------- Qualities index ---------- */
+
+.qualityIndex {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 5vw, 4.5rem);
+  margin: 0;
+  padding: 1.25rem 0 0;
+  list-style: none;
+}
+
+.qualityIndex li {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.62rem 0;
+  border-bottom: 1px solid var(--rule-soft);
+  font-family: var(--serif);
+  font-size: 1.08rem;
+}
+
+.qualityIndex li span {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--bronze);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Gallery bays ---------- */
+
+.gallery {
+  padding-bottom: 1rem;
+}
+
+.bay {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(300px, 5fr);
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+  align-items: start;
+  --bay-pad: clamp(3rem, 7vw, 5.5rem);
+  padding: var(--bay-pad) 0 clamp(2.5rem, 6vw, 4rem);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.bay::before {
+  /* picture rail segment running through each bay */
+  content: "";
+  position: absolute;
+  top: clamp(1.1rem, 2.5vw, 1.8rem);
+  left: -2rem;
+  right: -2rem;
+  height: 3px;
+  background: linear-gradient(
+    180deg,
+    #8a6a30,
+    #6d5222 55%,
+    #54401b
+  );
+  box-shadow: 0 2px 3px rgba(43, 39, 33, 0.35);
+}
+
+.bay::after {
+  /* skirting / floor line at the foot of the bay */
+  content: "";
+  position: absolute;
+  left: -2rem;
+  right: -2rem;
+  bottom: 0.9rem;
+  height: 10px;
+  background: linear-gradient(180deg, rgba(43, 39, 33, 0.22), rgba(43, 39, 33, 0.05));
+  border-top: 1px solid rgba(43, 39, 33, 0.3);
+}
+
+.bayFlipped {
+  grid-template-columns: minmax(300px, 5fr) minmax(0, 7fr);
+}
+
+.bayFlipped .frameWrap {
+  order: 2;
+}
+
+.bayFlipped .placard {
+  order: 1;
+}
+
+.bayNarrow .frameWrap {
+  max-width: 88%;
+}
+
+.bayFlipped.bayNarrow .frameWrap {
+  margin-left: auto;
+}
+
+.frameWrap {
+  position: relative;
+  margin: 0;
+  padding-top: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.wire {
+  position: absolute;
+  top: calc(clamp(1.1rem, 2.5vw, 1.8rem) - var(--bay-pad) + 3px);
+  left: 50%;
+  width: min(62%, 420px);
+  height: calc(
+    var(--bay-pad) - clamp(1.1rem, 2.5vw, 1.8rem) + clamp(1.4rem, 3vw, 2.2rem)
+  );
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.wire::before,
+.wire::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 118%;
+  background: rgba(43, 39, 33, 0.55);
+  transform-origin: top;
+}
+
+.wire::before {
+  left: 0;
+  transform: rotate(24deg);
+}
+
+.wire::after {
+  right: 0;
+  transform: rotate(-24deg);
+}
+
+.frame {
+  padding: clamp(0.55rem, 1.4vw, 0.9rem);
+  background: linear-gradient(150deg, #4a3d2c, #33291c 55%, #241b11);
+  box-shadow:
+    inset 0 0 0 1px rgba(233, 217, 174, 0.35),
+    inset 0 0 0 4px rgba(0, 0, 0, 0.35),
+    0 34px 44px -26px rgba(43, 39, 33, 0.75),
+    14px 22px 30px -18px rgba(43, 39, 33, 0.5);
+}
+
+.matte {
+  padding: clamp(1.4rem, 4.5vw, 3.2rem);
+  background:
+    radial-gradient(ellipse at 50% 38%, #fffdf6, var(--matte) 72%);
+  box-shadow: inset 0 0 0 1px rgba(43, 39, 33, 0.12),
+    inset 0 2px 10px rgba(43, 39, 33, 0.14);
+}
+
+.objectImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: saturate(0.88) contrast(1.02);
+  box-shadow: 0 1px 6px rgba(43, 39, 33, 0.3);
+}
+
+.motifSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.motifLine {
+  fill: none;
+  stroke: #3a342a;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.motifFaint {
+  fill: none;
+  stroke: rgba(58, 52, 42, 0.45);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.motifAccent {
+  fill: none;
+  stroke: #7a5a24;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.motifAccentLine {
+  fill: none;
+  stroke: #7a5a24;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.motifFill {
+  fill: #3a342a;
+  stroke: none;
+}
+
+.motifLetter {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  fill: #3a342a;
+}
+
+.motifLetterSmall {
+  font-family: var(--serif);
+  font-size: 16px;
+  fill: rgba(58, 52, 42, 0.75);
+}
+
+.frameCaption {
+  margin-top: 1rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* The placard hangs low beside the frame, museum position. */
+.placard {
+  margin-top: clamp(2.5rem, 7vw, 6.5rem);
+  padding: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.placardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.placardMotif {
+  display: block;
+  width: 76px;
+  flex: none;
+  opacity: 0.85;
+}
+
+.accessionNo {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  font-variant-numeric: tabular-nums;
+}
+
+.objectTitle {
+  margin: 0.55rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+  line-height: 1.08;
+}
+
+.objectLine {
+  margin: 0.45rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.placardBody {
+  margin: 1.05rem 0 0;
+  font-family: var(--serif);
+  font-size: 1.06rem;
+  line-height: 1.65;
+  color: #35301f;
+}
+
+.recordTable {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-top: 2px solid var(--ink);
+  border-collapse: collapse;
+}
+
+.recordTable th,
+.recordTable td {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--rule-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.recordTable th {
+  width: 8.75rem;
+  padding-right: 1rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.recordTable td {
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.recordTable a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -0.65rem 0;
+  padding: 0.65rem 0;
+  font-weight: 600;
+  color: var(--bronze);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.recordTable a:hover {
+  color: var(--ink);
+}
+
+/* ---------- Catalogue essay ---------- */
+
+.essayPanel {
+  margin: clamp(2.5rem, 6vw, 4.5rem) clamp(0.75rem, 2.5vw, 2rem) 0;
+  padding: clamp(2.25rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4rem)
+    clamp(2.75rem, 6vw, 4.5rem);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 30%),
+    linear-gradient(165deg, #2c3830, var(--panel) 50%, var(--panel-deep));
+  color: var(--cream);
+  box-shadow: 0 24px 48px -26px rgba(43, 39, 33, 0.6);
+}
+
+.essayGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 4.5vw, 3.75rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.essayEntry {
+  border-top: 1px solid rgba(242, 236, 221, 0.35);
+  padding-top: 1.4rem;
+}
+
+.essayNumeral {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 2rem;
+  line-height: 1;
+  color: #d9b96a;
+}
+
+.essayEntry h3 {
+  margin: 0.7rem 0 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.55rem;
+  line-height: 1.15;
+}
+
+.essayNote {
+  margin: 0.45rem 0 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+
+.essayBody,
+.essayLead {
+  margin: 1.1rem 0 0;
+  font-family: var(--serif);
+  font-size: 1.04rem;
+  line-height: 1.72;
+  color: #ece4d0;
+}
+
+.essayLead::first-letter {
+  float: left;
+  padding: 0.08em 0.14em 0 0;
+  font-size: 3.1em;
+  line-height: 0.82;
+  font-weight: 600;
+  color: #d9b96a;
+}
+
+.fileCard {
+  grid-column: 1 / -1;
+  max-width: 560px;
+  padding: 1.6rem;
+}
+
+/* ---------- Collection register ---------- */
+
+.registerNote {
+  max-width: 36rem;
+  margin: 1.4rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.register {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 5vw, 4.5rem);
+  margin: 0;
+  padding: 1.5rem 0 0;
+  list-style: none;
+}
+
+.register li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding: 0.58rem 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.registerNo {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--bronze);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.registerName {
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  white-space: nowrap;
+}
+
+.registerDots {
+  flex: 1;
+  border-bottom: 2px dotted rgba(43, 39, 33, 0.35);
+  transform: translateY(-4px);
+  min-width: 1.5rem;
+}
+
+/* ---------- Reading room ---------- */
+
+.slipStack {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.requestSlip {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr) auto;
+  gap: 1rem 2rem;
+  align-items: center;
+  min-height: 44px;
+  padding: 1.5rem clamp(1.25rem, 3.5vw, 2.25rem);
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0,
+      transparent 31px,
+      rgba(43, 39, 33, 0.07) 31px,
+      rgba(43, 39, 33, 0.07) 32px
+    ),
+    linear-gradient(180deg, #fffefa, #f7f2e4);
+  border: 1px solid rgba(43, 39, 33, 0.16);
+  border-left: 6px solid var(--bronze);
+  box-shadow: 0 16px 30px -24px rgba(43, 39, 33, 0.6);
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.requestSlip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 34px -24px rgba(43, 39, 33, 0.65);
+}
+
+.requestSlip:hover .slipTitle {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+
+.slipNo {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.slipTitle {
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+  line-height: 1.3;
+}
+
+.slipAction {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+/* ---------- Colophon ---------- */
+
+.colophon {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 5rem) clamp(1.25rem, 5vw, 3rem) 0;
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: end;
+}
+
+.colophonPlacard {
+  padding: 1.8rem 1.8rem 1.3rem;
+}
+
+.colophonName {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.colophonNote {
+  max-width: 30rem;
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1020px) {
+  .titleWall {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .artistPlacard {
+    max-width: 460px;
+  }
+
+  .essayGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .qualityIndex,
+  .register {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .bay,
+  .bayFlipped {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .bayFlipped .frameWrap {
+    order: 1;
+  }
+
+  .bayFlipped .placard {
+    order: 2;
+  }
+
+  .bayNarrow .frameWrap {
+    max-width: 100%;
+  }
+
+  .placard {
+    margin-top: 0;
+    max-width: 560px;
+  }
+
+  .bayFlipped .placard {
+    margin-left: auto;
+  }
+
+  .requestSlip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .colophon {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .essayGrid,
+  .qualityIndex,
+  .register {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .titleName {
+    font-size: clamp(2.55rem, 14.5vw, 3.4rem);
+  }
+
+  .titleName span:last-child {
+    margin-left: 0;
+  }
+
+  .titleWallInner {
+  min-width: 0;
+}
+
+.wallEyebrow {
+    gap: 0.4rem 1.25rem;
+  }
+
+  .recordList > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .recordTable th {
+    width: 7rem;
+    padding-right: 0.75rem;
+  }
+
+  .sectionCount {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .registerName {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .requestSlip {
+    transition: none;
+  }
+
+  .requestSlip:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,719 @@
+/*
+  Style 5, Japanese Swiss, Path A.
+  Bone paper oklch(0.925 0.014 85), ink oklch(0.19 0.006 80), one red
+  oklch(0.585 0.21 29), nothing else. Full-bleed sheet, no frame: the
+  poster is the page. Archivo for Latin, Noto Sans JP for the vertical
+  Japanese, system mono for the facts. Two alignment lines: the left
+  margin the English hangs from, the right margin the Japanese hangs
+  from. Red appears as the sun, once more as the dot on the scale,
+  and only then as hover and focus.
+*/
+
+.page {
+  --paper: oklch(0.925 0.014 85);
+  --paper-deep: oklch(0.885 0.016 84);
+  --ink: oklch(0.19 0.006 80);
+  --ink-soft: oklch(0.36 0.008 80);
+  --ink-faint: oklch(0.48 0.008 80);
+  --ridge-far: oklch(0.62 0.01 82);
+  --ridge-mid: oklch(0.4 0.008 80);
+  --red: oklch(0.585 0.21 29);
+  --rule: oklch(0.19 0.006 80 / 0.28);
+  --margin: clamp(20px, 5vw, 72px);
+  --band: 108px;
+  --ridge: clamp(300px, 46svh, 520px);
+  --grotesk: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  min-height: 100vh;
+  box-sizing: border-box;
+  overflow-x: clip;
+  padding-bottom: 9rem;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.11 0 0 0 0 0.09 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(178deg, oklch(0.94 0.013 86), var(--paper) 34%, var(--paper-deep));
+  color: var(--ink);
+  font-family: var(--grotesk);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+.page ::selection {
+  background: var(--red);
+  color: var(--paper);
+}
+
+.page a {
+  color: inherit;
+}
+
+.page a:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .page a {
+    transition: color 150ms ease;
+  }
+
+  .page a:hover {
+    color: var(--red);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* The poster                                                          */
+/* ------------------------------------------------------------------ */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: var(--margin) var(--margin) calc(var(--band) + var(--ridge) * 0.52);
+}
+
+/* One even red disc, centred on the summit at 38% of the width and a
+   breath above it, behind the land. Its rim clears the right edge
+   decisively and clears the Japanese by more than 5% of the width. */
+.sun {
+  position: absolute;
+  z-index: 1;
+  left: 38%;
+  bottom: calc(var(--band) + var(--ridge) * 0.41 - min(28vw, 360px) + 14px);
+  width: min(56vw, 720px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--red);
+  transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.ridges {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: var(--band);
+  width: 100%;
+  height: var(--ridge);
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ridgeFar {
+  fill: var(--ridge-far);
+}
+
+.ridgeMid {
+  fill: var(--ridge-mid);
+}
+
+.ridgeNear {
+  fill: var(--ink);
+}
+
+.brush path {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.35;
+}
+
+.heroType {
+  position: relative;
+  z-index: 3;
+  max-width: 64%;
+}
+
+.heroRole {
+  margin: 0 0 clamp(18px, 3vh, 34px);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* English title from the top left corner, as big as the Japanese is
+   heavy: about 8.5% of the sheet's width, Archivo 800, tight. */
+.wordmark {
+  margin: 0;
+  font-size: clamp(3rem, 8.6vw, 8.25rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.wordmark span {
+  display: block;
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: clamp(28px, 4.5vh, 48px);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contacts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  border-bottom: 2px solid var(--ink);
+}
+
+/* Japanese title top to bottom from the top right corner, glyphs
+   about 15% of the width, Noto Sans JP 900. The small fact column
+   stands to its left, so the title is read first. */
+.jpTitle {
+  position: absolute;
+  z-index: 3;
+  top: var(--margin);
+  right: var(--margin);
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-family: var(--jp);
+  font-size: clamp(4.25rem, 14vw, 11.5rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+
+.jpFact {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--margin) + 10px);
+  right: calc(var(--margin) + clamp(4.25rem, 14vw, 11.5rem) + clamp(16px, 2.4vw, 36px));
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-family: var(--jp);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  color: var(--ink-soft);
+  user-select: none;
+}
+
+/* The facts drawn on the darkest band, in paper type, ticks at true
+   positions, labels centred on their ticks, the axis inset so the
+   first and last labels stay inside the margins. */
+.scale {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--band);
+  padding: 30px var(--margin) 0;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.scaleLine {
+  position: relative;
+  height: 1.5px;
+  margin: 0 18px;
+  background: oklch(0.925 0.014 85 / 0.55);
+}
+
+.tick {
+  position: absolute;
+  top: 0;
+  width: 1.5px;
+  height: 12px;
+  background: var(--paper);
+  transform: translateX(-50%);
+}
+
+.tickLabel {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.scaleDot {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--red);
+  transform: translate(50%, -50%);
+}
+
+.scaleFacts {
+  margin: 34px 0 0;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: oklch(0.925 0.014 85 / 0.82);
+}
+
+/* ------------------------------------------------------------------ */
+/* Intro and keywords                                                  */
+/* ------------------------------------------------------------------ */
+
+.intro {
+  padding: clamp(56px, 9vh, 110px) var(--margin) clamp(40px, 6vh, 72px);
+}
+
+.introLead {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(2rem, 4.6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.introKeyword {
+  color: var(--red);
+}
+
+.introText {
+  max-width: 62ch;
+  margin: clamp(28px, 4vh, 44px) 0 0 clamp(0px, 18vw, 300px);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.keywords {
+  max-width: 46ch;
+  margin: clamp(44px, 7vh, 80px) 0 0;
+  font-size: clamp(1.375rem, 2.6vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.keywordSep {
+  color: var(--ink-faint);
+}
+
+/* ------------------------------------------------------------------ */
+/* Sections                                                            */
+/* ------------------------------------------------------------------ */
+
+.section {
+  padding: clamp(48px, 8vh, 96px) var(--margin) 0;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding-top: 22px;
+  border-top: 2px solid var(--ink);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.028em;
+}
+
+.sectionCount {
+  margin: 10px 0 0;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.sectionJp {
+  margin-left: auto;
+  writing-mode: vertical-rl;
+  font-family: var(--jp);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  user-select: none;
+}
+
+/* Work: staggered rows, never equal columns. The index is the scale
+   from the poster, continued. */
+.works {
+  margin-top: clamp(36px, 6vh, 64px);
+}
+
+.work {
+  display: grid;
+  grid-template-columns: clamp(64px, 8vw, 128px) minmax(0, 1fr) minmax(0, 34%);
+  gap: clamp(20px, 3.5vw, 56px);
+  padding: clamp(32px, 5vh, 54px) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.work:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.workOffset {
+  margin-left: clamp(0px, 9vw, 150px);
+}
+
+.workIndex {
+  margin: 0;
+  font-size: clamp(2.25rem, 4.4vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+}
+
+.workBody {
+  min-width: 0;
+}
+
+.workTitle {
+  margin: 0 0 16px;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.workText {
+  max-width: 58ch;
+  margin: 0 0 14px;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.workStack {
+  margin: 20px 0 0;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.workLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  margin: 10px 0 0;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.workLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  border-bottom: 2px solid var(--ink);
+}
+
+.workFigure {
+  margin: 6px 0 0;
+}
+
+.workFigure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.08);
+  outline: 1px solid oklch(0.19 0.006 80 / 0.16);
+  outline-offset: -1px;
+}
+
+.workFigure figcaption {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* About: one lead column, two quieter ones, education at the foot of
+   the last, the way a record line sits. */
+.aboutGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 72px);
+  margin-top: clamp(36px, 6vh, 60px);
+}
+
+.aboutLead p,
+.aboutCol p {
+  margin: 0 0 18px;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.aboutLead p {
+  font-size: clamp(1.1875rem, 1.7vw, 1.4375rem);
+  font-weight: 500;
+}
+
+.aboutCol p {
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.education {
+  padding-top: 18px;
+  border-top: 2px solid var(--ink);
+  color: var(--ink);
+}
+
+.educationSchool {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.education span:last-child {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Stack: a mono index, one shared edge per row. */
+.stack {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 clamp(24px, 4vw, 64px);
+  margin: clamp(32px, 5vh, 52px) 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+}
+
+.stack li {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.posts {
+  margin-top: clamp(28px, 4.5vh, 48px);
+}
+
+.post {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 44px;
+  padding: 24px 0;
+  border-top: 1px solid var(--rule);
+  font-size: clamp(1.375rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.018em;
+  text-decoration: none;
+  text-wrap: balance;
+}
+
+.postArrow {
+  flex: none;
+  font-weight: 400;
+}
+
+/* ------------------------------------------------------------------ */
+/* Foot                                                                */
+/* ------------------------------------------------------------------ */
+
+.foot {
+  position: relative;
+  margin: clamp(72px, 12vh, 140px) var(--margin) 0;
+  padding: 28px 0 12px;
+  border-top: 2px solid var(--ink);
+}
+
+.footName {
+  margin: 0;
+  font-size: clamp(2.25rem, 5.6vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+}
+
+.footRole {
+  margin: 14px 0 0;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.footContacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 26px;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.footContacts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  border-bottom: 2px solid var(--ink);
+}
+
+.footJp {
+  position: absolute;
+  top: 28px;
+  right: 0;
+  writing-mode: vertical-rl;
+  font-family: var(--jp);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  user-select: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Small screens: recompose, do not shrink. The Japanese stays top    */
+/* right and crosses the sun's rim decisively; the name keeps the     */
+/* left line; the scale keeps every tick.                             */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 860px) {
+  .page {
+    --ridge: clamp(240px, 38svh, 340px);
+    --band: 100px;
+  }
+
+  .hero {
+    padding-bottom: calc(var(--band) + var(--ridge) * 0.58);
+  }
+
+  .heroType {
+    max-width: 72%;
+  }
+
+  .wordmark {
+    font-size: clamp(2.5rem, 11vw, 4.5rem);
+  }
+
+  .jpTitle {
+    font-size: clamp(3.25rem, 15vw, 5.5rem);
+  }
+
+  .jpFact {
+    top: calc(var(--margin) + 50vw);
+    right: var(--margin);
+    font-size: 0.8125rem;
+  }
+
+  .sun {
+    width: 92vw;
+    bottom: calc(var(--band) + var(--ridge) * 0.41 - 46vw + 10px);
+  }
+
+  .introText {
+    margin-left: 0;
+  }
+
+  .work {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+
+  .workOffset {
+    margin-left: 0;
+  }
+
+  .workFigure {
+    grid-column: 2;
+  }
+
+  .aboutGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sectionCount {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroType {
+    max-width: 78%;
+  }
+
+  .scaleFacts {
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+  }
+
+  .work {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .workFigure {
+    grid-column: 1;
+  }
+
+  .footJp {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page a {
+    transition: none;
+  }
+}

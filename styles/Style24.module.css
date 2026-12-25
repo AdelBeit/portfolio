@@ -1,0 +1,857 @@
+/* Style 24, Brutalist typography, Path A.
+   Black stock, cream letters, one cobalt ink. Hard rectangles butt
+   edge to edge with no margin between slabs, no shadow, no tilt,
+   no rounded corner. One grain runs through every surface. */
+
+.page {
+  --stock: #141312;
+  --ink: #100f0e;
+  --cream: #eae2d6;
+  --cobalt: #1030d8;
+  --muted-dark: #b9b2a4;
+  --muted-light: #4a463e;
+  --body-dark: #d8d1c2;
+  --body-light: #35322b;
+  --display: "Roboto Flex", "Arial Narrow", sans-serif;
+  --mono: "JetBrains Mono", "Courier New", monospace;
+  position: relative;
+  overflow-x: clip;
+  background: var(--stock);
+  color: var(--cream);
+  font-family: var(--display);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* One printed stock through the letters, the ink and the pictures:
+   a coarse mottle under a finer speckle, unevenly masked so some
+   places crowd and others stay clean. */
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011 0.017' numOctaves='3' seed='24'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.48 0 0 0 0 0.44 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23m)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.06 0 0 0 0 0.06 0 0 0 0 0.05 0 0 0 0.34 0'/%3E%3C/filter%3E%3Crect width='190' height='190' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-image: radial-gradient(ellipse 90% 60% at 22% 8%, black 55%, rgba(0, 0, 0, 0.55) 100%);
+  mask-image: radial-gradient(ellipse 90% 60% at 22% 8%, black 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.page a {
+  color: inherit;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.page a:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 3px;
+}
+.productLight a:focus-visible,
+.about a:focus-visible,
+.tools a:focus-visible {
+  outline-color: var(--cobalt);
+}
+
+/* ---------- opening sheet, layout B ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(150px, 21vw, 330px);
+}
+.heroMain {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 3rem) clamp(1rem, 3vw, 3rem) clamp(1.6rem, 4vw, 4rem);
+}
+
+.labelCell {
+  border-top: 3px solid var(--cream);
+  border-bottom: 3px solid var(--cream);
+  padding: 0.85rem 0 0.95rem;
+  font-family: var(--mono);
+  text-transform: uppercase;
+}
+.folio {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+.folio span:first-child {
+  background: var(--cobalt);
+  color: var(--cream);
+  padding: 0.18em 0.55em;
+}
+.tagline {
+  margin: 0.85rem 0 0.45rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+.labelFacts {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  letter-spacing: 0.08em;
+  color: var(--muted-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.name {
+  margin: clamp(1.4rem, 3.4vw, 3rem) 0 0;
+  font-size: clamp(3.4rem, 13.6vw, 14rem);
+  font-weight: 920;
+  font-variation-settings: "opsz" 144, "wdth" 34, "wght" 920;
+  line-height: 0.88;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+.name span {
+  display: block;
+}
+
+.role {
+  margin: clamp(1.2rem, 3vw, 2.2rem) 0 0;
+  padding: 0.14em 0.32em 0.2em;
+  background: var(--cobalt);
+  color: var(--cream);
+  font-size: clamp(1.9rem, 4.6vw, 4.4rem);
+  font-weight: 900;
+  font-variation-settings: "opsz" 144, "wdth" 62, "wght" 900;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.intro {
+  margin: clamp(1.2rem, 3vw, 2.2rem) 0 0;
+  max-width: 30ch;
+  font-size: clamp(1.35rem, 2.6vw, 2.3rem);
+  font-weight: 560;
+  font-variation-settings: "wdth" 70, "wght" 560;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+/* The butted column of cells down the right side. */
+.sideColumn {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+}
+.glossCell {
+  background: var(--cobalt);
+  color: var(--cream);
+  padding: clamp(1rem, 2.4vw, 2rem);
+}
+.gloss {
+  display: block;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  font-weight: 900;
+  font-size: clamp(3rem, 6.4vw, 6.4rem);
+  line-height: 1.08;
+  letter-spacing: 0.06em;
+  -webkit-text-stroke: 0.03em var(--cream);
+}
+.glossWord,
+.diagramWord {
+  display: block;
+  margin-top: 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+.turnedCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 20rem;
+  padding: 1.4rem 0;
+  background: var(--stock);
+  color: var(--cream);
+}
+.turnedWord {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: clamp(4.2rem, 8.6vw, 9rem);
+  font-weight: 920;
+  font-variation-settings: "opsz" 144, "wdth" 38, "wght" 920;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.diagramCell {
+  background: var(--cream);
+  color: var(--ink);
+  padding: clamp(1rem, 2.4vw, 2rem);
+}
+.diagramSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- the picture band ---------- */
+.pictureBand {
+  margin: 0;
+}
+.stackSvg {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 34vw, 520px);
+}
+.pictureCaption {
+  padding: 0.85rem clamp(1rem, 3vw, 3rem);
+  border-bottom: 3px solid var(--cream);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+}
+
+/* ---------- FULL across the foot ---------- */
+.footSlab {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: 0.4rem clamp(1rem, 3vw, 3rem) clamp(1.4rem, 3vw, 2.4rem);
+  background: var(--cobalt);
+  color: var(--cream);
+}
+.footWord {
+  font-size: clamp(5.5rem, 19vw, 20rem);
+  font-weight: 940;
+  font-variation-settings: "opsz" 144, "wdth" 128, "wght" 940;
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.contactBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-bottom: 0.6rem;
+  font-family: var(--mono);
+}
+.contactHead {
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 2px solid var(--cream);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.contactBlock a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: -0.45rem;
+  padding: 0 0.45rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+/* ---------- section words ---------- */
+.sectionWord,
+.wallHead {
+  margin: 0;
+  padding: clamp(2.6rem, 6vw, 5rem) clamp(1rem, 3vw, 3rem) 1.6rem;
+  font-size: clamp(3.6rem, 11vw, 11rem);
+  font-weight: 920;
+  font-variation-settings: "opsz" 144, "wdth" 38, "wght" 920;
+  line-height: 0.88;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+.wordLeft {
+  text-align: left;
+}
+.wordRight {
+  text-align: right;
+}
+.sectionGloss,
+.wallGloss {
+  display: block;
+  margin-top: 1.1rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.65;
+  text-transform: uppercase;
+}
+.work .sectionGloss,
+.writing .sectionGloss,
+.wallGloss {
+  color: var(--muted-dark);
+}
+.about .sectionGloss,
+.tools .sectionGloss {
+  color: var(--muted-light);
+}
+
+/* ---------- the keyword wall ---------- */
+.keywords {
+  padding-bottom: clamp(2.6rem, 6vw, 5rem);
+}
+.keywordWall {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.16em 0.55em;
+  margin: 0;
+  padding: 0 clamp(1rem, 3vw, 3rem);
+  list-style: none;
+  font-size: clamp(1.8rem, 4.4vw, 4.3rem);
+  font-weight: 860;
+  font-variation-settings: "opsz" 144, "wdth" 52, "wght" 860;
+  line-height: 1.04;
+  text-transform: uppercase;
+}
+.keywordWall li {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.keywordWall li::after {
+  content: "";
+  display: inline-block;
+  width: 0.26em;
+  height: 0.26em;
+  margin-left: 0.55em;
+  background: var(--cobalt);
+}
+.keywordInk {
+  text-decoration: underline;
+  text-decoration-color: var(--cobalt);
+  text-decoration-thickness: 0.11em;
+  text-underline-offset: 0.1em;
+}
+
+/* ---------- work: butted slabs, no cards ---------- */
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1.6rem, 4vw, 4rem);
+  padding: clamp(2.2rem, 5vw, 4.5rem) clamp(1rem, 3vw, 3rem);
+}
+.productLight {
+  background: var(--cream);
+  color: var(--ink);
+}
+.productDark {
+  background: var(--stock);
+  color: var(--cream);
+}
+.productCobalt {
+  background: var(--cobalt);
+  color: var(--cream);
+}
+.productFlip .plate {
+  order: -1;
+}
+/* The first slab breaks the rhythm: its plate takes half the sheet. */
+.productLead {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+}
+.productBody {
+  min-width: 0;
+}
+.productNo {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+.productLight .productNo {
+  color: var(--cobalt);
+}
+.productDark .productNo {
+  color: var(--muted-dark);
+}
+.productTitle {
+  margin: 0.7rem 0 1.3rem;
+  font-size: clamp(2.6rem, 6.2vw, 6rem);
+  font-weight: 920;
+  font-variation-settings: "opsz" 144, "wdth" 44, "wght" 920;
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.productText {
+  margin: 0 0 1rem;
+  max-width: 62ch;
+  font-size: 1.06rem;
+  font-weight: 470;
+  font-variation-settings: "wdth" 78, "wght" 470;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+.productLight .productText {
+  color: var(--body-light);
+}
+.productDark .productText,
+.productCobalt .productText {
+  color: var(--body-dark);
+}
+.productCobalt .productText {
+  color: var(--cream);
+}
+.productStack {
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.7;
+}
+.productStack span {
+  margin-right: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.productLight .productStack span {
+  color: var(--cobalt);
+}
+.productLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+.productLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.7rem 1.4rem;
+  border: 3px solid currentColor;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.productLinks a:active {
+  transform: scale(0.97);
+}
+
+/* The plate, cut with a stepped edge where it meets the slab. */
+.plate {
+  margin: 0;
+  align-self: start;
+  min-width: 0;
+}
+.plateStep {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 56px) 0,
+    calc(100% - 56px) 40px,
+    100% 40px,
+    100% 100%,
+    0 100%
+  );
+}
+.productCobalt .plateStep {
+  background: var(--cream);
+}
+.plateStep img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.5) brightness(1.03);
+}
+.loadSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.loadLabel {
+  font-family: var(--mono);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+.plate figcaption {
+  margin-top: 0.85rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+.productLight .plate figcaption {
+  color: var(--muted-light);
+}
+.productDark .plate figcaption {
+  color: var(--muted-dark);
+}
+
+/* ---------- about ---------- */
+.about {
+  background: var(--cream);
+  color: var(--ink);
+}
+.extras {
+  margin: 0;
+  padding: 0 clamp(1rem, 3vw, 3rem);
+  max-width: 74ch;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 520;
+  font-variation-settings: "wdth" 74, "wght" 520;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.aboutGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+.aboutCell {
+  padding: clamp(1.6rem, 3vw, 2.6rem);
+}
+.aboutCell + .aboutCell {
+  border-left: 3px solid var(--ink);
+}
+.aboutLight {
+  background: var(--cream);
+  color: var(--ink);
+  border-top: 6px solid var(--ink);
+}
+.aboutDark {
+  background: var(--stock);
+  color: var(--cream);
+  border-top: 6px solid var(--stock);
+}
+.aboutCell h3 {
+  margin: 0 0 1.3rem;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.aboutLight h3 {
+  color: var(--cobalt);
+}
+.aboutCell p {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 470;
+  font-variation-settings: "wdth" 78, "wght" 470;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.aboutLight p {
+  color: var(--body-light);
+}
+.aboutDark p {
+  color: var(--body-dark);
+}
+.educationSlab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem 2.4rem;
+  margin: 0;
+  padding: clamp(1.6rem, 4vw, 3rem) clamp(1rem, 3vw, 3rem);
+  background: var(--cobalt);
+  color: var(--cream);
+  font-size: 1.05rem;
+}
+.educationSlab span {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.educationSlab strong {
+  font-size: clamp(1.8rem, 4vw, 3.6rem);
+  font-weight: 900;
+  font-variation-settings: "opsz" 144, "wdth" 55, "wght" 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* ---------- tools manifest ---------- */
+.tools {
+  background: var(--cream);
+  color: var(--ink);
+}
+.manifest {
+  margin: 0;
+  padding: 0 clamp(1rem, 3vw, 3rem) clamp(2.6rem, 6vw, 5rem);
+  list-style: none;
+  columns: 3;
+  column-gap: 3.5rem;
+  font-family: var(--mono);
+}
+.manifest li {
+  display: flex;
+  gap: 1.1rem;
+  padding: 0.58rem 0;
+  border-bottom: 2px solid var(--ink);
+  break-inside: avoid;
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.manifestNo {
+  color: var(--cobalt);
+  font-weight: 800;
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+
+/* ---------- writing ---------- */
+.writingList {
+  margin: 0;
+  padding: 0 clamp(1rem, 3vw, 3rem) clamp(3rem, 7vw, 6rem);
+  list-style: none;
+}
+.writingList li {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-top: 3px solid var(--cream);
+}
+.writingList li:last-child {
+  border-bottom: 3px solid var(--cream);
+}
+.writingNo {
+  font-size: 2.4rem;
+  font-weight: 900;
+  font-variation-settings: "opsz" 144, "wdth" 45, "wght" 900;
+  line-height: 1;
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+.writingList a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  margin-left: -0.6rem;
+  padding: 0.8rem 0.6rem;
+  font-size: clamp(1.3rem, 2.8vw, 2.4rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" 60, "wght" 700;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-color: var(--cobalt);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- foot ---------- */
+.foot {
+  padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 3vw, 3rem) 9rem;
+  border-top: 14px solid var(--cobalt);
+  background: var(--stock);
+  color: var(--cream);
+}
+.footName {
+  margin: 0;
+  font-size: clamp(2.8rem, 8.5vw, 8.5rem);
+  font-weight: 920;
+  font-variation-settings: "opsz" 144, "wdth" 40, "wght" 920;
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.footRole {
+  margin: 1.3rem 0 2.2rem;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.7;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+}
+.footContacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 2rem;
+  font-family: var(--mono);
+}
+.footContacts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: -0.45rem;
+  padding: 0 0.45rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+.colophon {
+  margin: 2.6rem 0 0;
+  max-width: 78ch;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--muted-dark);
+}
+
+/* ---------- hover, only where a pointer hovers ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .contactBlock a:hover,
+  .footContacts a:hover {
+    background: var(--cream);
+    color: var(--cobalt);
+  }
+  .footContacts a:hover {
+    background: var(--cobalt);
+    color: var(--cream);
+  }
+  .productLight .productLinks a:hover {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .productDark .productLinks a:hover {
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .productCobalt .productLinks a:hover {
+    background: var(--cream);
+    color: var(--cobalt);
+  }
+  .writingList a:hover {
+    background: var(--cobalt);
+    color: var(--cream);
+  }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) clamp(120px, 24vw, 220px);
+  }
+  .product {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .productFlip .plate {
+    order: 0;
+  }
+  .plate {
+    max-width: 620px;
+  }
+  .aboutGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aboutCell + .aboutCell {
+    border-left: 0;
+  }
+  .manifest {
+    columns: 2;
+  }
+  .footSlab {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .name {
+    font-size: 15vw;
+  }
+  .role {
+    font-size: 1.7rem;
+  }
+  .sideColumn {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+  .glossCell,
+  .diagramCell {
+    padding: 0.8rem;
+  }
+  .gloss {
+    font-size: 2.4rem;
+  }
+  .glossWord,
+  .diagramWord {
+    font-size: 0.75rem;
+  }
+  .turnedCell {
+    min-height: 0;
+    padding: 1rem 0.4rem;
+  }
+  .turnedWord {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: clamp(2.4rem, 12vw, 3.6rem);
+  }
+  .footWord {
+    font-size: 26vw;
+  }
+  .sectionWord,
+  .wallHead {
+    font-size: 17vw;
+  }
+  .keywordWall {
+    font-size: 2rem;
+  }
+  .productTitle {
+    font-size: 13vw;
+  }
+  .manifest {
+    column-gap: 1.6rem;
+  }
+  .manifest li {
+    font-size: 0.92rem;
+    gap: 0.7rem;
+  }
+  .writingList li {
+    grid-template-columns: 3.4rem minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+  .foot {
+    padding-bottom: 12rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page a {
+    transition: none;
+  }
+  .productLinks a:active {
+    transform: none;
+  }
+}

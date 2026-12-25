@@ -1,0 +1,227 @@
+/* Shared chrome: overlay pager + heart + favorites footer.
+   Deliberately neutral so it can sit on top of / after every poster style. */
+
+.pager {
+  position: fixed;
+  z-index: 100;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: 1fr auto auto auto 1fr;
+  align-items: stretch;
+  overflow: hidden;
+  min-width: min(24rem, calc(100vw - 2rem));
+  border: 2px solid #171512;
+  border-radius: 999px;
+  background: #fffdf6;
+  color: #171512;
+  box-shadow: 0 18px 50px rgba(20, 14, 6, 0.3);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.pagerLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 3.5rem;
+  padding: 0.8rem 1.1rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.pagerLink span {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.pagerPrev {
+  background: #ffd23f;
+}
+
+.pagerNext {
+  background: #171512;
+  color: #fffdf6;
+}
+
+.pagerCount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 5.25rem;
+  padding: 0.65rem 0.8rem;
+  border-right: 2px solid #171512;
+  border-left: 2px solid #171512;
+}
+
+.pagerCount strong {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.pagerCount span {
+  font-size: 0.75rem;
+  opacity: 0.72;
+}
+
+.heartButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.5rem;
+  min-height: 3.5rem;
+  padding: 0.65rem 0.8rem;
+  border: 0;
+  border-right: 2px solid #171512;
+  background: transparent;
+  color: inherit;
+  font-size: 1.45rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.heartButton[aria-pressed="true"] {
+  background: #ff4d6d;
+  color: #fff;
+}
+
+.pagerLink:focus-visible,
+.heartButton:focus-visible {
+  outline: 3px solid #2457a6;
+  outline-offset: -3px;
+}
+
+.archiveButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0.65rem 0.8rem;
+  border: 0;
+  border-right: 2px solid #171512;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.archiveButton:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.archiveButton:focus-visible {
+  outline: 3px solid #2457a6;
+  outline-offset: -3px;
+}
+
+.pagerArchiveMark {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+/* Variant skins for styles 1 and 2, kept recognizable. */
+
+.pagerUtilitarian {
+  border-radius: 0;
+  background: #f4ecd9;
+  color: #191713;
+}
+
+.pagerUtilitarian .pagerPrev {
+  background: #ff5a1f;
+}
+
+.pagerUtilitarian .pagerNext {
+  background: #68733b;
+  color: #fff8e8;
+}
+
+.pagerSuper {
+  border-color: #4a2415;
+  background: #fff3d6;
+  color: #4a2415;
+}
+
+.pagerSuper .pagerPrev {
+  background: #f2b705;
+}
+
+.pagerSuper .pagerNext {
+  background: #e4572e;
+  color: #fff7e6;
+}
+
+.pagerSuper .pagerCount,
+.pagerSuper .heartButton,
+.pagerSuper .archiveButton {
+  border-color: #4a2415;
+}
+
+/* Favorites footer: small, neutral, click anywhere to copy. */
+
+.favoritesFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.1rem 1rem 6.5rem;
+  background: #171512;
+  color: #fffdf6;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  cursor: copy;
+  text-align: center;
+}
+
+.favoritesFooter p {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.favoritesHint {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.favoritesFooter:focus-visible {
+  outline: 3px solid #ffd23f;
+  outline-offset: -3px;
+}
+
+@media (max-width: 480px) {
+  .pager {
+    right: 0.5rem;
+    left: 0.5rem;
+    min-width: 0;
+  }
+
+  .pagerLink {
+    padding: 0.7rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .pagerCount {
+    min-width: 4.25rem;
+    padding: 0.55rem 0.45rem;
+  }
+
+  .heartButton {
+    min-width: 3rem;
+  }
+}

@@ -1,0 +1,884 @@
+/*
+  Style 28, Bauhaus / De Stijl, Path A.
+  One system, held everywhere: white paper, black walls, three primary
+  planes, rectangles only. Walls are the gaps in black grids, so rooms
+  genuinely share them. Josefin Sans carries the display voice (a
+  geometric face of the period), Archivo carries reading text.
+*/
+
+.page {
+  --paper: #fafaf7;
+  --ink: #141414;
+  --red: #c8102e;
+  --red-dark: #a50d26;
+  --blue: #1e3fae;
+  --blue-dark: #17307f;
+  --yellow: #f2c200;
+  --grey-text: #44443f;
+  --pale-blue: #e9edf8;
+  --pale-yellow: #fdf3c4;
+  --pale-grey: #f1efe7;
+  background: #cfccc2;
+  color: var(--ink);
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding: clamp(0.75rem, 2.5vw, 2.5rem);
+  padding-bottom: 11rem;
+}
+
+.page ::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.sheet {
+  max-width: 1440px;
+  margin: 0 auto;
+  background: var(--paper);
+  border: 12px solid var(--ink);
+}
+
+.page a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.page a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--yellow);
+}
+
+/* ---------- hero: the title block ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+  background: var(--ink);
+}
+
+.heroName {
+  grid-column: span 7;
+  background: var(--paper);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1.4rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+}
+
+.kickerSquare {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: var(--red);
+}
+
+.name {
+  margin: 0;
+  font-family: "Josefin Sans", "Futura", "Century Gothic", sans-serif;
+  font-size: clamp(2.9rem, 8vw, 7.4rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+  text-transform: lowercase;
+  text-wrap: balance;
+}
+
+.name > span {
+  display: block;
+}
+
+.nameStop {
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.09em;
+  background: var(--red);
+}
+
+.role {
+  align-self: flex-start;
+  margin: 1.6rem 0 0;
+  padding: 0.45rem 1.1rem 0.55rem;
+  background: var(--yellow);
+  font-family: "Josefin Sans", "Futura", sans-serif;
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.1;
+  text-transform: lowercase;
+}
+
+.dimension {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 2.2rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 4px solid var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dimension span {
+  position: relative;
+  padding-left: 0.9rem;
+}
+
+.dimension span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -0.85rem;
+  width: 4px;
+  height: 0.85rem;
+  background: var(--ink);
+}
+
+.heroPlan {
+  grid-column: span 5;
+  background: var(--paper);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.planSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.planCaption {
+  margin: 1.1rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--grey-text);
+  text-wrap: pretty;
+}
+
+.heroIntro {
+  grid-column: span 7;
+  background: var(--pale-grey);
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.intro {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.intro strong {
+  font-weight: 700;
+  box-shadow: inset 0 -0.42em 0 var(--yellow);
+}
+
+.extras {
+  margin: 1.2rem 0 0;
+  max-width: 68ch;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #2c2c28;
+  text-wrap: pretty;
+}
+
+.titleBlock {
+  grid-column: span 5;
+  background: var(--paper);
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.titleBlock dl {
+  margin: 0;
+}
+
+.titleBlock dl > div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-top: 3px solid var(--ink);
+}
+
+.titleBlock dl > div:last-child {
+  border-bottom: 3px solid var(--ink);
+}
+
+.titleBlock dt {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--red);
+}
+
+.titleBlock dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.contacts {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  background: var(--ink);
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 76px;
+  padding: 1rem 1.25rem;
+  font-family: "Josefin Sans", "Futura", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.contactArrow {
+  transition: transform 150ms ease;
+}
+
+.contact0 { background: var(--ink); color: #ffffff; }
+.contact1 { background: var(--blue); color: #ffffff; }
+.contact2 { background: var(--paper); color: var(--ink); }
+.contact3 { background: var(--red); color: #ffffff; }
+.contact4 { background: var(--yellow); color: var(--ink); }
+
+@media (hover: hover) and (pointer: fine) {
+  .contact:hover .contactArrow { transform: translateX(4px); }
+  .contact0:hover { background: #2e2e2e; }
+  .contact1:hover { background: var(--blue-dark); }
+  .contact2:hover { background: var(--yellow); }
+  .contact3:hover { background: var(--red-dark); }
+  .contact4:hover { background: #ffd81f; }
+}
+
+/* ---------- section heads: room name plates ---------- */
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 2rem;
+  padding: 1.1rem clamp(1.25rem, 3.5vw, 3rem);
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.sectionHead h2 {
+  margin: 0;
+  font-family: "Josefin Sans", "Futura", sans-serif;
+  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: lowercase;
+  text-wrap: balance;
+}
+
+.sectionHead span {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--yellow);
+}
+
+.sectionNote {
+  margin: 0;
+  padding: 1.4rem clamp(1.25rem, 3.5vw, 3rem) 0;
+  max-width: 72ch;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #2c2c28;
+  text-wrap: pretty;
+}
+
+/* ---------- schedule of qualities ---------- */
+
+.schedule {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--ink);
+  border-bottom: 12px solid var(--ink);
+}
+
+.schedule li {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  min-height: 74px;
+  padding: 1rem 1.25rem;
+  background: var(--paper);
+}
+
+.cellNumber {
+  flex: none;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.cellText {
+  font-family: "Josefin Sans", "Futura", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.fillRed { background: var(--red) !important; color: #ffffff; }
+.fillBlue { background: var(--blue) !important; color: #ffffff; }
+.fillYellow { background: var(--yellow) !important; color: var(--ink); }
+.fillBlack { background: var(--ink) !important; color: #ffffff; }
+
+/* ---------- the rooms ---------- */
+
+.rooms {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 1.6rem;
+  background: var(--ink);
+  border-top: 10px solid var(--ink);
+  border-bottom: 10px solid var(--ink);
+}
+
+.room {
+  padding: clamp(1.4rem, 3vw, 2.6rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.roomSpan0 { grid-column: span 7; }
+.roomSpan1 { grid-column: span 5; }
+.roomSpan2 { grid-column: span 5; }
+.roomSpan3 { grid-column: span 7; }
+
+.roomTint0 { background: var(--paper); }
+.roomTint1 { background: var(--pale-yellow); }
+.roomTint2 { background: var(--pale-blue); }
+.roomTint3 { background: var(--pale-grey); }
+
+.roomHead {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.3rem;
+}
+
+.roomNumber {
+  flex: none;
+  padding: 0.3rem 0.7rem 0.4rem;
+  background: var(--ink);
+  color: #ffffff;
+  font-family: "Josefin Sans", "Futura", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.roomHead h3 {
+  margin: 0;
+  font-family: "Josefin Sans", "Futura", sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: lowercase;
+  text-wrap: balance;
+}
+
+.roomTag {
+  margin-left: auto;
+  flex: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--grey-text);
+}
+
+.roomFigure {
+  margin: 0 0 1.3rem;
+}
+
+.roomFigure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 6px solid var(--ink);
+  outline: 1px solid rgb(0 0 0 / 0.1);
+  outline-offset: -7px;
+  background: #ffffff;
+}
+
+.motifPanel {
+  display: block;
+  border: 6px solid var(--ink);
+  background: #ffffff;
+}
+
+.motifSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.roomFigure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--grey-text);
+}
+
+.roomText {
+  margin: 0 0 1rem;
+  max-width: 66ch;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #22221e;
+  text-wrap: pretty;
+}
+
+.materialsLabel {
+  margin: auto 0 0.7rem;
+  padding-top: 1.1rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--red);
+}
+
+.materials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.materials li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.75rem;
+  border: 2.5px solid var(--ink);
+  background: rgb(255 255 255 / 0.55);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.materials li::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--red);
+}
+
+.materials li:nth-child(4n + 2)::before { background: var(--blue); }
+.materials li:nth-child(4n + 3)::before { background: var(--yellow); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.materials li:nth-child(4n)::before { background: var(--ink); }
+
+.roomLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.roomLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.7rem 1.2rem;
+  border: 3px solid var(--ink);
+  font-family: "Josefin Sans", "Futura", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.roomLinks a:active {
+  transform: scale(0.97);
+}
+
+.linkLive { background: var(--ink); color: #ffffff; }
+.linkCode { background: transparent; color: var(--ink); }
+.linkVideo { background: var(--red); border-color: var(--red); color: #ffffff; }
+
+@media (hover: hover) and (pointer: fine) {
+  .linkLive:hover { background: var(--blue); border-color: var(--blue); }
+  .linkCode:hover { background: var(--yellow); }
+  .linkVideo:hover { background: var(--red-dark); border-color: var(--red-dark); }
+}
+
+/* ---------- about ---------- */
+
+.aboutRooms {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 10px;
+  background: var(--ink);
+  border-bottom: 10px solid var(--ink);
+}
+
+.aboutRoom {
+  padding: clamp(1.4rem, 3vw, 2.6rem);
+}
+
+.aboutSpan0 { grid-column: span 5; background: var(--paper); }
+.aboutSpan1 { grid-column: span 3; background: var(--pale-blue); }
+.aboutSpan2 { grid-column: span 4; background: var(--pale-yellow); }
+
+.aboutHead {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1.2rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.aboutSquare {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: var(--blue);
+}
+
+.aboutSpan1 .aboutSquare { background: var(--red); }
+.aboutSpan2 .aboutSquare { background: var(--ink); }
+
+.aboutRoom p {
+  margin: 0 0 1rem;
+  font-size: 0.9688rem;
+  line-height: 1.68;
+  color: #22221e;
+  text-wrap: pretty;
+}
+
+.aboutRoom p:last-child {
+  margin-bottom: 0;
+}
+
+.foundation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 2.2rem;
+  padding: 1.5rem clamp(1.25rem, 3.5vw, 3rem);
+  background: var(--yellow);
+  border-bottom: 12px solid var(--ink);
+}
+
+.foundationLabel {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.foundationTitle {
+  margin: 0;
+  font-family: "Josefin Sans", "Futura", sans-serif;
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: lowercase;
+}
+
+.foundationDegree {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ---------- materials index ---------- */
+
+.materialsIndex {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--ink);
+  border-bottom: 12px solid var(--ink);
+}
+
+.materialsIndex li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 58px;
+  padding: 0.8rem 1.1rem;
+  background: var(--paper);
+  font-size: 0.9688rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.materialSquare {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.square0 { background: var(--red); }
+.square1 { background: var(--blue); }
+.square2 { background: var(--yellow); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.square3 { background: var(--ink); }
+
+/* ---------- notices ---------- */
+
+.notices {
+  display: grid;
+  gap: 10px;
+  background: var(--ink);
+  border-bottom: 10px solid var(--ink);
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.2rem);
+  min-height: 96px;
+  padding: 1.4rem clamp(1.25rem, 3.5vw, 3rem);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.noticeNumber {
+  flex: none;
+  font-family: "Josefin Sans", "Futura", sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+
+.noticeTitle {
+  font-family: "Josefin Sans", "Futura", sans-serif;
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.noticeArrow {
+  margin-left: auto;
+  flex: none;
+  font-size: 1.8rem;
+  font-weight: 700;
+  transition: transform 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .notice:hover { background: var(--yellow); }
+  .notice:hover .noticeNumber { color: var(--ink); }
+  .notice:hover .noticeArrow { transform: translateX(5px); }
+}
+
+/* ---------- colophon ---------- */
+
+.colophon {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 12px;
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.colophonMain {
+  padding: clamp(1.6rem, 3.5vw, 3rem);
+}
+
+.colophonName {
+  margin: 0;
+  font-family: "Josefin Sans", "Futura", sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.02;
+  text-transform: lowercase;
+}
+
+.colophonLine {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--yellow);
+}
+
+.colophonNote {
+  margin: 1.2rem 0 0;
+  max-width: 60ch;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: #e8e8e2;
+  text-wrap: pretty;
+}
+
+.colophonLinks {
+  display: grid;
+  align-content: stretch;
+  gap: 3px;
+  background: #ffffff;
+}
+
+.colophonLinks a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0.7rem 1.4rem;
+  background: var(--ink);
+  color: #ffffff;
+  font-family: "Josefin Sans", "Futura", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .colophonLinks a:hover {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+}
+
+/* ---------- responsive: the plan restacks, walls intact ---------- */
+
+@media (max-width: 1024px) {
+  .schedule { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .materialsIndex { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .aboutSpan0 { grid-column: span 6; }
+  .aboutSpan1 { grid-column: span 6; }
+  .aboutSpan2 { grid-column: span 12; }
+}
+
+@media (max-width: 900px) {
+  .name {
+    font-size: clamp(2.55rem, 13vw, 7.4rem);
+  }
+
+  .heroName,
+  .heroPlan,
+  .heroIntro,
+  .titleBlock {
+    grid-column: span 12;
+  }
+
+  .heroPlan { order: 2; }
+  .heroIntro { order: 3; }
+  .titleBlock { order: 4; }
+
+  .contacts {
+    order: 5;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact4 { grid-column: span 2; }
+
+  .roomSpan0,
+  .roomSpan1,
+  .roomSpan2,
+  .roomSpan3 {
+    grid-column: span 12;
+  }
+
+  .colophon { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 0.6rem;
+    padding-bottom: 12.5rem;
+  }
+
+  .sheet { border-width: 8px; }
+
+  .schedule li {
+    min-height: 66px;
+    padding: 0.85rem 0.9rem;
+    gap: 0.65rem;
+  }
+
+  .cellText { font-size: 1.08rem; }
+
+  .materialsIndex { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .materialsIndex li {
+    padding: 0.7rem 0.85rem;
+    gap: 0.6rem;
+  }
+
+  .aboutSpan0,
+  .aboutSpan1,
+  .aboutSpan2 {
+    grid-column: span 12;
+  }
+
+  .titleBlock dl > div {
+    grid-template-columns: 6.2rem minmax(0, 1fr);
+    gap: 0.8rem;
+  }
+
+  .roomTag { display: none; }
+
+  .notice { min-height: 84px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact,
+  .contactArrow,
+  .roomLinks a,
+  .notice,
+  .noticeArrow,
+  .colophonLinks a {
+    transition: none;
+  }
+
+  .contact:hover .contactArrow,
+  .notice:hover .noticeArrow,
+  .roomLinks a:active {
+    transform: none;
+  }
+}

@@ -1,0 +1,801 @@
+/* Style 22 — Experimental poster.
+   Three flat grounds (white, charcoal, one cobalt ink), one tight grotesk,
+   small type at the trim, one treated object per sheet. */
+
+.page {
+  --cobalt: #1e2fd0;
+  --cobalt-deep: #16238f;
+  --cobalt-tint: #7c8aff;
+  --cobalt-pale: #dfe3ff;
+  --charcoal: #17181c;
+  --white: #ffffff;
+  font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: var(--charcoal);
+  color: var(--charcoal);
+  overflow-x: clip;
+  padding-bottom: 7rem;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+.sheet {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  padding: clamp(1.1rem, 3.5vw, 3rem) clamp(1.1rem, 4vw, 3.75rem)
+    clamp(1.4rem, 3.5vw, 2.75rem);
+}
+
+.groundWhite {
+  --bg: #ffffff;
+  --ink: #17181c;
+  --soft: #3d4257;
+  --line: rgba(23, 24, 28, 0.28);
+  --obj: #1e2fd0;
+  --obj-shadow: #1e2fd0;
+  --focus: #1e2fd0;
+}
+
+.groundCharcoal {
+  --bg: #17181c;
+  --ink: #ffffff;
+  --soft: #c9ccd6;
+  --line: rgba(255, 255, 255, 0.32);
+  --obj: #7c8aff;
+  --obj-shadow: #7c8aff;
+  --focus: #ffffff;
+}
+
+.groundCobalt {
+  --bg: #1e2fd0;
+  --ink: #ffffff;
+  --soft: #dfe3ff;
+  --line: rgba(255, 255, 255, 0.4);
+  --obj: #ffffff;
+  --obj-shadow: #17181c;
+  --focus: #ffffff;
+}
+
+.page a:focus-visible {
+  outline: 3px solid var(--focus, #1e2fd0);
+  outline-offset: 3px;
+}
+
+/* Small tight type at the trim, on every sheet. */
+.trimLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 2.25rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.trimLine span:last-child {
+  margin-left: auto;
+}
+
+.footCredits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 2rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.65rem;
+  margin-top: clamp(1.6rem, 4vw, 3rem);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+/* ---------- Hero print ---------- */
+
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.ghost {
+  position: absolute;
+  top: 34%;
+  left: -2%;
+  margin: 0;
+  font-size: clamp(6rem, 19vw, 19rem);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.85;
+  white-space: nowrap;
+  color: rgba(30, 47, 208, 0.09);
+  pointer-events: none;
+  user-select: none;
+}
+
+.heroTop {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-top: clamp(1.2rem, 3vw, 2.25rem);
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.role {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.heroTreatment {
+  margin: 0.3rem 0 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cobalt-deep);
+  text-align: right;
+}
+
+.heroFigure {
+  position: absolute;
+  right: clamp(-7rem, -4vw, -2rem);
+  bottom: 4.5rem;
+  margin: 0;
+  width: min(58vw, 46rem);
+  color: var(--cobalt);
+  pointer-events: none;
+}
+
+.hand {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: burnShimmer 9s ease-in-out infinite alternate;
+}
+
+@keyframes burnShimmer {
+  from { opacity: 1; }
+  to { opacity: 0.93; }
+}
+
+.heroCredits {
+  position: relative;
+  z-index: 2;
+  width: min(27.5rem, 100%);
+  margin-top: clamp(2rem, 6vh, 4.5rem);
+  /* A flat ground cut around the credit block where it crosses the hand. */
+  background: var(--bg);
+  padding: 1rem 1.5rem 0.5rem 0;
+}
+
+.intro {
+  margin: 0 0 1.1rem;
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.22;
+}
+
+.extras {
+  margin: 0 0 1.4rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--soft);
+}
+
+.educationCredit {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0 0 1.4rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.educationCredit span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.educationCredit strong {
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.contacts {
+  border-top: 1px solid var(--line);
+}
+
+.contacts a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.15rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.contacts a:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.feeling {
+  position: relative;
+  z-index: 2;
+  width: fit-content;
+  max-width: 100%;
+  margin: clamp(2.5rem, 7vh, 5rem) 0 0;
+  padding: 0.4rem 1rem 0.4rem 0;
+  background: var(--bg);
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: lowercase;
+}
+
+.keywordCredits {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 1.5rem;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  margin-top: 1.1rem;
+  padding-top: 0.8rem;
+}
+
+.creditLabel {
+  flex: 0 0 auto;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--soft);
+  padding-top: 0.15rem;
+}
+
+.keywordCredits ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.7;
+}
+
+/* ---------- Project prints ---------- */
+
+.printSheet {
+  isolation: isolate;
+}
+
+.printBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 5vw, 5rem);
+  align-items: center;
+  padding-top: clamp(1.4rem, 3.5vw, 2.75rem);
+}
+
+.printBodyFlip .printFigure {
+  order: 2;
+}
+
+.printBodyFlip .printText {
+  order: 1;
+}
+
+.printFigure {
+  margin: 0;
+  min-width: 0;
+}
+
+.objectWrap {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: clamp(20rem, 52vh, 34rem);
+  color: var(--obj);
+}
+
+.objectWrap > svg {
+  display: block;
+  width: min(94%, 33rem);
+  height: auto;
+  max-height: 34rem;
+}
+
+.objectWrap > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.treatmentVeil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Burned to light: the thumbnail overexposed until only cores remain. */
+.treatBurnedThumb > img {
+  filter: grayscale(1) brightness(1.95) contrast(0.8);
+}
+
+.treatBurnedThumb .treatmentVeil {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 70% 55% at 72% 22%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(ellipse 55% 45% at 18% 85%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%);
+}
+
+/* One-ink screen: cobalt shadows, white highlights, halftone dots. */
+.treatScreenThumb {
+  background: var(--cobalt);
+}
+
+.treatScreenThumb > img {
+  filter: grayscale(1) contrast(1.18) brightness(1.04);
+  mix-blend-mode: screen;
+}
+
+.treatScreenThumb .treatmentVeil,
+.treatScreenDrawn .treatmentVeil {
+  opacity: 1;
+  background-image: radial-gradient(circle, rgba(23, 24, 28, 0.34) 1.6px, transparent 1.7px);
+  background-size: 9px 9px;
+  mix-blend-mode: multiply;
+}
+
+.treatScreenDrawn .treatmentVeil {
+  background-image: radial-gradient(circle, rgba(124, 138, 255, 0.55) 1.6px, transparent 1.7px);
+  mix-blend-mode: screen;
+}
+
+/* Cut out: flat silhouette, one hard offset shadow. On white the object
+   is charcoal so the cobalt shadow stays a separate printed shape. */
+.groundWhite .treatCutout {
+  color: var(--charcoal);
+}
+
+.treatCutout > svg {
+  filter: drop-shadow(18px 18px 0 var(--obj-shadow));
+  transform: translate(-9px, -9px);
+}
+
+/* Mapped into one hue: the object is cobalt, the ground is not. */
+.treatHue > svg {
+  transform: scale(1.06);
+}
+
+/* Blurred: everything soft except one sharp detail. */
+.treatBlur > svg {
+  filter: blur(13px);
+  transform: scale(1.08);
+}
+
+.sharpDetail {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: -0.55rem;
+  border-radius: 50%;
+  background: var(--charcoal);
+}
+
+.groundWhite .sharpDetail {
+  background: var(--cobalt-deep);
+}
+
+/* Burned drawn object: white light erasing the ink from one corner. */
+.treatBurnedDrawn > svg {
+  -webkit-mask-image: linear-gradient(215deg, transparent 4%, rgba(0, 0, 0, 0.35) 30%, #000 62%);
+  mask-image: linear-gradient(215deg, transparent 4%, rgba(0, 0, 0, 0.35) 30%, #000 62%);
+}
+
+.treatBurnedDrawn .treatmentVeil {
+  opacity: 1;
+  background: radial-gradient(ellipse 65% 50% at 85% 8%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 68%);
+}
+
+.caption {
+  border-top: 1px solid var(--line);
+  margin-top: 0.9rem;
+  padding-top: 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.printText {
+  min-width: 0;
+  max-width: 34rem;
+}
+
+.printKicker {
+  margin: 0 0 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.printTitle {
+  margin: 0 0 1.1rem;
+  font-size: clamp(2.3rem, 5.2vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+
+.bodyText {
+  margin: 0 0 1rem;
+  font-size: 1.04rem;
+  line-height: 1.62;
+  max-width: 38rem;
+}
+
+.stackCredit {
+  display: grid;
+  gap: 0.3rem;
+  border-top: 1px solid var(--line);
+  margin: 1.4rem 0 0;
+  padding-top: 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+
+.stackCredit span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.printLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+}
+
+.printLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.printLinks a:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* ---------- Sheet titles ---------- */
+
+.sheetTitle {
+  margin: clamp(1.6rem, 4vw, 2.75rem) 0 clamp(1.4rem, 3.5vw, 2.25rem);
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* ---------- About transcript ---------- */
+
+.transcript {
+  border-top: 1px solid var(--line);
+}
+
+.transcriptRow {
+  display: grid;
+  grid-template-columns: minmax(10rem, 16rem) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 4rem);
+  border-bottom: 1px solid var(--line);
+  padding: 1.15rem 0;
+}
+
+.transcriptCredit {
+  margin: 0.3rem 0 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.transcriptRow .bodyText {
+  margin: 0;
+}
+
+/* ---------- Stack credit roll ---------- */
+
+.creditRoll {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.4rem, 3.5vw, 2.5rem) clamp(1rem, 3vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.creditRoll li {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.creditRoll span {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.creditRoll strong {
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Colophon ---------- */
+
+.colophon {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+
+.colophon li {
+  display: grid;
+  grid-template-columns: minmax(6rem, 10rem) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  padding: 0.4rem 0;
+}
+
+.colophonNumber {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--cobalt-deep);
+}
+
+.colophon a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.7rem 0.15rem;
+  color: var(--ink);
+  font-size: clamp(1.15rem, 2.6vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.colophon a:hover {
+  color: var(--cobalt);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.colophonNote {
+  margin: 1.6rem 0 0;
+  max-width: 38rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+/* ---------- Last print ---------- */
+
+.lastPrint {
+  min-height: 72svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.ghostSmall {
+  position: absolute;
+  right: -3%;
+  bottom: 12%;
+  margin: 0;
+  font-size: clamp(4.5rem, 14vw, 13rem);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.85;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+  user-select: none;
+}
+
+.lastPrintBody {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  padding-top: clamp(2rem, 6vh, 4rem);
+}
+
+.lastPrint .feeling {
+  margin: 1.6rem 0;
+  padding-top: 0;
+}
+
+.lastPrint .footCredits {
+  margin-top: auto;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 920px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .heroFigure {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: min(88vw, 30rem);
+    margin: 1rem -4rem -3.5rem auto;
+  }
+
+  .ghost {
+    top: 15%;
+  }
+
+  .heroCredits {
+    width: 100%;
+    max-width: 34rem;
+    margin-top: 1rem;
+  }
+
+  .printBody {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .printBodyFlip .printFigure {
+    order: 1;
+  }
+
+  .printBodyFlip .printText {
+    order: 2;
+  }
+
+  .objectWrap {
+    min-height: clamp(17rem, 62vw, 26rem);
+  }
+
+  .creditRoll {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lastPrintBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .trimLine {
+    gap: 0.35rem 1.1rem;
+    font-size: 0.66rem;
+  }
+
+  .trimLine span:last-child {
+    margin-left: 0;
+  }
+
+  .heroTreatment {
+    display: none;
+  }
+
+  .heroFigure {
+    width: 104vw;
+    margin-right: -5.5rem;
+    margin-bottom: -4.5rem;
+  }
+
+  .keywordCredits {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .transcriptRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.45rem;
+  }
+
+  .creditRoll {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .colophon li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-top: 0.8rem;
+  }
+
+  .treatCutout > svg {
+    filter: drop-shadow(11px 11px 0 var(--obj-shadow));
+    transform: translate(-5px, -5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hand {
+    animation: none;
+  }
+
+  .page a {
+    transition: none;
+  }
+}

@@ -1,0 +1,677 @@
+/* Style 4, Space photography, Path A.
+   Dark sheet: bone ink on #101114, Archivo alone (OFFSET press),
+   one second ink (gold) that lives only on the cord in the plate.
+   No gold type, rules, links or marks anywhere below. */
+
+.page {
+  --sheet: #101114;
+  --bone: #efe9db;
+  --bone-body: #ddd6c6;
+  --bone-muted: #c9c2b0;
+  --bone-faint: #a8a190;
+  --hairline: rgb(239 233 219 / 0.18);
+  --margin: clamp(1.25rem, 4.5vw, 4rem);
+
+  margin: 0;
+  padding-bottom: 8.5rem;
+  overflow-x: clip;
+  background: var(--sheet);
+  color: var(--bone-body);
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+.page a {
+  color: var(--bone);
+  text-decoration-color: rgb(239 233 219 / 0.45);
+  text-underline-offset: 0.22em;
+}
+
+.page a:focus-visible {
+  outline: 2px solid var(--bone);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Hero: the dark sheet ---------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  height: clamp(40rem, 100svh, 61rem);
+  overflow: hidden;
+  background: var(--sheet);
+}
+
+.plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.plateBack {
+  z-index: 0;
+}
+
+.plateFront {
+  z-index: 2;
+}
+
+.heroTop {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3.5vh, 2.25rem) var(--margin) 0;
+}
+
+.heroRole,
+.heroMark {
+  margin: 0;
+  color: var(--bone);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.heroMark {
+  color: var(--bone-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compressed black, fitted to the measure: the name of 11 letters
+   takes the compressed cut, standing on the limb line. */
+.wordmark {
+  position: absolute;
+  z-index: 1;
+  top: 25%;
+  right: var(--margin);
+  left: var(--margin);
+  margin: 0;
+  color: var(--bone);
+  font-size: clamp(3.6rem, 12.6vw, 12rem);
+  font-stretch: 66%;
+  font-weight: 860;
+  line-height: 0.92;
+  letter-spacing: -0.008em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.wordmarkLine {
+  display: block;
+}
+
+.heroFoot {
+  position: absolute;
+  z-index: 3;
+  right: var(--margin);
+  bottom: clamp(1.5rem, 4.5vh, 2.75rem);
+  left: var(--margin);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 6vw, 6rem);
+}
+
+/* OFFSET caption: sentence case, one weight, ragged right, the idea
+   in the first sentence, the credit on its own line. */
+.caption {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--bone-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.credit {
+  display: block;
+  margin-top: 0.65rem;
+  color: var(--bone-faint);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contacts ul {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contacts a {
+  display: inline-block;
+  padding: 0.6rem 0.1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+/* ---------- Intro ---------- */
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1.5rem, 6vw, 6rem);
+  padding: clamp(3.5rem, 9vh, 6.5rem) var(--margin) 0;
+}
+
+.introLead {
+  max-width: 18ch;
+  margin: 0;
+  color: var(--bone);
+  font-size: clamp(2rem, 4.6vw, 3.9rem);
+  font-stretch: 88%;
+  font-weight: 760;
+  line-height: 1.04;
+  letter-spacing: -0.014em;
+  text-wrap: balance;
+}
+
+.introKeyword {
+  color: var(--bone-muted);
+}
+
+.introText {
+  max-width: 52ch;
+  margin: 0;
+  align-self: end;
+  color: var(--bone-muted);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  padding: clamp(4.5rem, 11vh, 8rem) var(--margin) 0;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--hairline);
+  padding-top: 1.1rem;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--bone);
+  font-size: clamp(2.5rem, 6.4vw, 5.6rem);
+  font-stretch: 122%;
+  font-weight: 820;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.sectionCount {
+  margin: 0;
+  color: var(--bone-faint);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.bodyText {
+  max-width: 62ch;
+  margin: 0 0 1rem;
+  color: var(--bone-body);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+/* ---------- Work: plates and captions, staggered ---------- */
+
+.workList {
+  margin-top: clamp(2.5rem, 6vh, 4.5rem);
+}
+
+.product {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.25rem, 4vw, 4rem);
+  align-items: start;
+  padding: clamp(2.25rem, 6vh, 4rem) 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.product:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.productPlate {
+  grid-column: 1 / 8;
+  min-width: 0;
+}
+
+.productText {
+  grid-column: 8 / 13;
+  min-width: 0;
+  padding-top: 0.4rem;
+}
+
+.productFlip .productPlate {
+  grid-column: 6 / 13;
+  order: 2;
+}
+
+.productFlip .productText {
+  grid-column: 1 / 6;
+  order: 1;
+}
+
+/* Unequal plates: the rhythm is decided, not a repeated grid. */
+.product:nth-child(3) .productPlate {
+  grid-column: 1 / 7;
+}
+
+.product:nth-child(3) .productText {
+  grid-column: 7 / 13;
+}
+
+.product:nth-child(6) .productPlate {
+  grid-column: 7 / 13;
+}
+
+.product:nth-child(6) .productText {
+  grid-column: 1 / 7;
+}
+
+.thumbFigure {
+  position: relative;
+  margin: 0;
+  isolation: isolate;
+}
+
+.thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.12) brightness(0.92);
+  outline: 1px solid rgb(239 233 219 / 0.14);
+  outline-offset: -1px;
+}
+
+.thumbGrain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+}
+
+/* Where no thumbnail exists the plate is the product's own number,
+   outlined in bone: a numeral from the record, not decoration. */
+.plateNumeral {
+  margin: 0;
+  color: transparent;
+  -webkit-text-stroke: 2px rgb(239 233 219 / 0.42);
+  font-size: clamp(11rem, 24vw, 21rem);
+  font-stretch: 64%;
+  font-weight: 880;
+  line-height: 0.78;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.productFlip .plateNumeral {
+  text-align: right;
+}
+
+.productIndex {
+  margin: 0 0 0.7rem;
+  color: var(--bone-faint);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.productTitle {
+  margin: 0 0 1.1rem;
+  color: var(--bone);
+  font-size: clamp(2rem, 4.2vw, 3.6rem);
+  font-stretch: 78%;
+  font-weight: 830;
+  line-height: 0.98;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.stackLine {
+  margin: 1.35rem 0 0;
+  color: var(--bone-muted);
+  font-size: 0.9375rem;
+  font-weight: 560;
+  line-height: 1.6;
+}
+
+.linkList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linkList a {
+  display: inline-block;
+  padding: 0.62rem 0.1rem;
+  font-size: 0.9375rem;
+  font-weight: 680;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid rgb(239 233 219 / 0.4);
+}
+
+/* ---------- Keywords ---------- */
+
+.keywordRun {
+  max-width: 22ch;
+  margin: clamp(2.25rem, 6vh, 4rem) 0 0;
+  color: var(--bone);
+  font-size: clamp(1.7rem, 3.6vw, 3rem);
+  font-stretch: 90%;
+  font-weight: 680;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.keywordQuiet {
+  color: var(--bone-faint);
+}
+
+.keywordDot {
+  color: var(--bone-faint);
+}
+
+/* ---------- About ---------- */
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(1.5rem, 6vw, 6rem);
+  margin-top: clamp(2.25rem, 6vh, 4rem);
+}
+
+.education {
+  align-self: start;
+  border-top: 2px solid var(--bone);
+  padding-top: 1rem;
+}
+
+.educationSchool {
+  margin: 0;
+  color: var(--bone);
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-stretch: 86%;
+  font-weight: 780;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.educationDegree {
+  margin: 0.6rem 0 0;
+  color: var(--bone-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.aboutText {
+  min-width: 0;
+}
+
+.passage {
+  padding: 1.6rem 0 0.6rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.passage:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* ---------- Tech stack index ---------- */
+
+.stackIndex {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 4vw, 4rem);
+  margin: clamp(2.25rem, 6vh, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stackIndex li {
+  padding: 0.72rem 0;
+  border-top: 1px solid var(--hairline);
+  color: var(--bone-body);
+  font-size: 1rem;
+  font-weight: 560;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Writing ---------- */
+
+.blogList {
+  margin: clamp(2.25rem, 6vh, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blogList li {
+  border-top: 1px solid var(--hairline);
+}
+
+.blogList a {
+  display: block;
+  max-width: 34ch;
+  padding: 1.3rem 0;
+  color: var(--bone);
+  font-size: clamp(1.35rem, 2.8vw, 2.2rem);
+  font-stretch: 88%;
+  font-weight: 720;
+  line-height: 1.18;
+  letter-spacing: -0.008em;
+  text-decoration: none;
+  text-wrap: balance;
+}
+
+/* ---------- Foot ---------- */
+
+.foot {
+  margin-top: clamp(5rem, 12vh, 8.5rem);
+  padding: 1.4rem var(--margin) 0;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1rem clamp(2rem, 6vw, 5rem);
+}
+
+.footName {
+  margin: 0;
+  color: var(--bone);
+  font-size: 1.25rem;
+  font-stretch: 78%;
+  font-weight: 820;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.footContacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footContacts a {
+  display: inline-block;
+  padding: 0.62rem 0.1rem;
+  font-size: 0.9375rem;
+  font-weight: 620;
+  text-decoration: none;
+}
+
+.footCredit {
+  margin: 0 0 0 auto;
+  color: var(--bone-faint);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Hover: colour only, real pointers only ---------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .page a {
+    transition: color 150ms ease, text-decoration-color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .contacts a:hover,
+  .footContacts a:hover {
+    color: var(--bone-muted);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+
+  .linkList a:hover {
+    color: var(--bone-muted);
+    border-bottom-color: var(--bone);
+  }
+
+  .blogList a:hover {
+    color: var(--bone-muted);
+  }
+}
+
+/* ---------- Small sheets ---------- */
+
+@media (max-width: 56rem) {
+  .hero {
+    height: clamp(38rem, 100svh, 46rem);
+  }
+
+  .wordmark {
+    top: 29%;
+    font-size: clamp(3.2rem, 16.5vw, 6rem);
+  }
+
+  .heroFoot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+  }
+
+  .caption {
+    max-width: 34ch;
+    font-size: 0.9375rem;
+  }
+
+  .contacts ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.1rem 1.3rem;
+  }
+
+  .intro,
+  .aboutGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product,
+  .productFlip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+  }
+
+  .productPlate,
+  .productText,
+  .productFlip .productPlate,
+  .productFlip .productText,
+  .product:nth-child(3) .productPlate,
+  .product:nth-child(3) .productText,
+  .product:nth-child(6) .productPlate,
+  .product:nth-child(6) .productText {
+    grid-column: 1 / -1;
+    order: initial;
+  }
+
+  .plateNumeral {
+    font-size: clamp(8rem, 38vw, 12rem);
+  }
+
+  .productFlip .plateNumeral {
+    text-align: left;
+  }
+
+  .stackIndex {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footCredit {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 30rem) {
+  .heroMark {
+    display: none;
+  }
+
+  .sectionTitle {
+    font-size: clamp(2.1rem, 12vw, 3rem);
+  }
+
+  .sectionCount {
+    display: none;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .page a {
+    transition: none;
+  }
+}
