@@ -1,5 +1,5 @@
-import { Style34 } from "../../src/poster-styles/Style34";
+import { StyleThirtyFour } from "../../src/poster-styles/Style34";
 
-export default function Style34Page() {
-  return <Style34 />;
+export default function StyleThirtyFourPage() {
+  return <StyleThirtyFour />;
 }

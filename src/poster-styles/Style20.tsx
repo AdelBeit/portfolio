@@ -1,5 +1,5 @@
 import Head from "next/head";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import {
   ABOUT,
   BLOGPOSTS,
@@ -10,6 +10,14 @@ import {
 } from "../data/portfolio.data";
 import { FavoritesFooter, StylePager } from "./StylePager";
 import styles from "../../styles/Style20.module.css";
+
+/* Style 20, photo doodle / second world, Path A.
+   Each sheet is one trimmed picture: colour runs off the top and side
+   trims and stops at a clean cut along its own lowest row of dark
+   things. Below the cut is bare cream paper, where one tiny felt-tip
+   person gives something in the picture a second job, beside one short
+   handwritten aside. The printed matter of the portfolio sits lower on
+   the same paper, clear of the drawing. */
 
 const contactLinks = [
   ["GitHub", ABOUT.LINKS.GITHUB],
@@ -44,423 +52,672 @@ function prettyTechName(name: string) {
   return names[name] || name.replace(/^\w/, (c) => c.toUpperCase());
 }
 
-/* ---- the tiny felt-tip builder: one person, many second jobs ---- */
-type Pose = "climb" | "push" | "carry" | "sit" | "reach" | "wave" | "sleep" | "pull";
+function Contacts({ label }: { label: string }) {
+  return (
+    <nav className={styles.contacts} aria-label={label}>
+      {contactLinks.map(([text, href]) => (
+        <a
+          key={text}
+          href={href}
+          {...(href.startsWith("http")
+            ? { target: "_blank", rel: "noreferrer" }
+            : {})}>
+          {text}
+        </a>
+      ))}
+    </nav>
+  );
+}
 
-function Builder({ pose = "wave", flip = false }: { pose?: Pose; flip?: boolean }) {
-  const arms: Record<Pose, ReactNode> = {
-    climb: <path d="M0 -34 L14 -52 M0 -34 L-12 -18" />,
-    push: <path d="M0 -34 L20 -40 M0 -34 L19 -28" />,
-    carry: <path d="M0 -34 L16 -48 M0 -34 L-15 -46" />,
-    sit: <path d="M0 -34 L16 -22 M0 -34 L-10 -20" />,
-    reach: <path d="M0 -34 L18 -54 M0 -34 L-13 -26" />,
-    wave: <path d="M0 -34 L16 -56 M0 -34 L-14 -24" />,
-    sleep: <path d="M0 -34 L14 -26 M0 -34 L-12 -28" />,
-    pull: <path d="M0 -34 L-20 -44 M0 -34 L-19 -32" />,
-  };
-  const legs: Record<Pose, ReactNode> = {
-    climb: <path d="M0 -12 L13 2 L13 16 M0 -12 L-11 4 L-4 18" />,
-    push: <path d="M0 -12 L-14 6 L-20 20 M0 -12 L10 4 L18 16" />,
-    carry: <path d="M0 -12 L-9 8 L-12 22 M0 -12 L11 6 L16 20" />,
-    sit: <path d="M0 -12 L20 -10 L24 6 M0 -12 L14 -4 L26 -2" />,
-    reach: <path d="M0 -12 L-8 8 L-10 22 M0 -12 L9 8 L13 22" />,
-    wave: <path d="M0 -12 L-9 8 L-11 22 M0 -12 L10 8 L14 22" />,
-    sleep: <path d="M0 -12 L18 -6 L30 -8 M0 -12 L16 0 L28 2" />,
-    pull: <path d="M0 -12 L14 4 L24 12 M0 -12 L8 10 L6 24" />,
-  };
+/* The aside: one short handwritten sentence, set letter by letter so no
+   two of the same letter sit quite alike, tilted up to the right, with
+   a short pen stroke under it on some sheets. */
+function Aside({
+  text,
+  tilt,
+  seed,
+  stroke,
+  className,
+}: {
+  text: string;
+  tilt: number;
+  seed: number;
+  stroke?: boolean;
+  className?: string;
+}) {
+  let i = 0;
+  return (
+    <p
+      className={`${styles.aside} ${className ?? ""}`}
+      style={{ "--tilt": `${-tilt}deg` } as CSSProperties}>
+      <span className={styles.asideWords} aria-hidden="true">
+        {text.split(" ").map((word, w) => (
+          <span key={w} className={styles.asideWord}>
+            {word.split("").map((letter, l) => {
+              const n = seed * 31 + i++ * 17;
+              const dy = Math.sin(n) * 0.045;
+              const rot = Math.sin(n * 1.7) * 2.4;
+              return (
+                <span
+                  key={l}
+                  className={styles.asideLetter}
+                  style={{
+                    transform: `translateY(${dy.toFixed(3)}em) rotate(${rot.toFixed(2)}deg)`,
+                  }}>
+                  {letter}
+                </span>
+              );
+            })}
+          </span>
+        ))}
+      </span>
+      <span className={styles.srOnly}>{text}</span>
+      {stroke ? (
+        <svg
+          className={styles.asideStroke}
+          viewBox="0 0 120 10"
+          aria-hidden="true">
+          <path d="M3 7 Q 58 2 117 5" />
+        </svg>
+      ) : null}
+    </p>
+  );
+}
+
+/* One tiny person, drawn in one warm-black felt-tip line. The clothes
+   are the paper itself; at most one small part is solid, and it changes
+   from sheet to sheet. */
+type Pose = "reach" | "push" | "sit" | "carry" | "wave" | "hold";
+type Solid = "cap" | "shoes" | "hair" | "bag" | "none";
+
+const POSES: Record<Pose, { arms: string; legs: string }> = {
+  reach: {
+    arms: "M0 -30 L15 -50 M0 -30 L-13 -22",
+    legs: "M0 -10 L-8 8 L-10 22 M0 -10 L9 8 L13 22",
+  },
+  push: {
+    arms: "M0 -30 L19 -36 M0 -30 L18 -24",
+    legs: "M0 -10 L-14 6 L-20 20 M0 -10 L10 4 L18 16",
+  },
+  sit: {
+    arms: "M0 -30 L14 -18 M0 -30 L-12 -18",
+    legs: "M0 -10 L19 -8 L23 8 M0 -10 L13 -2 L25 0",
+  },
+  carry: {
+    arms: "M0 -30 L14 -44 M0 -30 L-14 -42",
+    legs: "M0 -10 L-9 8 L-12 22 M0 -10 L11 6 L16 20",
+  },
+  wave: {
+    arms: "M0 -30 L15 -52 M0 -30 L-13 -20",
+    legs: "M0 -10 L-9 8 L-11 22 M0 -10 L10 8 L14 22",
+  },
+  hold: {
+    arms: "M0 -30 L16 -40 M0 -30 L-6 -14",
+    legs: "M0 -10 L-8 8 L-10 22 M0 -10 L9 8 L13 22",
+  },
+};
+
+function Person({
+  pose,
+  solid,
+  flip,
+}: {
+  pose: Pose;
+  solid: Solid;
+  flip?: boolean;
+}) {
   return (
     <g
-      className={styles.builder}
-      transform={flip ? "scale(-1 1)" : undefined}
-      fill="none"
-      strokeLinecap="round"
-      strokeLinejoin="round">
-      <circle cx="0" cy="-46" r="10" fill="#f6efdd" />
-      <path d="M-10 -50 Q0 -60 10 -50" />
-      <path d="M0 -36 L0 -12" />
-      {arms[pose]}
-      {legs[pose]}
+      className={styles.person}
+      transform={flip ? "scale(-1 1)" : undefined}>
+      <circle cx="0" cy="-42" r="9.5" className={styles.paperFill} />
+      <circle cx="3.4" cy="-43" r="1.15" className={styles.solidFill} />
+      {solid === "hair" ? (
+        <path d="M-9.5 -44 A9.5 9.5 0 0 1 9.5 -44 L9.5 -47 A9.5 9.5 0 0 0 -9.5 -47 Z" className={styles.solidFill} />
+      ) : solid === "cap" ? (
+        <path d="M-10 -46 A10 10 0 0 1 10 -46 L17 -44 L-10 -43 Z" className={styles.solidFill} />
+      ) : (
+        <path d="M-9 -47 Q0 -54 9 -47" />
+      )}
+      <path d="M0 -32 L0 -10" />
+      <path d={POSES[pose].arms} />
+      <path d={POSES[pose].legs} />
+      {solid === "shoes" ? (
+        <g className={styles.solidFill}>
+          <ellipse cx="-11" cy="23" rx="5" ry="2.4" />
+          <ellipse cx="15" cy="23" rx="5" ry="2.4" />
+        </g>
+      ) : null}
+      {solid === "bag" ? (
+        <path d="M-4 -26 L-17 -8 L-6 -4 L2 -20 Z" className={styles.solidFill} />
+      ) : null}
     </g>
   );
 }
 
-/* ---- hero colour scene: drawn, cropped by one clean cut ---- */
-function HeroScene() {
-  return (
-    <svg viewBox="0 0 1200 540" preserveAspectRatio="xMidYMax slice" aria-hidden="true" className={styles.sceneSvg}>
-      <defs>
-        <linearGradient id="s20sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#2e7f96" />
-          <stop offset="0.55" stopColor="#7fb8a4" />
-          <stop offset="1" stopColor="#e8c98a" />
-        </linearGradient>
-      </defs>
-      <rect width="1200" height="540" fill="url(#s20sky)" />
-      <circle cx="965" cy="128" r="74" fill="#e9a13b" />
-      <circle cx="965" cy="128" r="98" fill="#e9a13b" opacity="0.25" />
-      <g fill="#f4ead2" opacity="0.9">
-        <ellipse cx="210" cy="110" rx="120" ry="26" />
-        <ellipse cx="300" cy="92" rx="80" ry="22" />
-        <ellipse cx="640" cy="76" rx="100" ry="20" />
-      </g>
-      <path d="M0 330 Q220 240 460 316 T1200 300 V540 H0 Z" fill="#4d7c5f" />
-      <path d="M0 400 Q300 320 620 392 T1200 384 V540 H0 Z" fill="#33573f" />
-      {/* rooftops: lowest row, all bottoms on the cut */}
+/* The act: one verb, one prop, and the prop's line starts exactly on
+   the picture's cut edge at the top of this drawing. */
+type Act =
+  | "hose"
+  | "cable"
+  | "boat"
+  | "door"
+  | "tile"
+  | "swing"
+  | "pencil"
+  | "circle"
+  | "scarf";
+
+function ActFigure({
+  act,
+  pose,
+  solid,
+  flip,
+}: {
+  act: Act;
+  pose: Pose;
+  solid: Solid;
+  flip?: boolean;
+}) {
+  const prop: Record<Act, ReactNode> = {
+    hose: (
       <g>
-        <rect x="0" y="420" width="170" height="120" fill="#b5533c" />
-        <path d="M-10 420 L85 366 L180 420 Z" fill="#7c3524" />
-        <rect x="170" y="448" width="150" height="92" fill="#d98e4a" />
-        <path d="M160 448 L245 398 L330 448 Z" fill="#8a4b2a" />
-        <rect x="820" y="436" width="180" height="104" fill="#c96f4a" />
-        <path d="M808 436 L910 380 L1012 436 Z" fill="#7c3524" />
-        <rect x="1000" y="460" width="200" height="80" fill="#a44a38" />
-        <path d="M990 460 L1100 408 L1210 460 Z" fill="#6e2f20" />
-        <rect x="320" y="470" width="130" height="70" fill="#e0aa5e" />
-        <path d="M312 470 L385 428 L458 470 Z" fill="#8a4b2a" />
-        <rect x="700" y="472" width="120" height="68" fill="#b5533c" />
-        <path d="M692 472 L760 432 L828 472 Z" fill="#7c3524" />
+        <path d="M120 2 C 96 44, 150 66, 128 104 C 116 124, 132 138, 142 150" />
+        <path d="M142 150 L156 128" />
+        <path d="M160 118 l10 -16 M150 112 l4 -19 M170 126 l16 -10" />
+        <circle cx="178" cy="96" r="1.8" className={styles.solidFill} />
+        <circle cx="158" cy="86" r="1.8" className={styles.solidFill} />
+        <circle cx="192" cy="110" r="1.8" className={styles.solidFill} />
       </g>
-      <g fill="#f7d774">
-        {[40, 95, 205, 262, 352, 398, 736, 776, 862, 922, 1044, 1112].map((x, i) => (
-          <rect key={x} x={x} y={i % 2 ? 492 : 470} width="22" height="30" rx="2" />
-        ))}
+    ),
+    cable: (
+      <g>
+        <path d="M120 2 C 104 40, 142 58, 126 92 C 116 114, 130 128, 138 140" />
+        <rect x="130" y="138" width="17" height="13" rx="3" className={styles.paperFill} />
+        <path d="M135 151 v9 M143 151 v9" />
       </g>
-      {/* the giant bracket, standing among the houses like a structure */}
-      <path
-        d="M600 150 q-58 10 -58 78 q0 52 -34 66 q34 14 34 66 q0 68 58 78"
-        fill="none"
-        stroke="#1d2433"
-        strokeWidth="34"
-        strokeLinecap="round"
-      />
-      <path
-        d="M600 150 q-58 10 -58 78 q0 52 -34 66 q34 14 34 66 q0 68 58 78"
-        fill="none"
-        stroke="#f2e3bd"
-        strokeWidth="6"
-        strokeLinecap="round"
-        opacity="0.55"
-      />
-      <g stroke="#274435" strokeWidth="7" strokeLinecap="round">
-        <path d="M120 420 v-52 M120 392 l-26 -22 M120 384 l24 -26" />
-        <path d="M1076 460 v-46 M1076 436 l-22 -20 M1076 430 l20 -22" />
+    ),
+    boat: (
+      <g>
+        <path d="M120 2 L120 96" />
+        <path d="M74 132 L166 132 L146 158 L94 158 Z" className={styles.paperFill} />
+        <path d="M120 96 L120 132 M120 96 L152 132 M120 96 L88 132" />
       </g>
-      <circle cx="120" cy="352" r="30" fill="#3f6b4c" />
-      <circle cx="1076" cy="398" r="26" fill="#3f6b4c" />
-      <g stroke="#1d2433" strokeWidth="3" fill="none" strokeLinecap="round" opacity="0.7">
-        <path d="M430 140 q10 -10 20 0 q10 -10 20 0" />
-        <path d="M500 104 q8 -8 16 0 q8 -8 16 0" />
+    ),
+    door: (
+      <g>
+        <path d="M84 2 L156 2 L166 96 L94 96 Z" className={styles.paperFill} />
+        <circle cx="150" cy="52" r="2.4" className={styles.solidFill} />
+        <path d="M104 96 L128 168" />
       </g>
-    </svg>
-  );
-}
-
-/* pen continuation below the cut: bracket outline + builder + ladder */
-function HeroDoodle() {
-  return (
-    <svg viewBox="0 0 1200 170" preserveAspectRatio="xMidYMin meet" aria-hidden="true" className={styles.doodleSvg}>
-      <g fill="none" strokeLinecap="round">
-        <path
-          d="M600 4 q-40 6 -40 52 q0 36 -24 46 q24 10 24 46 q0 10 4 16"
-          className={styles.penStroke}
-          strokeDasharray="1 0"
-        />
-        <path d="M470 164 L548 18 M512 164 L590 18" className={styles.penStroke} />
-        {[140, 112, 84, 56, 30].map((y, i) => (
-          <path key={y} d={`M${482 + i * 13} ${y} L${524 + i * 13} ${y}`} className={styles.penStroke} />
-        ))}
-        <path d="M640 164 h120 M640 164 q60 -14 120 0" className={styles.penStroke} />
-        <rect x="676" y="118" width="44" height="46" className={styles.penStroke} fill="#f6efdd" />
-        <path d="M698 118 v46 M676 141 h44" className={styles.penStroke} />
-        <path d="M60 164 h300 M840 164 h300" className={styles.penStroke} strokeDasharray="2 9" />
+    ),
+    tile: (
+      <g>
+        <g transform="rotate(-7 120 62)">
+          <rect x="66" y="4" width="108" height="108" rx="10" className={styles.paperFill} />
+          <text x="120" y="92" textAnchor="middle" className={styles.tileLetter}>
+            Q
+          </text>
+          <text x="158" y="104" textAnchor="middle" className={styles.tileScore}>
+            10
+          </text>
+        </g>
+        <path d="M96 118 L122 160" />
       </g>
-      <g transform="translate(540 78)">
-        <Builder pose="climb" />
+    ),
+    swing: (
+      <g>
+        <path d="M88 2 L104 140 M152 2 L136 140" />
+        <path d="M92 142 L148 142" />
       </g>
-      <g transform="translate(806 140)">
-        <Builder pose="push" flip />
+    ),
+    pencil: (
+      <g>
+        <path d="M96 2 L150 128 L136 138 L82 12 Z" className={styles.paperFill} />
+        <path d="M150 128 L162 146 L136 138 M88 22 L102 14" />
+        <rect x="128" y="150" width="52" height="52" rx="5" className={styles.paperFill} />
+        <path d="M140 178 l10 11 l20 -24" />
       </g>
-    </svg>
-  );
-}
-
-/* ---- individual drawn colour scenes for projects without prints ---- */
-function ProjectScene({ index }: { index: number }) {
-  const common = {
-    viewBox: "0 0 1200 380",
-    preserveAspectRatio: "xMidYMax slice",
-    "aria-hidden": true as const,
-    className: styles.sceneSvg,
+    ),
+    circle: (
+      <g>
+        <path d="M120 2 C 84 30, 76 62, 92 92" strokeDasharray="2 8" />
+        <circle cx="120" cy="112" r="27" className={styles.paperFill} />
+        <circle cx="120" cy="112" r="4" />
+      </g>
+    ),
+    scarf: (
+      <g>
+        <path d="M120 2 C 104 36, 138 54, 124 88 C 114 112, 128 126, 142 140 L176 168 L164 182 L128 152 C 108 134, 100 112, 110 88 C 120 64, 96 40, 104 8" className={styles.paperFill} />
+        <path d="M116 34 h12 M112 66 h12 M120 100 h12 M140 140 l9 8 M158 158 l9 8" />
+      </g>
+    ),
   };
-  switch (index) {
-    case 0:
-      return (
-        <svg {...common}>
-          <rect width="1200" height="380" fill="#31456e" />
-          <circle cx="180" cy="90" r="52" fill="#e9a13b" />
-          <path d="M0 300 Q300 220 600 290 T1200 280 V380 H0Z" fill="#22304f" />
-          <g fill="#f2e3bd">
-            {[140, 320, 520, 740, 950].map((x, i) => (
+  return (
+    <svg
+      className={styles.actFigure}
+      viewBox="0 0 240 252"
+      aria-hidden="true"
+      focusable="false">
+      <g className={styles.pen}>{prop[act]}</g>
+      <g transform={`translate(120 ${act === "swing" ? 150 : 196})`}>
+        <Person pose={pose} solid={solid} flip={flip} />
+      </g>
+    </svg>
+  );
+}
+
+/* Colour pictures for the sheets with no screenshot of their own: a
+   place seen from a viewpoint, colour across the top, and one row of
+   dark, uneven things across the bottom that the cut will follow.
+   Shade goes near-black; nothing is framed and no word is drawn in. */
+function Scene({ variant }: { variant: string }) {
+  const id = `s20-${variant}`;
+  const row = (shapes: ReactNode, fill: string) => (
+    <g fill={fill}>
+      <rect x="0" y="612" width="1440" height="148" />
+      {shapes}
+    </g>
+  );
+  const scenes: Record<string, ReactNode> = {
+    hero: (
+      <>
+        <rect width="1440" height="760" fill={`url(#${id})`} />
+        <circle cx="1148" cy="196" r="86" fill="#e8c98f" opacity="0.85" />
+        <path d="M0 470 Q360 386 760 448 T1440 428 V760 H0 Z" fill="#5d6b57" />
+        {row(
+          <>
+            {[0, 210, 430, 660, 900, 1130].map((x, i) => (
               <g key={x}>
-                <rect x={x} y={120 + (i % 3) * 36} width="10" height="86" rx="4" />
-                <ellipse cx={x - 8} cy={206 + (i % 3) * 36} rx="20" ry="14" transform={`rotate(-18 ${x - 8} ${206 + (i % 3) * 36})`} />
+                <rect x={x} y={512 + (i % 3) * 26} width="240" height="248" />
+                <path d={`M${x - 18} ${512 + (i % 3) * 26} L${x + 120} ${438 + (i % 3) * 26} L${x + 258} ${512 + (i % 3) * 26} Z`} />
+                <rect x={x + 158} y={416 + (i % 3) * 26} width="26" height="74" />
               </g>
             ))}
-          </g>
-          <g fill="#b5533c">
-            <rect x="60" y="286" width="120" height="94" />
-            <rect x="1020" y="286" width="120" height="94" />
-          </g>
-          <g fill="#1d2433">
-            <circle cx="120" cy="322" r="26" /><circle cx="120" cy="362" r="14" />
-            <circle cx="1080" cy="322" r="26" /><circle cx="1080" cy="362" r="14" />
-          </g>
-        </svg>
-      );
-    case 1:
-      return (
-        <svg {...common}>
-          <rect width="1200" height="380" fill="#7fb8a4" />
-          <path d="M0 320 Q400 260 1200 316 V380 H0Z" fill="#4d7c5f" />
-          <g>
-            {Array.from({ length: 7 }, (_, c) =>
-              Array.from({ length: 3 }, (_, r) => (
-                <rect
-                  key={`${c}-${r}`}
-                  x={190 + c * 118}
-                  y={56 + r * 92}
-                  width="98"
-                  height="76"
-                  rx="6"
-                  fill={(c + r) % 5 === 0 ? "#e9a13b" : "#f4ead2"}
-                />
-              )),
-            )}
-          </g>
-          <path d="M160 40 h880" stroke="#b5533c" strokeWidth="16" strokeLinecap="round" />
-        </svg>
-      );
-    case 2:
-      return (
-        <svg {...common}>
-          <rect width="1200" height="380" fill="#a8c8b8" />
-          <circle cx="1040" cy="80" r="48" fill="#e9a13b" />
-          <path d="M0 330 Q600 280 1200 330 V380 H0Z" fill="#5d8a68" />
-          {[
-            [80, "#b5533c"], [330, "#d98e4a"], [580, "#c96f4a"], [830, "#a44a38"],
-          ].map(([x, fill]) => (
-            <g key={String(x)}>
-              <rect x={Number(x)} y="238" width="210" height="142" fill={String(fill)} />
-              <path d={`M${Number(x) - 14} 238 L${Number(x) + 105} 162 L${Number(x) + 224} 238Z`} fill="#6e2f20" />
-              <rect x={Number(x) + 82} y="300" width="46" height="80" fill="#f7d774" />
-            </g>
+            <path d="M742 470 v-96 M706 398 h72 M718 374 h48" stroke="#241a10" strokeWidth="9" />
+          </>,
+          "#241a10",
+        )}
+        <g fill="#e9c46a" opacity="0.9">
+          {[70, 300, 540, 790, 1010, 1240].map((x, i) => (
+            <rect key={x} x={x} y={580 + (i % 2) * 44} width="26" height="36" />
           ))}
-        </svg>
-      );
-    case 3:
-      return (
-        <svg {...common}>
-          <rect width="1200" height="380" fill="#e8c98a" />
-          <path d="M0 330 Q600 286 1200 330 V380 H0Z" fill="#c98d4a" />
-          {[
-            [110, "S", -6], [300, "C", 4], [490, "R", -3], [680, "A", 5], [870, "B", -5],
-          ].map(([x, letter, rot]) => (
-            <g key={String(letter)} transform={`rotate(${rot} ${Number(x) + 80} 250)`}>
-              <rect x={Number(x)} y="170" width="160" height="160" rx="14" fill="#f4ead2" stroke="#8a4b2a" strokeWidth="6" />
-              <text x={Number(x) + 80} y="292" textAnchor="middle" fontSize="110" fontWeight="800" fill="#31456e" fontFamily="Archivo, sans-serif">
-                {letter}
-              </text>
-              <text x={Number(x) + 132} y="322" textAnchor="middle" fontSize="30" fill="#8a4b2a" fontFamily="Archivo, sans-serif">
-                {String(letter) === "A" ? "1" : "3"}
-              </text>
-            </g>
+        </g>
+      </>
+    ),
+    shelter: (
+      <>
+        <rect width="1440" height="760" fill={`url(#${id})`} />
+        <circle cx="268" cy="172" r="70" fill="#f0d9a8" opacity="0.9" />
+        <path d="M0 500 Q480 420 960 478 T1440 462 V760 H0 Z" fill="#7a7a52" />
+        {row(
+          <>
+            {[40, 300, 560, 820, 1080].map((x, i) => (
+              <g key={x}>
+                <path d={`M${x} 760 V${548 + (i % 2) * 30} A95 95 0 0 1 ${x + 190} ${548 + (i % 2) * 30} V760 Z`} />
+              </g>
+            ))}
+          </>,
+          "#20160e",
+        )}
+        <g fill="#e9c46a" opacity="0.85">
+          {[120, 380, 640, 900, 1160].map((x) => (
+            <rect key={x} x={x} y="596" width="24" height="34" rx="12" />
           ))}
-        </svg>
-      );
-    case 4:
-      return (
-        <svg {...common}>
-          <rect width="1200" height="380" fill="#31456e" />
-          <circle cx="150" cy="84" r="44" fill="#f4ead2" />
-          <g fill="#7fb8a4">
-            {Array.from({ length: 28 }, (_, i) => {
-              const h = 60 + Math.abs(Math.sin(i * 1.7)) * 190;
-              return <rect key={i} x={70 + i * 39} y={380 - h} width="22" height={h} rx="9" />;
-            })}
-          </g>
-          <path d="M880 96 q90 -34 180 0 v150 q-90 -34 -180 0Z" fill="#f4ead2" />
-          <path d="M970 78 v150" stroke="#b5533c" strokeWidth="8" />
-        </svg>
-      );
-    case 5:
-      return (
-        <svg {...common}>
-          <rect width="1200" height="380" fill="#8fb4c7" />
-          <path d="M0 336 Q600 300 1200 336 V380 H0Z" fill="#4d7c8a" />
-          <rect x="300" y="46" width="600" height="334" fill="#f4ead2" />
-          <rect x="300" y="46" width="600" height="52" fill="#31456e" />
-          {[140, 216, 292].map((y) => (
-            <g key={y}>
-              <rect x="348" y={y} width="340" height="44" rx="6" fill="#fff" stroke="#b9c4c9" strokeWidth="4" />
-              <rect x="724" y={y} width="44" height="44" rx="6" fill="#fff" stroke="#31456e" strokeWidth="5" />
-              <path d={`M732 ${y + 24} l10 10 l18 -22`} fill="none" stroke="#b3382c" strokeWidth="7" strokeLinecap="round" />
-            </g>
+        </g>
+      </>
+    ),
+    scrabble: (
+      <>
+        <rect width="1440" height="760" fill={`url(#${id})`} />
+        <circle cx="1206" cy="158" r="62" fill="#e8dcc0" opacity="0.8" />
+        <path d="M0 520 Q720 452 1440 516 V760 H0 Z" fill="#4c5b43" />
+        {row(
+          <>
+            {[30, 268, 506, 744, 982, 1220].map((x, i) => (
+              <rect
+                key={x}
+                x={x}
+                y={486 + (i % 3) * 34}
+                width="196"
+                height="274"
+                rx="16"
+                transform={`rotate(${i % 2 ? 2.4 : -2} ${x + 98} 620)`}
+              />
+            ))}
+          </>,
+          "#1e1a12",
+        )}
+      </>
+    ),
+    audio: (
+      <>
+        <rect width="1440" height="760" fill={`url(#${id})`} />
+        <circle cx="300" cy="168" r="58" fill="#e6d7b8" opacity="0.85" />
+        <path d="M0 512 Q720 438 1440 506 V760 H0 Z" fill="#54455e" />
+        {row(
+          <>
+            {Array.from({ length: 15 }, (_, i) => (
+              <rect
+                key={i}
+                x={18 + i * 96}
+                y={452 + ((i * 37) % 92)}
+                width="72"
+                height="308"
+                rx="8"
+              />
+            ))}
+          </>,
+          "#1b1420",
+        )}
+        <g fill="#c9a86a" opacity="0.8">
+          {Array.from({ length: 15 }, (_, i) => (
+            <rect key={i} x={38 + i * 96} y={492 + ((i * 37) % 92)} width="32" height="7" />
           ))}
-          <path d="M930 250 l0 96 l26 -24 l16 40 l20 -8 l-16 -38 l34 0Z" fill="#1d2433" />
-        </svg>
-      );
-    case 6:
-      return (
-        <svg {...common}>
-          <rect width="1200" height="380" fill="#2e4a5e" />
-          <path d="M0 344 Q600 306 1200 344 V380 H0Z" fill="#1d3342" />
-          <g fill="#e9a13b">
-            <circle cx="180" cy="110" r="34" /><circle cx="1020" cy="90" r="26" /><circle cx="860" cy="200" r="20" />
-          </g>
-          <g fill="#7fb8a4">
-            <rect x="330" y="80" width="72" height="72" rx="14" transform="rotate(14 366 116)" />
-            <rect x="620" y="150" width="60" height="60" rx="12" transform="rotate(-12 650 180)" />
-          </g>
-          <path d="M520 70 l26 52 l58 8 l-42 40 l10 58 l-52 -28 l-52 28 l10 -58 l-42 -40 l58 -8Z" fill="#f2e3bd" />
-          <path d="M140 250 q60 -40 120 0 q60 40 120 0" fill="none" stroke="#f4ead2" strokeWidth="8" strokeLinecap="round" />
-          <path d="M780 300 q60 -40 120 0 q60 40 120 0" fill="none" stroke="#b5533c" strokeWidth="8" strokeLinecap="round" />
-        </svg>
-      );
-    default:
-      return (
-        <svg {...common}>
-          <rect width="1200" height="380" fill="#3a2e4f" />
-          <rect x="180" y="60" width="840" height="320" fill="#1d2433" />
-          <rect x="180" y="60" width="840" height="64" fill="#b5533c" />
-          <g fill="#f7d774">
-            {Array.from({ length: 14 }, (_, i) => (
-              <circle key={i} cx={216 + i * 60} cy="92" r="11" />
+        </g>
+      </>
+    ),
+    autofill: (
+      <>
+        <rect width="1440" height="760" fill={`url(#${id})`} />
+        <circle cx="1150" cy="180" r="66" fill="#dfe4d8" opacity="0.75" />
+        <path d="M0 516 Q720 448 1440 510 V760 H0 Z" fill="#5f7268" />
+        {row(
+          <>
+            {[70, 360, 650, 940, 1230].map((x, i) => (
+              <g key={x}>
+                <rect x={x} y={500 + (i % 2) * 36} width="170" height="260" rx="14" />
+                <rect x={x + 24} y={540 + (i % 2) * 36} width="122" height="20" rx="10" fill="#8fa398" />
+              </g>
             ))}
-          </g>
-          <path d="M540 190 l170 84 l-170 84Z" fill="#f4ead2" />
-          <g fill="#f4ead2">
-            {Array.from({ length: 10 }, (_, i) => (
-              <rect key={i} x={60} y={40 + i * 36} width="52" height="22" rx="4" />
+          </>,
+          "#161c18",
+        )}
+      </>
+    ),
+    ether: (
+      <>
+        <rect width="1440" height="760" fill={`url(#${id})`} />
+        <g fill="#d8c9a3">
+          {Array.from({ length: 26 }, (_, i) => (
+            <circle
+              key={i}
+              cx={(i * 173) % 1440}
+              cy={60 + ((i * 97) % 300)}
+              r={i % 5 === 0 ? 5 : 2.6}
+              opacity="0.8"
+            />
+          ))}
+        </g>
+        <path d="M0 540 Q720 470 1440 534 V760 H0 Z" fill="#2c3548" />
+        {row(
+          <>
+            {[120, 340, 560, 780, 1000, 1220].map((x, i) => (
+              <circle key={x} cx={x} cy={560 + (i % 3) * 36} r={86 - (i % 3) * 12} />
             ))}
-            {Array.from({ length: 10 }, (_, i) => (
-              <rect key={i} x={1088} y={40 + i * 36} width="52" height="22" rx="4" />
+          </>,
+          "#12141c",
+        )}
+      </>
+    ),
+    bord: (
+      <>
+        <rect width="1440" height="760" fill={`url(#${id})`} />
+        <circle cx="720" cy="206" r="74" fill="#e3c188" opacity="0.8" />
+        <path d="M0 524 Q720 456 1440 518 V760 H0 Z" fill="#5e4038" />
+        {row(
+          <>
+            {[24, 264, 504, 744, 984, 1224].map((x, i) => (
+              <g key={x}>
+                <rect x={x} y={496 + (i % 2) * 32} width="200" height="264" rx="10" />
+                <rect x={x + 26} y={540 + (i % 2) * 32} width="148" height="96" rx="6" fill="#7d5a48" />
+              </g>
             ))}
-          </g>
-        </svg>
-      );
-  }
+          </>,
+          "#1d110d",
+        )}
+      </>
+    ),
+  };
+  const skies: Record<string, [string, string, string]> = {
+    hero: ["#33566e", "#8a7a5c", "#d9a05f"],
+    shelter: ["#7d97a3", "#c2b280", "#e0c184"],
+    scrabble: ["#3d5a50", "#7d8a5c", "#c9b478"],
+    audio: ["#3a3350", "#6e5570", "#b98a6e"],
+    autofill: ["#6e8a94", "#a8b39a", "#d8c9a0"],
+    ether: ["#1c2438", "#2e3a54", "#54627e"],
+    bord: ["#4a2e35", "#7d4f42", "#c98d5f"],
+  };
+  const [top, mid, low] = skies[variant] ?? skies.hero;
+  return (
+    <svg
+      className={styles.scene}
+      viewBox="0 0 1440 760"
+      preserveAspectRatio="xMidYMax slice"
+      aria-hidden="true"
+      focusable="false">
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={top} />
+          <stop offset="0.58" stopColor={mid} />
+          <stop offset="1" stopColor={low} />
+        </linearGradient>
+      </defs>
+      {scenes[variant] ?? scenes.hero}
+    </svg>
+  );
 }
 
-/* doodle under each strip: second job for one object from the scene */
-const projectDoodles: { pose: Pose; aside: string; object: ReactNode }[] = [
+type SheetMeta = {
+  clip: string;
+  fibre: string;
+  figX: number;
+  figY: number;
+  act: Act;
+  pose: Pose;
+  solid: Solid;
+  flip?: boolean;
+  aside: string;
+  tilt: number;
+  stroke?: boolean;
+  asideSide: "left" | "right";
+  textSide: "left" | "right" | "mid";
+};
+
+/* A set, not a template: the cut's form, the person's third, the solid
+   part, the aside's rise and the text's side all change sheet to sheet.
+   What holds is the paper, the pen, the hand and the person's scale. */
+const HERO: SheetMeta = {
+  clip: "clipContourA",
+  fibre: "fibre0",
+  figX: 68,
+  figY: 0.905,
+  act: "hose",
+  pose: "reach",
+  solid: "cap",
+  aside: "Watered the rooftops, carefully .",
+  tilt: 4,
+  stroke: true,
+  asideSide: "left",
+  textSide: "left",
+};
+
+const SHEETS: SheetMeta[] = [
   {
-    pose: "sit",
-    aside: "the note makes a fine fishing rod, actually",
-    object: (
-      <g fill="none" className={styles.penStroke}>
-        <path d="M96 30 L170 -58" />
-        <ellipse cx="88" cy="36" rx="17" ry="11" transform="rotate(-18 88 36)" fill="#f6efdd" />
-        <path d="M170 -58 v64 q0 14 -14 12" strokeDasharray="3 6" />
-        <path d="M-30 58 q30 -12 60 0 q30 12 60 0 q30 -12 60 0" />
-      </g>
-    ),
+    clip: "clipLevelA",
+    fibre: "fibre1",
+    figX: 34,
+    figY: 0.93,
+    act: "cable",
+    pose: "hold",
+    solid: "shoes",
+    aside: "Sound check, from down here .",
+    tilt: 6,
+    asideSide: "right",
+    textSide: "right",
   },
   {
-    pose: "climb",
-    aside: "tuesdays are the good stairs",
-    object: (
-      <g fill="none" className={styles.penStroke}>
-        <rect x="52" y="18" width="66" height="42" fill="#f6efdd" />
-        <rect x="118" y="-24" width="66" height="42" fill="#f6efdd" />
-        <rect x="184" y="-66" width="66" height="42" fill="#f6efdd" />
-        <path d="M70 39 h30 M136 -3 h30 M202 -45 h30" />
-      </g>
-    ),
-  },
-  {
+    clip: "clipContourB",
+    fibre: "fibre2",
+    figX: 64,
+    figY: 0.915,
+    act: "boat",
     pose: "carry",
-    aside: "borrowed a roof. will return it",
-    object: (
-      <g fill="none" className={styles.penStroke}>
-        <path d="M-86 -52 L0 -104 L86 -52" />
-        <path d="M-86 -52 h172" strokeDasharray="2 8" />
-        <path d="M120 -70 l-8 22 M160 -56 l-8 22 M84 -84 l-8 22" />
-      </g>
-    ),
+    solid: "none",
+    aside: "Folded Tuesday into a boat .",
+    tilt: 0.5,
+    stroke: true,
+    asideSide: "left",
+    textSide: "left",
   },
   {
+    clip: "clipContourC",
+    fibre: "fibre3",
+    figX: 42,
+    figY: 0.925,
+    act: "door",
+    pose: "push",
+    solid: "hair",
+    aside: "Held the door, from below .",
+    tilt: 11,
+    asideSide: "right",
+    textSide: "mid",
+  },
+  {
+    clip: "clipLevelB",
+    fibre: "fibre0",
+    figX: 58,
+    figY: 0.94,
+    act: "tile",
+    pose: "push",
+    solid: "bag",
+    flip: true,
+    aside: "The Q needed a push .",
+    tilt: 3,
+    stroke: true,
+    asideSide: "right",
+    textSide: "left",
+  },
+  {
+    clip: "clipContourA",
+    fibre: "fibre1",
+    figX: 38,
+    figY: 0.945,
+    act: "swing",
     pose: "sit",
-    aside: "the A is load-bearing",
-    object: (
-      <g fill="none" className={styles.penStroke}>
-        <path d="M96 58 L168 -84 L240 58 M126 6 h84" />
-        <path d="M-40 58 h300" strokeDasharray="2 9" />
-      </g>
-    ),
+    solid: "shoes",
+    aside: "The bookmark makes a swing .",
+    tilt: 7,
+    asideSide: "right",
+    textSide: "right",
   },
   {
+    clip: "clipContourB",
+    fibre: "fibre2",
+    figX: 70,
+    figY: 0.895,
+    act: "pencil",
     pose: "reach",
-    aside: "hanging the washing on the waveform",
-    object: (
-      <g fill="none" className={styles.penStroke}>
-        <path d="M40 -30 q14 -34 28 0 M96 -44 q14 -34 28 0 M152 -30 q14 -34 28 0" />
-        <path d="M30 -58 q90 -26 180 0" strokeDasharray="4 6" />
-        <path d="M84 -66 v34 h30 v-30 M150 -62 v28 h26 v-24" fill="#f6efdd" />
-      </g>
-    ),
+    solid: "cap",
+    aside: "Ticked it from the paper .",
+    tilt: 14,
+    asideSide: "left",
+    textSide: "left",
   },
   {
-    pose: "climb",
-    aside: "the cursor is a ladder if you believe",
-    object: (
-      <g fill="none" className={styles.penStroke}>
-        <path d="M120 -96 l0 120 l32 -30 l20 50 l24 -10 l-20 -48 l42 0Z" fill="#f6efdd" />
-        <path d="M96 -60 h-52 M96 -24 h-52 M96 12 h-52" strokeDasharray="3 7" />
-      </g>
-    ),
+    clip: "clipLevelA",
+    fibre: "fibre3",
+    figX: 48,
+    figY: 0.945,
+    act: "circle",
+    pose: "reach",
+    solid: "none",
+    aside: "One got away, briefly .",
+    tilt: 2,
+    stroke: true,
+    asideSide: "right",
+    textSide: "mid",
   },
   {
-    pose: "pull",
-    aside: "catching icons in the bracket net",
-    object: (
-      <g fill="none" className={styles.penStroke}>
-        <path d="M-150 -70 q-30 6 -30 40 q0 28 -18 36 q18 8 18 36 q0 34 30 40" />
-        <path d="M-132 -44 l44 22 M-138 -6 l50 4 M-132 34 l44 -18" strokeDasharray="3 6" />
-        <circle cx="-70" cy="-52" r="13" fill="#f6efdd" />
-        <path d="M-34 -84 l7 14 l15 2 l-11 10 l3 15 l-14 -7 l-13 7 l2 -15 l-11 -10 l15 -2Z" fill="#f6efdd" />
-      </g>
-    ),
-  },
-  {
-    pose: "sleep",
-    aside: "the play button is a tent now",
-    object: (
-      <g fill="none" className={styles.penStroke}>
-        <path d="M70 58 L196 -78 L196 58Z" fill="#f6efdd" />
-        <path d="M150 58 L196 -10 L196 58" />
-        <path d="M-60 58 h340" strokeDasharray="2 9" />
-        <path d="M250 -60 l4 12 l12 2 l-9 8 l2 12 l-11 -6 l-10 6 l2 -12 l-9 -8 l12 -2Z" />
-      </g>
-    ),
+    clip: "clipContourC",
+    fibre: "fibre0",
+    figX: 62,
+    figY: 0.885,
+    act: "scarf",
+    pose: "wave",
+    solid: "hair",
+    aside: "Wore the trailer as a scarf .",
+    tilt: 18,
+    asideSide: "left",
+    textSide: "right",
   },
 ];
 
-function ProjectDoodle({ index }: { index: number }) {
-  const d = projectDoodles[index];
+const SCENE_BY_INDEX = [
+  "",
+  "",
+  "shelter",
+  "scrabble",
+  "audio",
+  "autofill",
+  "ether",
+  "bord",
+];
+
+function Sheet({
+  meta,
+  seed,
+  picture,
+  children,
+}: {
+  meta: SheetMeta;
+  seed: number;
+  picture: ReactNode;
+  children: ReactNode;
+}) {
   return (
-    <figure className={styles.doodleFigure}>
-      <svg viewBox="-218 -130 512 210" aria-hidden="true" className={styles.doodleSvg}>
-        {d.object}
-        <g transform="translate(0 36)">
-          <Builder pose={d.pose} flip={index % 2 === 1} />
-        </g>
-      </svg>
-      <figcaption className={styles.aside}>{d.aside}</figcaption>
-    </figure>
+    <div
+      className={`${styles.sheet} ${styles[meta.fibre]}`}
+      style={
+        {
+          "--fig-x": `${meta.figX}%`,
+          "--fig-y": meta.figY,
+        } as CSSProperties
+      }>
+      <div className={`${styles.picture} ${styles[meta.clip]}`}>{picture}</div>
+      <div className={styles.drawing} aria-hidden="true">
+        <ActFigure
+          act={meta.act}
+          pose={meta.pose}
+          solid={meta.solid}
+          flip={meta.flip}
+        />
+      </div>
+      <Aside
+        text={meta.aside}
+        tilt={meta.tilt}
+        seed={seed}
+        stroke={meta.stroke}
+        className={
+          meta.asideSide === "right" ? styles.asideRight : styles.asideLeft
+        }
+      />
+      <div
+        className={`${styles.sheetText} ${
+          meta.textSide === "right"
+            ? styles.textRight
+            : meta.textSide === "mid"
+              ? styles.textMid
+              : styles.textLeft
+        }`}>
+        {children}
+      </div>
+    </div>
   );
 }
 
 export function Style20() {
+  const intro = `${LANDING.CONTENT} ${LANDING.KEYWORDS.join(", ")}.`;
   return (
     <>
       <Head>
@@ -468,242 +725,163 @@ export function Style20() {
         <meta name="description" content={LANDING.META_DESCRIPTION} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Caveat:wght@500;700&display=swap"
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=The+Girl+Next+Door&display=swap"
           rel="stylesheet"
         />
       </Head>
       <main className={styles.page}>
-        <header className={styles.hero}>
-          <div className={styles.sceneWrap}>
-            <HeroScene />
-            <p className={styles.sceneCaption}>
-              Style 20 · photo doodle · drawn colour scene, cut here
-            </p>
-          </div>
-          <div className={styles.heroDoodleWrap}>
-            <HeroDoodle />
-            <p className={styles.aside + " " + styles.heroAside}>
-              he lives under the picture and fixes things
-            </p>
-          </div>
-          <div className={styles.heroText}>
-            <div>
-              <p className={styles.role}>{LANDING.ROLE}</p>
-              <h1 className={styles.name} aria-label={LANDING.NAME}>
-                <span>Adele</span>
-                <span>Beitvashahi</span>
-              </h1>
-              <p className={styles.intro}>
-                {LANDING.CONTENT} accessible, fast, secure, and thoughtfully
-                written.
-              </p>
-            </div>
-            <div className={styles.heroSide}>
-              <p className={styles.extras}>{LANDING.EXTRAS}</p>
-              <nav className={styles.contacts} aria-label="Contact links">
-                {contactLinks.map(([label, href]) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target={href.startsWith("http") ? "_blank" : undefined}
-                    rel="noreferrer">
-                    {label} <span aria-hidden="true">↗</span>
-                  </a>
-                ))}
-              </nav>
-              <p className={styles.marginNote}>
-                {EDUCATION.TITLE} — {EDUCATION.DEGREE}
-              </p>
-            </div>
-          </div>
-          <div className={styles.keywordIndex} aria-label="Engineering qualities">
-            <p className={styles.indexLabel}>
-              qualities, indexed in pen ({LANDING.KEYWORDS.length})
-            </p>
-            <ol>
-              {LANDING.KEYWORDS.map((keyword, i) => (
-                <li key={keyword}>
-                  <span>{String(i + 1).padStart(2, "0")}</span> {keyword}
-                </li>
+        <header>
+          <Sheet meta={HERO} seed={3} picture={<Scene variant="hero" />}>
+            <p className={styles.role}>{LANDING.ROLE}</p>
+            <h1 className={styles.name}>
+              {LANDING.NAME.split(" ").map((word) => (
+                <span key={word}>{word}</span>
               ))}
-            </ol>
-          </div>
+            </h1>
+            <p className={styles.intro}>{intro}</p>
+            <p className={styles.body}>{LANDING.EXTRAS}</p>
+            <Contacts label="Contact links" />
+          </Sheet>
         </header>
 
-        <section aria-labelledby="s20-work" className={styles.section}>
-          <div className={styles.sectionHead}>
-            <h2 id="s20-work">Pictures, with work underneath</h2>
-            <p className={styles.aside}>{PRODUCTS.length} strips, each cut clean</p>
+        <section aria-labelledby="s20-work">
+          <div className={`${styles.sectionHead} ${styles.fibre1}`}>
+            <h2 id="s20-work">Work</h2>
+            <p>
+              {PRODUCTS.length} sheets, each trimmed along its own lowest
+              row.
+            </p>
           </div>
           {PRODUCTS.map((product, index) => {
             const thumb =
-              "THUMBNAIL" in product.LINKS ? product.LINKS.THUMBNAIL : undefined;
+              "THUMBNAIL" in product.LINKS
+                ? product.LINKS.THUMBNAIL
+                : undefined;
+            const links = [
+              ["Live", product.LINKS.LINK],
+              ["Code", product.LINKS.CODE],
+              ["Video", product.LINKS.VIDEO],
+            ].filter(([, href]) => href) as [string, string][];
             return (
-              <article key={product.TITLE} className={styles.project}>
-                <figure className={styles.strip}>
-                  <div className={styles.sceneWrap}>
-                    <ProjectScene index={index} />
-                    {thumb ? (
-                      <img
-                        className={styles.photoPrint}
-                        src={thumb}
-                        alt={`${product.TITLE} preview`}
-                        loading="lazy"
-                      />
-                    ) : null}
-                  </div>
-                  <figcaption className={styles.sceneCaption}>
-                    {String(index + 1).padStart(2, "0")} ·{" "}
-                    {thumb ? "photo print on a drawn strip" : "drawn colour scene"} ·
-                    cut along the lowest row
-                  </figcaption>
-                </figure>
-                <div
-                  className={
-                    styles.projectBody +
-                    (index % 2 ? " " + styles.projectBodyFlip : "")
+              <article key={product.TITLE}>
+                <Sheet
+                  meta={SHEETS[index]}
+                  seed={11 + index * 7}
+                  picture={
+                    thumb ? (
+                      <div className={styles.photoWrap}>
+                        <img
+                          className={styles.photo}
+                          src={thumb}
+                          alt={`${product.TITLE} preview`}
+                          loading="lazy"
+                        />
+                      </div>
+                    ) : (
+                      <Scene variant={SCENE_BY_INDEX[index]} />
+                    )
                   }>
-                  <ProjectDoodle index={index} />
-                  <div className={styles.projectText}>
-                    <h3>{product.TITLE}</h3>
-                    {product.CONTENT.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
-                    ))}
-                    <p className={styles.stackLine}>
-                      <span className={styles.indexLabel}>built with</span>{" "}
-                      {product.STACK.map(prettyTechName).join(" · ")}
+                  <p className={styles.sheetCount}>
+                    {String(index + 1).padStart(2, "0")} /{" "}
+                    {String(PRODUCTS.length).padStart(2, "0")}
+                  </p>
+                  <h3 className={styles.projectTitle}>{product.TITLE}</h3>
+                  {product.CONTENT.map((paragraph) => (
+                    <p key={paragraph} className={styles.body}>
+                      {paragraph}
                     </p>
-                    <div className={styles.projectLinks}>
-                      {product.LINKS.LINK ? (
-                        <a href={product.LINKS.LINK} target="_blank" rel="noreferrer">
-                          Live ↗
-                        </a>
-                      ) : null}
-                      {product.LINKS.CODE ? (
-                        <a href={product.LINKS.CODE} target="_blank" rel="noreferrer">
-                          Code ↗
-                        </a>
-                      ) : null}
-                      {product.LINKS.VIDEO ? (
-                        <a href={product.LINKS.VIDEO} target="_blank" rel="noreferrer">
-                          Video ↗
-                        </a>
-                      ) : null}
-                    </div>
+                  ))}
+                  <p className={styles.stack}>
+                    Built with{" "}
+                    {product.STACK.map(prettyTechName).join(", ")}.
+                  </p>
+                  <div className={styles.projectLinks}>
+                    {links.map(([label, href]) => (
+                      <a
+                        key={label}
+                        href={href}
+                        target="_blank"
+                        rel="noreferrer">
+                        {label}
+                      </a>
+                    ))}
                   </div>
-                </div>
+                </Sheet>
               </article>
             );
           })}
         </section>
 
-        <section aria-labelledby="s20-about" className={styles.section}>
+        <section aria-labelledby="s20-about" className={`${styles.paperSection} ${styles.fibre2}`}>
           <div className={styles.sectionHead}>
-            <h2 id="s20-about">Travel journal, on bare paper</h2>
-            <p className={styles.aside}>no picture above this part. just notes</p>
+            <h2 id="s20-about">About</h2>
+            <p>Three tellings, on bare paper.</p>
           </div>
-          <div className={styles.journal}>
+          <div className={styles.aboutGrid}>
             {[
-              ["Entry one — in my own words", ABOUT.CONTENT1],
-              ["Entry two — as others tell it", ABOUT.CONTENT2],
-              ["Entry three — off duty", ABOUT.CONTENT3],
-            ].map(([title, body]) => (
-              <article key={title} className={styles.journalEntry}>
+              ["Me, talking", ABOUT.CONTENT1],
+              ["Other people, talking", ABOUT.CONTENT2],
+              ["Not at work", ABOUT.CONTENT3],
+            ].map(([title, body], i) => (
+              <article
+                key={title}
+                className={`${styles.aboutEntry} ${styles[`about${i}`]}`}>
                 <h3>{title}</h3>
                 {body.split("\n\n").map((paragraph) => (
-                  <p key={paragraph}>{paragraph.trim()}</p>
+                  <p key={paragraph} className={styles.body}>
+                    {paragraph.trim()}
+                  </p>
                 ))}
               </article>
             ))}
-            <aside className={styles.educationStamp}>
-              <p className={styles.indexLabel}>education, stamped in</p>
-              <strong>{EDUCATION.TITLE}</strong>
-              <p>{EDUCATION.DEGREE}</p>
-              <svg viewBox="-60 -90 220 160" aria-hidden="true" className={styles.doodleSvg}>
-                <g transform="translate(0 40)">
-                  <Builder pose="wave" />
-                </g>
-                <path d="M40 -40 q40 -18 80 0" fill="none" className={styles.penStroke} strokeDasharray="3 7" />
-              </svg>
-              <p className={styles.aside}>still learning. that is the whole plan</p>
-            </aside>
+          </div>
+          <div className={styles.education}>
+            <p className={styles.role}>Education</p>
+            <p className={styles.educationTitle}>{EDUCATION.TITLE}</p>
+            <p className={styles.body}>{EDUCATION.DEGREE}</p>
           </div>
         </section>
 
-        <section aria-labelledby="s20-stack" className={styles.section}>
+        <section aria-labelledby="s20-tools" className={`${styles.paperSection} ${styles.fibre3}`}>
           <div className={styles.sectionHead}>
-            <h2 id="s20-stack">Doodled index of tools</h2>
-            <p className={styles.aside}>{TECHSTACK.ICONS.length} tools, counted twice</p>
+            <h2 id="s20-tools">Tools</h2>
+            <p>{TECHSTACK.ICONS.length} of them, in no hurry.</p>
           </div>
-          <ol className={styles.stackIndex}>
-            {TECHSTACK.ICONS.map((tech, i) => (
-              <li key={tech}>
-                <span>{String(i + 1).padStart(2, "0")}</span>
-                {prettyTechName(tech)}
-                {i % 9 === 4 ? <em aria-hidden="true">{"{ }"}</em> : null}
-              </li>
-            ))}
-          </ol>
+          <p className={styles.toolList}>
+            {TECHSTACK.ICONS.map(prettyTechName).join(" · ")}
+          </p>
         </section>
 
-        <section aria-labelledby="s20-blog" className={styles.section}>
+        <section aria-labelledby="s20-writing" className={`${styles.paperSection} ${styles.fibre0}`}>
           <div className={styles.sectionHead}>
-            <h2 id="s20-blog">Postcards sent</h2>
-            <p className={styles.aside}>wish you were here (reading)</p>
+            <h2 id="s20-writing">Writing</h2>
+            <p>{BLOGPOSTS.length} pieces, sent out.</p>
           </div>
-          <div className={styles.postcards}>
-            {BLOGPOSTS.map((post, i) => (
-              <article key={post.LINK} className={styles.postcard}>
-                <div className={styles.postcardStrip} aria-hidden="true">
-                  <svg viewBox="0 0 600 120" preserveAspectRatio="xMidYMax slice" className={styles.sceneSvg}>
-                    <rect width="600" height="120" fill={i ? "#31456e" : "#7fb8a4"} />
-                    <circle cx={i ? 500 : 90} cy="42" r="30" fill="#e9a13b" />
-                    <path d="M0 92 Q160 58 320 86 T600 84 V120 H0Z" fill={i ? "#22304f" : "#4d7c5f"} />
-                    <path d="M300 26 q-24 4 -24 32 q0 22 -14 28 q14 6 14 28" fill="none" stroke="#1d2433" strokeWidth="13" strokeLinecap="round" />
-                  </svg>
-                  <span className={styles.stamp} aria-hidden="true">
-                    20
-                  </span>
-                </div>
-                <a href={post.LINK} target="_blank" rel="noreferrer" className={styles.postcardTitle}>
-                  {post.TITLE} ↗
-                </a>
-                <p className={styles.aside}>
-                  {i ? "p.s. fork it, it is yours" : "p.s. preferences, persisted"}
-                </p>
-              </article>
+          <div className={styles.writingList}>
+            {BLOGPOSTS.map((post) => (
+              <a
+                key={post.LINK}
+                href={post.LINK}
+                target="_blank"
+                rel="noreferrer">
+                {post.TITLE}
+              </a>
             ))}
           </div>
         </section>
 
         <footer className={styles.colophon}>
-          <div className={styles.sceneWrap}>
-            <svg viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true" className={styles.sceneSvg}>
-              <rect width="1200" height="200" fill="#2e7f96" />
-              <circle cx="1040" cy="62" r="42" fill="#e9a13b" />
-              <path d="M0 150 Q300 96 620 142 T1200 138 V200 H0Z" fill="#33573f" />
-              <path d="M600 40 q-34 6 -34 46 q0 30 -20 40 q20 10 20 40 q0 24 20 34" fill="none" stroke="#1d2433" strokeWidth="20" strokeLinecap="round" />
-            </svg>
-          </div>
-          <div className={styles.colophonText}>
-            <p>
-              <strong>{LANDING.NAME}</strong> · {LANDING.ROLE}. The picture ends;
-              the work underneath continues.
-            </p>
-            <nav className={styles.contacts} aria-label="Contact links">
-              {contactLinks.map(([label, href]) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith("http") ? "_blank" : undefined}
-                  rel="noreferrer">
-                  {label} <span aria-hidden="true">↗</span>
-                </a>
-              ))}
-            </nav>
-          </div>
+          <p>
+            <strong>{LANDING.NAME}</strong>, {LANDING.ROLE}. The picture
+            stops; the paper goes on.
+          </p>
+          <Contacts label="Contact links" />
         </footer>
       </main>
       <FavoritesFooter />

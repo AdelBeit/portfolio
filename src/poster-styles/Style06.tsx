@@ -1,5 +1,4 @@
 import Head from "next/head";
-import type { ReactNode } from "react";
 import {
   ABOUT,
   BLOGPOSTS,
@@ -11,6 +10,27 @@ import {
 import { FavoritesFooter, StylePager } from "./StylePager";
 import styles from "../../styles/Style06.module.css";
 
+/*
+  Style 6, Motion-blur micrographics, Path A.
+  Art direction from charles-create-graphics, sports-micrographics
+  branch, COLUMN layout: one mono column of small white paperwork
+  down the dark left third, the subject compact on the right
+  two-thirds and smeared along its travel, graded into one amber
+  hue over lifted blacks, a four-line slogan, dash, outlined pill
+  with a solid mark and a three-letter code on the opposite margin,
+  and no numeral. Faces are the look's own: Geist for labels and
+  display, Martian Mono at width 112.5% for data. White type only,
+  no accent colour; the one second colour is the scene's cream.
+  Picture substitution: no athlete photograph is used (no stock, no
+  paid picture, no private photo). The subject is drawn in inline
+  SVG as the eight products themselves, eight window frames in a
+  compact cascade, each dissolving left into long soft ribbons the
+  way a slow shutter draws limbs, with one firm cream edge, the
+  strap the look allows to stay sharp. The engineer is filed as
+  equipment under test, which is the look's document idea, and every
+  figure in the column is a true count from the portfolio data.
+*/
+
 const contactLinks = [
   ["GitHub", ABOUT.LINKS.GITHUB],
   ["LinkedIn", ABOUT.LINKS.LINKEDIN],
@@ -19,614 +39,356 @@ const contactLinks = [
   ["dev.to", ABOUT.LINKS.DEVDOTTO],
 ] as const;
 
+const techNames: Record<string, string> = {
+  typescript: "TypeScript",
+  javascript: "JavaScript",
+  nextdotjs: "Next.js",
+  react: "React",
+  nodedotjs: "Node.js",
+  socketdotio: "Socket.IO",
+  html5: "HTML5",
+  css3: "CSS3",
+  github: "GitHub",
+  figma: "Figma",
+  yarn: "Yarn",
+  npm: "npm",
+  auth0: "Auth0",
+  docker: "Docker",
+  netlify: "Netlify",
+  vercel: "Vercel",
+  amazonaws: "AWS",
+  d3dotjs: "D3.js",
+  python: "Python",
+  svelte: "Svelte",
+  express: "Express",
+  mysql: "MySQL",
+  digitalocean: "DigitalOcean",
+  mongodb: "MongoDB",
+  git: "Git",
+  postgresql: "PostgreSQL",
+  microsoftazure: "Azure",
+  googlecloud: "Google Cloud",
+  heroku: "Heroku",
+  pnpm: "pnpm",
+  visualstudiocode: "VS Code",
+  bootstrap: "Bootstrap",
+  gitlab: "GitLab",
+  bitbucket: "Bitbucket",
+  android: "Android",
+  androidstudio: "Android Studio",
+  swift: "Swift",
+  mui: "MUI",
+  jira: "Jira",
+  tonejs: "Tone.js",
+  playwright: "Playwright",
+  airtable: "Airtable",
+};
+
 function prettyTechName(name: string) {
-  const names: Record<string, string> = {
-    nextdotjs: "Next.js",
-    nodedotjs: "Node.js",
-    socketdotio: "Socket.IO",
-    html5: "HTML5",
-    css3: "CSS3",
-    auth0: "Auth0",
-    amazonaws: "AWS",
-    d3dotjs: "D3.js",
-    digitalocean: "DigitalOcean",
-    mongodb: "MongoDB",
-    postgresql: "PostgreSQL",
-    microsoftazure: "Azure",
-    googlecloud: "Google Cloud",
-    visualstudiocode: "VS Code",
-    androidstudio: "Android Studio",
-    mui: "MUI",
-    tonejs: "Tone.js",
-    airtable: "Airtable",
-  };
-  return names[name] || name.replace(/^\w/, (letter) => letter.toUpperCase());
+  const key = name.toLowerCase();
+  return (
+    techNames[key] || name.replace(/^\w/, (letter) => letter.toUpperCase())
+  );
+}
+
+function paragraphs(text: string) {
+  return text
+    .split(/\n\s*\n/)
+    .map((part) => part.trim())
+    .filter(Boolean);
 }
 
 function pad(value: number) {
   return String(value).padStart(2, "0");
 }
 
-/* ------------------------------------------------------------------ */
-/* Hero artwork: one subject smeared by a slow shutter. The runner is */
-/* assembled from a cursor-arrow head, code glyphs and jointed limb   */
-/* strokes, then stacked as horizontally offset copies under          */
-/* directional blur (wide in x, zero in y) so the smear follows the   */
-/* direction of travel the way a real long exposure does.             */
-/* ------------------------------------------------------------------ */
+type Product = (typeof PRODUCTS)[number];
 
-function RunnerFigure() {
-  return (
-    <g
-      fill="none"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={styles.runnerFigure}>
-      {/* trailing leg, extended behind */}
-      <path d="M470 300 L392 368 L300 402" strokeWidth="26" />
-      {/* lead leg, driving forward, knee bent */}
-      <path d="M486 296 L586 336 L640 268" strokeWidth="26" />
-      {/* torso, leaning into the travel */}
-      <path d="M478 298 L566 176" strokeWidth="34" />
-      {/* rear arm swung back */}
-      <path d="M556 196 L472 252 L408 232" strokeWidth="20" />
-      {/* lead arm reaching through the gate */}
-      <path d="M560 190 L646 150 L716 182" strokeWidth="20" />
-      {/* cursor-arrow head */}
-      <path
-        d="M596 96 L668 150 L624 158 L646 206 L618 218 L596 172 L566 204 Z"
-        className={styles.runnerHead}
-        strokeWidth="5"
-      />
-      {/* code glyphs carried on the body */}
-      <text x="500" y="252" className={styles.runnerGlyph}>
-        {"</>"}
-      </text>
-      <text x="430" y="330" className={styles.runnerGlyphSmall}>
-        {"{ ; }"}
-      </text>
-      {/* shoe marks at the two ground contacts */}
-      <path d="M282 408 L338 408" strokeWidth="12" />
-      <path d="M624 262 L678 244" strokeWidth="12" />
-    </g>
-  );
+function productLinks(product: Product) {
+  return product.LINKS as {
+    VIDEO?: string;
+    THUMBNAIL?: string;
+    CODE?: string;
+    LINK?: string;
+  };
 }
 
-function HeroArtwork() {
-  const gates = [
-    { x: 150, label: "GATE 01 / START" },
-    { x: 430, label: "GATE 02 / WORK" },
-    { x: 710, label: "GATE 03 / ABOUT" },
-    { x: 990, label: "GATE 04 / STACK" },
-  ];
+/* The eight frames. Positions are decided, not a grid: the cascade
+   falls to the right, gaps uneven, two frames cut by the top and
+   right edges the way the look crops its athlete. Each frame trails
+   ribbons to the left, longest where the frame is largest. */
+const frames = [
+  { x: 1010, y: 64, w: 300, h: 168, trail: 430 },
+  { x: 862, y: 196, w: 252, h: 142, trail: 360 },
+  { x: 1152, y: 282, w: 322, h: 180, trail: 500 },
+  { x: 940, y: 420, w: 228, h: 128, trail: 318 },
+  { x: 1210, y: 512, w: 286, h: 158, trail: 452 },
+  { x: 1018, y: 636, w: 244, h: 136, trail: 344 },
+  { x: 1302, y: 726, w: 300, h: 166, trail: 478 },
+  { x: 1104, y: 852, w: 262, h: 146, trail: 392 },
+];
+
+function HeroField() {
   return (
     <svg
-      className={styles.heroArt}
-      viewBox="0 0 1200 540"
-      preserveAspectRatio="xMidYMid slice"
+      className={styles.field}
+      viewBox="0 0 1600 1080"
+      preserveAspectRatio="xMaxYMid slice"
       aria-hidden="true"
       focusable="false">
       <defs>
-        <filter id="s6-smear-wide" x="-40%" y="-10%" width="180%" height="120%">
-          <feGaussianBlur stdDeviation="26 0" />
-        </filter>
-        <filter id="s6-smear-mid" x="-40%" y="-10%" width="180%" height="120%">
-          <feGaussianBlur stdDeviation="14 0" />
-        </filter>
-        <filter id="s6-smear-near" x="-40%" y="-10%" width="180%" height="120%">
-          <feGaussianBlur stdDeviation="6 0" />
-        </filter>
-        <filter id="s6-smear-edge" x="-20%" y="-10%" width="140%" height="120%">
-          <feGaussianBlur stdDeviation="1.6 0" />
-        </filter>
-        <linearGradient id="s6-grade" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" className={styles.gradeStart} />
-          <stop offset="0.55" className={styles.gradeMid} />
-          <stop offset="1" className={styles.gradeEnd} />
+        <linearGradient id="s6-ground" x1="0" y1="0" x2="1" y2="0.24">
+          <stop offset="0" className={styles.groundDark} />
+          <stop offset="0.34" className={styles.groundMid} />
+          <stop offset="0.72" className={styles.groundLit} />
+          <stop offset="1" className={styles.groundEdge} />
         </linearGradient>
+        <linearGradient id="s6-ribbon" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#f0dfbc" stopOpacity="0" />
+          <stop offset="0.72" stopColor="#e8c88f" stopOpacity="0.5" />
+          <stop offset="1" stopColor="#f6ead0" stopOpacity="0.92" />
+        </linearGradient>
+        <linearGradient id="s6-ribbon-dark" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#1d1005" stopOpacity="0" />
+          <stop offset="1" stopColor="#1d1005" stopOpacity="0.72" />
+        </linearGradient>
+        <filter id="s6-soft-x" x="-30%" y="-60%" width="160%" height="220%">
+          <feGaussianBlur stdDeviation="34 3" />
+        </filter>
+        <filter id="s6-soft-frame" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="7 1.4" />
+        </filter>
+        <filter id="s6-grain">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.9"
+            numOctaves="2"
+            stitchTiles="stitch"
+          />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
       </defs>
 
-      <rect x="0" y="0" width="1200" height="540" fill="url(#s6-grade)" />
+      <rect x="0" y="0" width="1600" height="1080" fill="url(#s6-ground)" />
 
-      {/* lane lines the subject travels along */}
-      {[150, 240, 330, 420, 486].map((y, index) => (
-        <line
-          key={y}
-          x1="-40"
-          y1={y}
-          x2="1240"
-          y2={y}
-          className={index === 3 ? styles.laneMain : styles.laneLine}
-        />
-      ))}
-      {/* lane numbers filed at the left margin */}
-      {[150, 240, 330, 420].map((y, index) => (
-        <text key={y} x="26" y={y - 12} className={styles.laneNumber}>
-          {`LANE ${pad(index + 1)}`}
-        </text>
-      ))}
-
-      {/* timing gates: vertical posts with sensor heads */}
-      {gates.map((gate) => (
-        <g key={gate.label} className={styles.gate}>
-          <line x1={gate.x} y1="64" x2={gate.x} y2="500" />
-          <rect x={gate.x - 7} y="52" width="14" height="14" />
-          <circle cx={gate.x} cy="59" r="3" className={styles.gateSensor} />
-          <text x={gate.x + 14} y="64" className={styles.gateLabel}>
-            {gate.label}
-          </text>
-          {[150, 240, 330, 420].map((y) => (
-            <line
-              key={y}
-              x1={gate.x - 9}
-              y1={y}
-              x2={gate.x + 9}
-              y2={y}
-              className={styles.gateTick}
-            />
-          ))}
-        </g>
-      ))}
-
-      {/* stretched glyph trails behind the subject */}
-      <g className={styles.glyphTrail} aria-hidden="true">
-        <text x="60" y="212" transform="scale(3.4 1) translate(-44 0)">
-          {"const ship = () => build();"}
-        </text>
-        <text x="40" y="392" transform="scale(2.8 1) translate(-26 0)">
-          {"await deploy(product);"}
-        </text>
-        <text x="90" y="300" transform="scale(4.2 1) translate(-68 0)">
-          {"</> { ; } =>"}
-        </text>
-      </g>
-
-      {/* the subject, smeared: oldest exposure furthest back */}
-      <g transform="translate(-330 26)" opacity="0.1" filter="url(#s6-smear-wide)">
-        <RunnerFigure />
-      </g>
-      <g transform="translate(-218 16)" opacity="0.18" filter="url(#s6-smear-mid)">
-        <RunnerFigure />
-      </g>
-      <g transform="translate(-116 8)" opacity="0.32" filter="url(#s6-smear-near)">
-        <RunnerFigure />
-      </g>
-      <g transform="translate(120 0)" filter="url(#s6-smear-edge)">
-        <RunnerFigure />
-      </g>
-
-      {/* finish line the lead hand is crossing */}
-      <g className={styles.finishLine}>
-        <line x1="1096" y1="64" x2="1096" y2="500" />
-        <text x="1082" y="64" textAnchor="end" className={styles.gateLabel}>
-          FINISH / NOTES
-        </text>
-      </g>
-
-      {/* exposure note filed in the corner, design label only */}
-      <text x="26" y="522" className={styles.exposureNote}>
-        LONG EXPOSURE / SUBJECT IN TRANSIT / FILED AS EQUIPMENT
-      </text>
-      <text x="1174" y="522" textAnchor="end" className={styles.exposureNote}>
-        STYLE 06
-      </text>
-    </svg>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Per-project drawn motifs, used where no thumbnail exists. Each is  */
-/* drawn for its project and smeared by the same trail treatment.     */
-/* ------------------------------------------------------------------ */
-
-function ProjectMotif({ index, title }: { index: number; title: string }) {
-  const common = {
-    viewBox: "0 0 640 360",
-    preserveAspectRatio: "xMidYMid slice",
-    "aria-hidden": true,
-    focusable: false,
-    className: styles.motifArt,
-  } as const;
-
-  if (index === 2) {
-    /* Shelter Donation Manager: roof line over donation form fields */
-    return (
-      <svg {...common}>
-        <path d="M120 150 L320 56 L520 150" className={styles.motifStroke} />
-        <path d="M170 150 L170 316 L470 316 L470 150" className={styles.motifStroke} />
-        {[196, 240, 284].map((y) => (
-          <g key={y}>
-            <rect x="206" y={y - 16} width="150" height="24" className={styles.motifField} />
-            <rect x="376" y={y - 16} width="58" height="24" className={styles.motifField} />
-          </g>
-        ))}
-        <path
-          d="M320 118 c-14-20-52-8-52 16 c0 22 30 34 52 52 c22-18 52-30 52-52 c0-24-38-36-52-16z"
-          className={styles.motifAccent}
-        />
-        <text x="206" y="182" className={styles.motifText}>
-          DONATION / CRUD
-        </text>
-      </svg>
-    );
-  }
-  if (index === 3) {
-    /* Scrabble Buddy: letter tiles on a board grid */
-    const tiles: Array<[number, number, string]> = [
-      [150, 110, "S"],
-      [226, 110, "C"],
-      [302, 110, "R"],
-      [378, 110, "A"],
-      [454, 110, "B"],
-      [302, 186, "W"],
-      [302, 262, "O"],
-      [378, 262, "R"],
-      [454, 262, "D"],
-    ];
-    return (
-      <svg {...common}>
-        {[110, 186, 262].map((y) =>
-          [150, 226, 302, 378, 454].map((x) => (
-            <rect
-              key={`${x}-${y}`}
-              x={x - 32}
-              y={y - 32}
-              width="64"
-              height="64"
-              className={styles.motifCell}
-            />
-          ))
-        )}
-        {tiles.map(([x, y, letter]) => (
-          <g key={`${letter}-${x}-${y}`}>
-            <rect x={x - 28} y={y - 28} width="56" height="56" className={styles.motifTile} />
-            <text x={x} y={y + 12} textAnchor="middle" className={styles.motifLetter}>
-              {letter}
-            </text>
-          </g>
-        ))}
-        <text x="118" y="70" className={styles.motifText}>
-          DICTIONARY / QUERY
-        </text>
-      </svg>
-    );
-  }
-  if (index === 4) {
-    /* Audiobook Generator: waveform bars rising from an open book */
-    const bars = [46, 88, 132, 176, 118, 196, 150, 92, 164, 108, 62, 128, 84, 44];
-    return (
-      <svg {...common}>
-        {bars.map((height, barIndex) => (
+      {/* Ground streaking the same way as the subject: long soft
+          ribbons, uneven heights and spacing, brighter to the right
+          where the light is, dark ribbons between them. */}
+      <g className={styles.driftSlow} filter="url(#s6-soft-x)">
+        {(
+          [
+            [118, 26, 0.34],
+            [238, 12, 0.22],
+            [352, 40, 0.4],
+            [486, 16, 0.26],
+            [612, 30, 0.36],
+            [748, 12, 0.2],
+            [884, 44, 0.42],
+            [1018, 18, 0.28],
+          ] as const
+        ).map(([y, h, o]) => (
           <rect
-            key={barIndex}
-            x={120 + barIndex * 30}
-            y={252 - height}
-            width="14"
-            height={height}
-            className={barIndex % 3 === 0 ? styles.motifAccent : styles.motifBar}
+            key={y}
+            x="240"
+            y={y}
+            width="1420"
+            height={h}
+            fill="url(#s6-ribbon)"
+            opacity={o}
           />
         ))}
-        <path
-          d="M110 292 C190 262 270 262 320 292 C370 262 450 262 530 292 L530 330 C450 302 370 302 320 330 C270 302 190 302 110 330 Z"
-          className={styles.motifStroke}
-        />
-        <line x1="320" y1="292" x2="320" y2="330" className={styles.motifStroke} />
-        <text x="120" y="66" className={styles.motifText}>
-          E-BOOK / VOICE / AUDIO
-        </text>
-      </svg>
-    );
-  }
-  if (index === 5) {
-    /* Smart Autofill: form grid being filled, cursor at the last field */
-    return (
-      <svg {...common}>
-        {[92, 150, 208, 266].map((y, row) => (
-          <g key={y}>
-            <rect x="130" y={y - 20} width="110" height="14" className={styles.motifField} />
-            <rect x="268" y={y - 24} width="242" height="34" className={styles.motifCell} />
-            <rect
-              x="282"
-              y={y - 12}
-              width={row === 3 ? 96 : 150 - row * 22}
-              height="10"
-              className={styles.motifBar}
-            />
-            {row < 3 ? (
-              <path
-                d={`M528 ${y - 8} l10 12 l20 -24`}
-                className={styles.motifCheck}
-              />
-            ) : null}
-          </g>
+      </g>
+      <g className={styles.driftFast} filter="url(#s6-soft-x)">
+        {(
+          [
+            [176, 18, 0.5],
+            [428, 24, 0.55],
+            [684, 16, 0.48],
+            [956, 28, 0.52],
+          ] as const
+        ).map(([y, h, o]) => (
+          <rect
+            key={y}
+            x="180"
+            y={y}
+            width="1480"
+            height={h}
+            fill="url(#s6-ribbon-dark)"
+            opacity={o}
+          />
         ))}
-        <path
-          d="M452 238 L512 282 L474 290 L494 330 L470 340 L450 302 L424 330 Z"
-          className={styles.motifAccent}
-        />
-        <text x="130" y="52" className={styles.motifText}>
-          FORM / CONTEXT / FILL
-        </text>
-      </svg>
-    );
-  }
-  if (index === 6) {
-    /* Icon Ether: particles drifting and bouncing in a field */
-    const particles: Array<[number, number, number]> = [
-      [140, 90, 16],
-      [238, 150, 10],
-      [330, 84, 22],
-      [430, 140, 12],
-      [520, 92, 18],
-      [180, 240, 12],
-      [300, 282, 18],
-      [420, 250, 10],
-      [528, 286, 14],
-      [250, 196, 7],
-      [470, 200, 8],
-    ];
-    return (
-      <svg {...common}>
-        <path
-          d="M140 90 L238 150 L330 84 L430 140 L520 92 M180 240 L300 282 L420 250 L528 286 M238 150 L250 196 L180 240 M430 140 L470 200 L528 286"
-          className={styles.motifPath}
-        />
-        {particles.map(([x, y, r], particleIndex) => (
+      </g>
+
+      {/* The subject: eight product frames smeared along travel.
+          A blurred copy sits behind each frame, offset left, so the
+          frame dissolves into its ribbons instead of sitting crisp
+          on streaked ground. */}
+      {frames.map((frame, index) => (
+        <g key={index}>
+          <rect
+            x={frame.x - frame.trail}
+            y={frame.y + frame.h * 0.16}
+            width={frame.trail}
+            height={frame.h * 0.2}
+            fill="url(#s6-ribbon)"
+            opacity="0.55"
+            filter="url(#s6-soft-x)"
+          />
+          <rect
+            x={frame.x - frame.trail * 0.72}
+            y={frame.y + frame.h * 0.58}
+            width={frame.trail * 0.72}
+            height={frame.h * 0.13}
+            fill="url(#s6-ribbon)"
+            opacity="0.4"
+            filter="url(#s6-soft-x)"
+          />
+          <g
+            transform={`translate(${-frame.w * 0.34} 0)`}
+            opacity="0.38"
+            filter="url(#s6-soft-frame)">
+            <rect
+              x={frame.x}
+              y={frame.y}
+              width={frame.w}
+              height={frame.h}
+              className={styles.frameGhost}
+            />
+          </g>
+          <rect
+            x={frame.x}
+            y={frame.y}
+            width={frame.w}
+            height={frame.h}
+            className={styles.frameBody}
+          />
+          <line
+            x1={frame.x}
+            y1={frame.y + 30}
+            x2={frame.x + frame.w}
+            y2={frame.y + 30}
+            className={styles.frameBar}
+          />
           <circle
-            key={particleIndex}
-            cx={x}
-            cy={y}
-            r={r}
-            className={particleIndex % 3 === 0 ? styles.motifAccent : styles.motifParticle}
+            cx={frame.x + 18}
+            cy={frame.y + 15}
+            r="4.5"
+            className={styles.frameDot}
           />
-        ))}
-        <text x="120" y="336" className={styles.motifText}>
-          PARTICLES / ICONS / BOUNCE
-        </text>
-      </svg>
-    );
-  }
-  /* Bord: film frames on a to-watch strip */
-  return (
-    <svg {...common}>
-      <rect x="70" y="96" width="500" height="168" className={styles.motifCell} />
-      {[0, 1, 2, 3].map((frame) => (
-        <g key={frame}>
           <rect
-            x={92 + frame * 122}
-            y="122"
-            width="102"
-            height="116"
-            className={frame === 1 ? styles.motifAccent : styles.motifField}
+            x={frame.x + 34}
+            y={frame.y + 52}
+            width={frame.w * 0.52}
+            height="13"
+            className={styles.frameLine}
           />
-          <path
-            d={`M${104 + frame * 122} 214 l26 -34 l20 22 l16 -14 l18 26 z`}
-            className={styles.motifStroke}
+          <rect
+            x={frame.x + 34}
+            y={frame.y + 78}
+            width={frame.w * 0.36}
+            height="13"
+            className={styles.frameLineFaint}
           />
+          {index === 2 ? (
+            /* The one firm part: a cream strap across the largest
+               frame, sharp while everything else moves. */
+            <rect
+              x={frame.x + frame.w - 26}
+              y={frame.y - 6}
+              width="15"
+              height={frame.h + 12}
+              className={styles.frameStrap}
+            />
+          ) : null}
         </g>
       ))}
-      {Array.from({ length: 12 }).map((_, hole) => (
-        <g key={hole}>
-          <rect x={86 + hole * 42} y="106" width="18" height="10" className={styles.motifBar} />
-          <rect x={86 + hole * 42} y="244" width="18" height="10" className={styles.motifBar} />
-        </g>
-      ))}
-      <text x="70" y="72" className={styles.motifText}>
-        {`${title.toUpperCase()} / TO-WATCH / HOTKEYS`}
-      </text>
+
+      {/* Film grain over the picture only, never inside the type. */}
+      <rect
+        x="0"
+        y="0"
+        width="1600"
+        height="1080"
+        filter="url(#s6-grain)"
+        opacity="0.055"
+        className={styles.grain}
+      />
     </svg>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Shared pieces                                                       */
-/* ------------------------------------------------------------------ */
+/* The solid invented mark for the pill: a filled ribbon knot, no
+   outline icon, no curve borrowed from a known brand. */
+function PillMark() {
+  return (
+    <svg
+      className={styles.pillMark}
+      viewBox="0 0 72 36"
+      aria-hidden="true"
+      focusable="false">
+      <path d="M2 26 L30 8 L44 8 L22 26 Z" />
+      <path d="M26 28 L54 10 L70 10 L42 28 Z" opacity="0.62" />
+    </svg>
+  );
+}
 
 function SectionHead({
-  gate,
+  id,
+  label,
   title,
   count,
-  id,
 }: {
-  gate: string;
+  id: string;
+  label: string;
   title: string;
   count: string;
-  id: string;
 }) {
   return (
     <div className={styles.sectionHead}>
-      <span className={styles.sectionGate}>{gate}</span>
+      <p className={styles.sectionLabel}>{label}</p>
       <h2 id={id} className={styles.sectionTitle}>
         {title}
       </h2>
-      <span className={styles.sectionCount}>{count}</span>
-      <span className={styles.sectionRule} aria-hidden="true" />
+      <p className={styles.sectionCount}>{count}</p>
     </div>
   );
 }
 
-function ContactList({ className }: { className?: string }) {
-  return (
-    <nav className={className} aria-label="Contact links">
-      {contactLinks.map(([label, href]) => (
-        <a
-          key={label}
-          href={href}
-          target={href.startsWith("http") ? "_blank" : undefined}
-          rel="noreferrer">
-          <span>{label}</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      ))}
-    </nav>
-  );
-}
-
-function TrailBand({
-  product,
-  index,
-}: {
-  product: (typeof PRODUCTS)[number];
-  index: number;
-}) {
-  const thumbnail =
-    "THUMBNAIL" in product.LINKS && product.LINKS.THUMBNAIL
-      ? product.LINKS.THUMBNAIL
-      : null;
-  const sharp: ReactNode = thumbnail ? (
-    <img
-      className={styles.trailSharpImage}
-      src={thumbnail}
-      alt={`${product.TITLE} preview`}
-      loading="lazy"
-    />
-  ) : (
-    <ProjectMotif index={index} title={product.TITLE} />
-  );
-  const ghost: ReactNode = thumbnail ? (
-    <img className={styles.trailGhostImage} src={thumbnail} alt="" aria-hidden="true" />
-  ) : (
-    <ProjectMotif index={index} title={product.TITLE} />
-  );
-
-  return (
-    <figure
-      className={`${styles.trailBand} ${index % 2 === 1 ? styles.trailReverse : ""}`}>
-      <div className={styles.trailGhostFar} aria-hidden="true">
-        {ghost}
-      </div>
-      <div className={styles.trailGhostNear} aria-hidden="true">
-        {ghost}
-      </div>
-      <div className={styles.trailSharp}>{sharp}</div>
-      <figcaption className={styles.trailCaption}>
-        <span>{`EVENT ${pad(index + 1)} / ${thumbnail ? "PRINT ON FILE" : "DRAWN FRAME"}`}</span>
-        <span>{`STACK ${pad(product.STACK.length)}`}</span>
-      </figcaption>
-    </figure>
-  );
-}
-
-function ProductSpec({ product, index }: { product: (typeof PRODUCTS)[number]; index: number }) {
-  const rows: Array<[string, ReactNode]> = [
-    ["Event", pad(index + 1)],
-    [`Stack (${product.STACK.length})`, product.STACK.map(prettyTechName).join(" · ")],
-  ];
-  if (product.LINKS.LINK) {
-    rows.push([
-      "Live",
-      <a key="live" href={product.LINKS.LINK} target="_blank" rel="noreferrer">
-        Open live site ↗
-      </a>,
-    ]);
-  }
-  if (product.LINKS.CODE) {
-    rows.push([
-      "Code",
-      <a key="code" href={product.LINKS.CODE} target="_blank" rel="noreferrer">
-        Open source code ↗
-      </a>,
-    ]);
-  }
-  if (product.LINKS.VIDEO) {
-    rows.push([
-      "Video",
-      <a key="video" href={product.LINKS.VIDEO} target="_blank" rel="noreferrer">
-        Watch demo video ↗
-      </a>,
-    ]);
-  }
-  return (
-    <table className={styles.specTable}>
-      <caption className={styles.specCaption}>
-        {`${product.TITLE} specification`}
-      </caption>
-      <tbody>
-        {rows.map(([label, value]) => (
-          <tr key={label}>
-            <th scope="row">{label}</th>
-            <td>{value}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Style 6                                                             */
-/* ------------------------------------------------------------------ */
-
 export function StyleSix() {
-  const splits: Array<[string, string, string]> = [
-    ["SPLIT 01", "Work", `${PRODUCTS.length} events`],
-    ["SPLIT 02", "About", "3 passages"],
-    ["SPLIT 03", "Stack", `${TECHSTACK.ICONS.length} entries`],
-    ["SPLIT 04", "Notes", `${BLOGPOSTS.length} published`],
-  ];
+  const [firstName, ...restName] = LANDING.NAME.split(" ");
 
   return (
     <>
       <Head>
-        <title>{`${LANDING.NAME} — Poster Style 6: Motion-blur micrographics`}</title>
+        <title>{`${LANDING.NAME} · ${LANDING.ROLE} · Style 06`}</title>
         <meta name="description" content={LANDING.META_DESCRIPTION} />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@300;400;500;600;700&display=swap"
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Martian+Mono:wdth,wght@112.5,400;112.5,500;112.5,600&display=swap"
           rel="stylesheet"
         />
       </Head>
 
       <main className={styles.page}>
-        {/* timing strip: the filing line across the top */}
-        <div className={styles.timingStrip}>
-          <span>STYLE 06 / MOTION-BLUR MICROGRAPHICS</span>
-          <span className={styles.stripSubject}>{LANDING.NAME.toUpperCase()}</span>
-          <span>{LANDING.ROLE.toUpperCase()}</span>
-          <span>{`${PRODUCTS.length} PRODUCTS`}</span>
-          <span>{`${TECHSTACK.ICONS.length} STACK ENTRIES`}</span>
-          <span>{`${LANDING.KEYWORDS.length} QUALITIES`}</span>
-        </div>
-
+        {/* The poster sheet. Peak: the smeared cascade. The mono
+            column files it from the dark left third; the slogan
+            lockup answers from the right margin; the name stands
+            on the bottom margin with its own smear behind it. */}
         <header className={styles.hero}>
-          <div className={styles.heroFrame}>
-            <HeroArtwork />
+          <HeroField />
 
-            {/* giant numeral, itself caught mid-motion */}
-            <div className={styles.numeral} aria-hidden="true">
-              <span className={styles.numeralGhostFar}>{PRODUCTS.length}</span>
-              <span className={styles.numeralGhostNear}>{PRODUCTS.length}</span>
-              <span className={styles.numeralSharp}>{PRODUCTS.length}</span>
-            </div>
-            <p className={styles.numeralLabel}>
-              {`${PRODUCTS.length} products on file`}
-            </p>
-
-            <div className={styles.heroNameBlock}>
-              <p className={styles.heroRole}>{`${LANDING.ROLE} / in transit`}</p>
-              <h1 className={styles.heroName} aria-label={LANDING.NAME}>
-                <span>Adele</span>
-                <span>Beitvashahi</span>
-              </h1>
-              <p className={styles.heroIntro}>
-                {LANDING.CONTENT}{" "}
-                <em>accessible, fast, secure,</em> and thoughtfully written.
-              </p>
-            </div>
-          </div>
-
-          {/* white paperwork filed on the hero margins */}
-          <div className={styles.paperworkRow}>
-            <aside className={`${styles.slip} ${styles.slipMain}`} aria-label="Subject summary">
-              <div className={styles.slipHead}>
-                <span>SUBJECT SUMMARY</span>
-                <span>FORM 06-A</span>
-              </div>
-              <dl className={styles.slipFields}>
+          <div className={styles.column}>
+            <section className={styles.colSection} aria-label="Field-test sheet">
+              <p className={styles.colHead}>Field-test sheet</p>
+              <span className={styles.colDash} aria-hidden="true" />
+              <dl className={styles.colPairs}>
                 <div>
-                  <dt>Name</dt>
+                  <dt>Subject</dt>
                   <dd>{LANDING.NAME}</dd>
                 </div>
                 <div>
@@ -634,147 +396,257 @@ export function StyleSix() {
                   <dd>{LANDING.ROLE}</dd>
                 </div>
                 <div>
-                  <dt>Education</dt>
-                  <dd>
-                    {EDUCATION.TITLE} — {EDUCATION.DEGREE}
-                  </dd>
+                  <dt>Style</dt>
+                  <dd>06 of 34</dd>
                 </div>
                 <div>
-                  <dt>On file</dt>
-                  <dd>
-                    {`${PRODUCTS.length} products · ${TECHSTACK.ICONS.length} stack entries · ${BLOGPOSTS.length} published notes`}
-                  </dd>
+                  <dt>State</dt>
+                  <dd>In transit</dd>
                 </div>
               </dl>
-              <p className={styles.slipExtras}>{LANDING.EXTRAS}</p>
-            </aside>
+            </section>
 
-            <aside className={`${styles.slip} ${styles.slipContact}`} aria-label="Contact filing">
-              <div className={styles.slipHead}>
-                <span>CONTACT / DISTRIBUTION</span>
-                <span>FORM 06-B</span>
-              </div>
-              <ContactList className={styles.slipContacts} />
-              <p className={styles.slipNote}>
-                Filed still, so it can be read at speed.
-              </p>
-            </aside>
+            <section
+              className={`${styles.colSection} ${styles.colModules}`}
+              aria-label="Modules under test">
+              <p className={styles.colHead}>Modules / {pad(PRODUCTS.length)}</p>
+              <ol className={styles.colList}>
+                {PRODUCTS.map((product, index) => (
+                  <li key={product.TITLE}>
+                    <span>{pad(index + 1)}</span>
+                    {product.TITLE}
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section className={styles.colSection} aria-label="Counts">
+              <dl className={styles.colPairs}>
+                <div>
+                  <dt>Products</dt>
+                  <dd>{pad(PRODUCTS.length)}</dd>
+                </div>
+                <div>
+                  <dt>Tools</dt>
+                  <dd>{pad(TECHSTACK.ICONS.length)}</dd>
+                </div>
+                <div>
+                  <dt>Qualities</dt>
+                  <dd>{pad(LANDING.KEYWORDS.length)}</dd>
+                </div>
+                <div>
+                  <dt>Notes</dt>
+                  <dd>{pad(BLOGPOSTS.length)}</dd>
+                </div>
+              </dl>
+            </section>
+
+            <section
+              className={`${styles.colSection} ${styles.colAddress}`}
+              aria-label="Addresses on file">
+              <p>github.com/adelbeit</p>
+              <p>linkedin.com/in/adel-beitvashahi</p>
+              <p>dev.to/adelbeit</p>
+            </section>
+
+            <section className={styles.colSection} aria-label="Education">
+              <p className={styles.colHead}>Education</p>
+              <p>{EDUCATION.TITLE}</p>
+              <p>{EDUCATION.DEGREE}</p>
+            </section>
+
+            <section
+              className={`${styles.colSection} ${styles.colExposure}`}
+              aria-label="Exposure">
+              <p className={styles.colHead}>Exposure 1/15 s</p>
+              <span className={styles.hatch} aria-hidden="true" />
+              <p>Grade / one amber hue</p>
+            </section>
           </div>
 
-          {/* sections as splits, counts only, no invented times */}
-          <ol className={styles.splitStrip} aria-label="Sections">
-            {splits.map(([label, name, count]) => (
-              <li key={label}>
-                <span className={styles.splitLabel}>{label}</span>
-                <strong>{name}</strong>
-                <span className={styles.splitCount}>{count}</span>
-              </li>
-            ))}
-          </ol>
-
-          {/* the full keyword list as a micrographic index */}
-          <div className={styles.keywordIndex}>
-            <div className={styles.keywordHead}>
-              <span>QUALITIES INDEX</span>
-              <span>{`${LANDING.KEYWORDS.length} ENTRIES / NUMBERED AS FILED`}</span>
+          <div className={styles.lockup}>
+            <p className={styles.slogan}>
+              <span>{pad(PRODUCTS.length)} products on file</span>
+              <span>{pad(TECHSTACK.ICONS.length)} tools in the kit</span>
+              <span>One engineer</span>
+              <span>Still in transit</span>
+            </p>
+            <span className={styles.lockupDash} aria-hidden="true" />
+            <div className={styles.pill}>
+              <PillMark />
+              <span className={styles.pillDivider} aria-hidden="true" />
+              <span className={styles.pillCode}>ABT</span>
             </div>
-            <ol className={styles.keywordGrid}>
+          </div>
+
+          <div className={styles.nameBlock}>
+            <p className={styles.heroRole}>
+              {LANDING.ROLE} · Style 06 of 34
+            </p>
+            <h1 className={styles.wordmark}>
+              <span className={styles.wordmarkGhost} aria-hidden="true">
+                {LANDING.NAME}
+              </span>
+              <span className={styles.wordmarkLine}>
+                {firstName} {restName.join(" ")}
+              </span>
+            </h1>
+          </div>
+        </header>
+
+        <section className={styles.intro} aria-label="Introduction">
+          <p className={styles.introLabel}>Subject notes</p>
+          <div className={styles.introBody}>
+            <p className={styles.introLead}>
+              {LANDING.CONTENT}{" "}
+              <em>
+                {LANDING.KEYWORDS[0]}, {LANDING.KEYWORDS[3]},{" "}
+                {LANDING.KEYWORDS[4]},
+              </em>{" "}
+              and {LANDING.KEYWORDS[6]}.
+            </p>
+            <p className={styles.introText}>{LANDING.EXTRAS}</p>
+            <nav className={styles.contacts} aria-label="Contact">
+              {contactLinks.map(([label, href]) => (
+                <a key={label} href={href}>
+                  {label}
+                  <span aria-hidden="true"> ↗</span>
+                </a>
+              ))}
+            </nav>
+          </div>
+          <div className={styles.keywordBlock}>
+            <p className={styles.keywordHead}>
+              Qualities index / {pad(LANDING.KEYWORDS.length)}
+            </p>
+            <ol className={styles.keywords}>
               {LANDING.KEYWORDS.map((keyword, index) => (
                 <li key={keyword}>
-                  <span>{pad(index + 1)}</span>
-                  {keyword}
+                  <span className={styles.keywordIndex}>{pad(index + 1)}</span>
+                  <span className={styles.keywordWord}>{keyword}</span>
+                  <span
+                    className={styles.keywordTrail}
+                    style={{ width: `${18 + ((index * 37) % 64)}%` }}
+                    aria-hidden="true"
+                  />
                 </li>
               ))}
             </ol>
           </div>
-        </header>
+        </section>
 
         <section className={styles.section} aria-labelledby="s6-work">
           <SectionHead
-            gate="GATE 02"
-            title="Work, as timed events"
-            count={`${PRODUCTS.length} events on file`}
             id="s6-work"
+            label="Modules"
+            title="Work"
+            count={`${pad(PRODUCTS.length)} under test`}
           />
-          <div className={styles.eventList}>
-            {PRODUCTS.map((product, index) => (
-              <article
-                key={product.TITLE}
-                className={`${styles.event} ${index % 2 === 1 ? styles.eventOffset : ""}`}>
-                <div className={styles.eventHead}>
-                  <span className={styles.eventNumber}>{pad(index + 1)}</span>
-                  <div>
-                    <p className={styles.eventLabel}>
-                      {`EVENT ${pad(index + 1)} / EQUIPMENT CARD`}
+          <div className={styles.works}>
+            {PRODUCTS.map((product, index) => {
+              const links = productLinks(product);
+              return (
+                <article
+                  key={product.TITLE}
+                  className={`${styles.work} ${
+                    index % 2 === 1 ? styles.workOffset : ""
+                  }`}>
+                  <div className={styles.workRail}>
+                    <p className={styles.workIndex}>
+                      Module {pad(index + 1)} / {pad(PRODUCTS.length)}
                     </p>
-                    <h3 className={styles.eventTitle}>{product.TITLE}</h3>
+                    <p className={styles.workRailCount}>
+                      Stack {pad(product.STACK.length)}
+                    </p>
+                    <p className={styles.workLinks}>
+                      {links.LINK ? <a href={links.LINK}>Live site</a> : null}
+                      {links.CODE ? <a href={links.CODE}>Code</a> : null}
+                      {links.VIDEO ? <a href={links.VIDEO}>Video</a> : null}
+                    </p>
                   </div>
-                  <span className={styles.eventStackCount}>
-                    {`STACK ${pad(product.STACK.length)}`}
-                  </span>
-                </div>
-                <TrailBand product={product} index={index} />
-                <div className={styles.eventBody}>
-                  <div className={styles.eventCopy}>
+                  <div className={styles.workBody}>
+                    <h3 className={styles.workTitle}>{product.TITLE}</h3>
                     {product.CONTENT.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
+                      <p key={paragraph} className={styles.workText}>
+                        {paragraph}
+                      </p>
                     ))}
+                    <p className={styles.workStack}>
+                      {product.STACK.map(prettyTechName).join(" · ")}
+                    </p>
                   </div>
-                  <ProductSpec product={product} index={index} />
-                </div>
-              </article>
-            ))}
+                  <figure className={styles.workFigure}>
+                    {links.THUMBNAIL ? (
+                      <>
+                        <img
+                          className={styles.workGhost}
+                          src={links.THUMBNAIL}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                        />
+                        <img
+                          className={styles.workThumb}
+                          src={links.THUMBNAIL}
+                          alt={`${product.TITLE} interface thumbnail`}
+                          loading="lazy"
+                        />
+                      </>
+                    ) : (
+                      <div className={styles.workPlate} aria-hidden="true">
+                        <span className={styles.plateInitial}>
+                          {product.TITLE.charAt(0)}
+                        </span>
+                        <span className={styles.plateTrail} />
+                        <span className={styles.plateTrailShort} />
+                      </div>
+                    )}
+                    <figcaption>
+                      {product.TITLE} · frame {pad(index + 1)}
+                    </figcaption>
+                  </figure>
+                </article>
+              );
+            })}
           </div>
         </section>
 
         <section className={styles.section} aria-labelledby="s6-about">
           <SectionHead
-            gate="GATE 03"
-            title="About, on the timing sheet"
-            count="3 passages, in full"
             id="s6-about"
+            label="Subject"
+            title="About"
+            count="3 passages, in full"
           />
-          <div className={styles.timingSheet}>
-            <div className={styles.sheetHead}>
-              <span>TIMING SHEET / SUBJECT NOTES</span>
-              <span>{LANDING.NAME.toUpperCase()}</span>
-              <span>FORM 06-C</span>
-            </div>
-            <div className={styles.sheetColumns}>
-              {[
-                { label: "PASSAGE 01 / FIRST PERSON", text: ABOUT.CONTENT1 },
-                { label: "PASSAGE 02 / THIRD PERSON", text: ABOUT.CONTENT2 },
-                { label: "PASSAGE 03 / FIRST PERSON", text: ABOUT.CONTENT3 },
-              ].map((passage) => (
-                <div key={passage.label} className={styles.sheetColumn}>
-                  <h3 className={styles.sheetColumnLabel}>{passage.label}</h3>
-                  {passage.text.split("\n\n").map((paragraph, paragraphIndex) => (
-                    <p key={paragraphIndex}>
-                      <span className={styles.sheetParaNumber} aria-hidden="true">
-                        {pad(paragraphIndex + 1)}
-                      </span>
-                      {paragraph.trim()}
-                    </p>
-                  ))}
-                </div>
-              ))}
-            </div>
-            <div className={styles.sheetEducation}>
-              <span className={styles.sheetColumnLabel}>EDUCATION / ON FILE</span>
-              <strong>{EDUCATION.TITLE}</strong>
-              <span>{EDUCATION.DEGREE}</span>
-            </div>
+          <div className={styles.aboutGrid}>
+            {[
+              { label: "Passage 01 / first person", text: ABOUT.CONTENT1 },
+              { label: "Passage 02 / third person", text: ABOUT.CONTENT2 },
+              { label: "Passage 03 / first person", text: ABOUT.CONTENT3 },
+            ].map((passage) => (
+              <div key={passage.label} className={styles.aboutCol}>
+                <h3 className={styles.aboutLabel}>{passage.label}</h3>
+                {paragraphs(passage.text).map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            ))}
           </div>
+          <p className={styles.education}>
+            <span className={styles.educationLabel}>Education / on file</span>
+            <strong>{EDUCATION.TITLE}</strong>
+            <span>{EDUCATION.DEGREE}</span>
+          </p>
         </section>
 
         <section className={styles.section} aria-labelledby="s6-stack">
           <SectionHead
-            gate="GATE 04"
-            title="Stack, as spec columns"
-            count={`${TECHSTACK.ICONS.length} entries`}
             id="s6-stack"
+            label="Kit"
+            title="Tech stack"
+            count={`${pad(TECHSTACK.ICONS.length)} entries`}
           />
-          <ol className={styles.specColumns}>
+          <ol className={styles.stack}>
             {TECHSTACK.ICONS.map((tech, index) => (
               <li key={tech}>
                 <span>{pad(index + 1)}</span>
@@ -784,41 +656,47 @@ export function StyleSix() {
           </ol>
         </section>
 
-        <section className={styles.section} aria-labelledby="s6-notes">
+        <section className={styles.section} aria-labelledby="s6-writing">
           <SectionHead
-            gate="FINISH"
-            title="Notes, past the line"
-            count={`${BLOGPOSTS.length} published`}
-            id="s6-notes"
+            id="s6-writing"
+            label="Notes"
+            title="Writing"
+            count={`${pad(BLOGPOSTS.length)} published`}
           />
-          <ol className={styles.splitSheet}>
+          <div className={styles.posts}>
             {BLOGPOSTS.map((post, index) => (
-              <li key={post.LINK}>
-                <span className={styles.splitSheetNumber}>{pad(index + 1)}</span>
-                <a href={post.LINK} target="_blank" rel="noreferrer">
-                  {post.TITLE}
-                  <span aria-hidden="true"> ↗</span>
-                </a>
-                <span className={styles.splitSheetLabel}>{`SPLIT ${pad(index + 1)}`}</span>
-              </li>
+              <a key={post.LINK} className={styles.post} href={post.LINK}>
+                <span className={styles.postIndex}>Note {pad(index + 1)}</span>
+                <span className={styles.postTitle}>{post.TITLE}</span>
+                <span className={styles.postArrow} aria-hidden="true">
+                  ↗
+                </span>
+              </a>
             ))}
-          </ol>
-
-          <footer className={`${styles.slip} ${styles.colophon}`}>
-            <div className={styles.slipHead}>
-              <span>COLOPHON / END OF EXPOSURE</span>
-              <span>FORM 06-D</span>
-            </div>
-            <p className={styles.colophonName}>
-              {LANDING.NAME} — {LANDING.ROLE}
-            </p>
-            <ContactList className={styles.colophonContacts} />
-            <p className={styles.slipNote}>
-              {`Style 06. ${PRODUCTS.length} products, ${TECHSTACK.ICONS.length} stack entries, ${LANDING.KEYWORDS.length} qualities. Subject still moving.`}
-            </p>
-          </footer>
+          </div>
         </section>
+
+        <footer className={styles.foot}>
+          <span className={styles.footHatch} aria-hidden="true" />
+          <p className={styles.footName}>{LANDING.NAME}</p>
+          <p className={styles.footRole}>
+            {LANDING.ROLE} · {EDUCATION.TITLE} · Style 06 of 34
+          </p>
+          <nav className={styles.footContacts} aria-label="Contact">
+            {contactLinks.map(([label, href]) => (
+              <a key={label} href={href}>
+                {label}
+              </a>
+            ))}
+          </nav>
+          <p className={styles.footCounts}>
+            {pad(PRODUCTS.length)} products · {pad(TECHSTACK.ICONS.length)}{" "}
+            tools · {pad(LANDING.KEYWORDS.length)} qualities · subject still
+            moving
+          </p>
+        </footer>
       </main>
+
       <FavoritesFooter />
       <StylePager currentStyle={6} />
     </>

@@ -1,0 +1,338 @@
+/* Style 25 — Fragmented photography. One flat ink, cyan sky, museum labels. */
+.page {
+  --ink: #17323a;
+  --sky: #8fc3d4;
+  --sky-deep: #6faec2;
+  --label: #f7f3ea;
+  --wall: #f1eee6;
+  --rule: rgba(23, 50, 58, 0.32);
+  box-sizing: border-box;
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font-family: "Jost", "Century Gothic", Futura, sans-serif;
+  overflow-x: clip;
+  padding-bottom: 9rem;
+}
+.page *,
+.page *::before,
+.page *::after { box-sizing: border-box; }
+.page a { color: var(--ink); }
+.page a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.caps,
+.labelCaps {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+/* Hero: untouched sky, subject right, label apart left. */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  background: linear-gradient(180deg, var(--sky-deep) 0%, var(--sky) 46%, #c9e2e6 100%);
+  overflow: hidden;
+}
+.heroArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.heroCaption {
+  position: absolute;
+  right: clamp(1rem, 4vw, 3.5rem);
+  bottom: 1.4rem;
+  margin: 0;
+  max-width: 22rem;
+  padding: 0.7rem 1rem;
+  background: var(--label);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1.7;
+}
+.label {
+  position: absolute;
+  left: clamp(1rem, 5vw, 5rem);
+  bottom: clamp(4.5rem, 10vh, 7rem);
+  width: min(30rem, calc(100% - 2rem));
+  background: var(--label);
+  padding: clamp(1.6rem, 4vw, 2.8rem);
+  box-shadow: 18px 18px 0 rgba(23, 50, 58, 0.16);
+}
+.name {
+  margin: 1rem 0 1.2rem;
+  font-family: "Playfair Display", Didot, "Bodoni MT", serif;
+  font-weight: 600;
+  font-size: clamp(2.9rem, 7.5vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+.name span { display: block; }
+.intro {
+  margin: 0 0 1.6rem;
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+.contacts {
+  display: grid;
+  border-top: 1px solid var(--rule);
+}
+.contacts a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.55rem 0.2rem;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  transition: background 160ms ease, padding-left 160ms ease;
+}
+.contacts a:hover { background: #ece5d4; padding-left: 0.7rem; }
+
+/* Gallery wall and plates. */
+.wall,
+.wallText,
+.accession,
+.notes {
+  padding: clamp(4rem, 9vw, 8rem) clamp(1.2rem, 6vw, 6rem);
+}
+.wallHead { max-width: 44rem; margin-bottom: clamp(3rem, 7vw, 5.5rem); }
+.wallHead h2,
+.wallText h2,
+.notes h2 {
+  margin: 0.9rem 0 1rem;
+  font-family: "Playfair Display", Didot, "Bodoni MT", serif;
+  font-weight: 600;
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  line-height: 1.05;
+}
+.wallHead p:last-child { font-size: 1.08rem; line-height: 1.75; margin: 0; }
+
+.plates { display: grid; gap: clamp(4.5rem, 10vw, 8rem); }
+.plate {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+.plateOffset { margin-left: clamp(0rem, 8vw, 9rem); }
+.plateFigure { margin: 0; }
+.plateFigure figcaption {
+  margin-top: 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1.7;
+}
+.fragmentedThumb {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #dcebee;
+  padding: clamp(0.8rem, 2.5vw, 1.6rem);
+}
+.fragmentedThumb img {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.82);
+}
+.thumbStrip {
+  flex: 0 0 auto;
+  align-self: stretch;
+  min-height: 10rem;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: saturate(0.82);
+  outline: 1px solid var(--rule);
+}
+.studySvg { display: block; width: 100%; height: auto; }
+.plateLabel {
+  background: var(--label);
+  padding: clamp(1.6rem, 3.5vw, 2.6rem);
+  box-shadow: 14px 14px 0 rgba(23, 50, 58, 0.12);
+}
+.plateLabel h3 {
+  margin: 0.8rem 0 1rem;
+  font-family: "Playfair Display", Didot, "Bodoni MT", serif;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  line-height: 1.08;
+}
+.plateLabel p { line-height: 1.78; font-size: 1.02rem; }
+.materials {
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+  font-size: 0.95rem;
+}
+.materials span {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.plateLinks { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
+.plateLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.65rem 1.1rem;
+  border: 1.5px solid var(--ink);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: background 160ms ease, color 160ms ease;
+}
+.plateLinks a:hover { background: var(--ink); color: var(--label); }
+
+/* Wall text. */
+.wallText { background: var(--label); }
+.wallColumns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 4.5rem);
+  margin-top: 3rem;
+}
+.wallColumn { border-top: 2px solid var(--ink); padding-top: 1.2rem; }
+.wallColumn p { line-height: 1.85; font-size: 1.04rem; }
+.wallColumn p:first-of-type { margin-bottom: 1.2rem; }
+.catalogueNote {
+  max-width: 58rem;
+  margin: 3.5rem 0 0;
+  font-family: "Playfair Display", Didot, "Bodoni MT", serif;
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  line-height: 1.6;
+}
+.education {
+  margin-top: 3rem;
+  max-width: 26rem;
+  background: var(--wall);
+  border: 1px solid var(--rule);
+  padding: 1.6rem;
+}
+.education strong {
+  display: block;
+  margin: 0.7rem 0 0.4rem;
+  font-family: "Playfair Display", Didot, "Bodoni MT", serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+.education p:last-child { margin: 0; line-height: 1.7; }
+
+/* Accession index. */
+.indexList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 6vw, 6rem);
+}
+.indexList li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+  min-height: 52px;
+  padding: 0.8rem 0.2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.indexList li > span:first-child {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+}
+.indexList strong { font-weight: 500; font-size: 1.08rem; }
+.indexSliver {
+  margin-left: auto;
+  width: 4px;
+  height: 30px;
+  background: var(--sky-deep);
+  align-self: center;
+}
+.indexList li:nth-child(3n) .indexSliver { width: 9px; background: #b45a48; }
+.indexList li:nth-child(4n) .indexSliver { height: 18px; }
+
+/* Exhibition notes and colophon. */
+.notes { background: var(--label); }
+.noteList { display: grid; gap: 1.2rem; margin-top: 2.6rem; }
+.noteList a {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr) 2rem;
+  gap: 1.4rem;
+  align-items: center;
+  min-height: 72px;
+  padding: 1.2rem 1.4rem;
+  background: var(--wall);
+  border: 1px solid var(--rule);
+  text-decoration: none;
+  transition: transform 160ms ease, background 160ms ease;
+}
+.noteList a:hover { background: #ece5d4; transform: translateX(8px); }
+.noteList strong {
+  font-family: "Playfair Display", Didot, "Bodoni MT", serif;
+  font-weight: 600;
+  font-size: clamp(1.2rem, 2.6vw, 1.8rem);
+  line-height: 1.35;
+}
+.colophon { margin-top: 4.5rem; border-top: 2px solid var(--ink); padding-top: 1.8rem; }
+.colophon p { line-height: 1.8; max-width: 44rem; }
+.colophon nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-top: 1rem; }
+.colophon nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+@media (max-width: 900px) {
+  .plate { grid-template-columns: 1fr; }
+  .plateOffset { margin-left: 0; }
+  .wallColumns { grid-template-columns: 1fr; }
+  .indexList { grid-template-columns: 1fr; }
+  .hero { min-height: auto; padding: 58svh 1rem 2rem; }
+  .label { position: relative; left: auto; bottom: auto; width: 100%; }
+  .heroCaption {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    max-width: none;
+    margin-bottom: 1rem;
+  }
+}
+@media (max-width: 520px) {
+  .noteList a { grid-template-columns: 1fr 2rem; }
+  .noteList .caps { grid-column: 1 / -1; }
+  .thumbStrip:last-child { display: none; }
+  .name { font-size: clamp(2.5rem, 13vw, 3.4rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page *, .page *::before, .page *::after { transition: none !important; }
+  .noteList a:hover { transform: none; }
+  .contacts a:hover { padding-left: 0.2rem; }
+}

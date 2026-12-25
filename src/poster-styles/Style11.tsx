@@ -10,6 +10,39 @@ import {
 import { FavoritesFooter, StylePager } from "./StylePager";
 import styles from "../../styles/Style11.module.css";
 
+/*
+  Style 11, Vintage editorial halftone, Path A.
+  Art direction from charles-create-graphics, halftone-poem branch:
+  warm ivory paper, three bands (bare paper with two typed couplets
+  and the keylined ORIGINAL top right, one giant packed serif word
+  in a bled dot screen across the middle, the picture filling the
+  lower half edge to edge), the word in the picture's own largest
+  colour, the subject crossing its middle letters, the picture
+  hazing up into the paper through soft specks, one print grain
+  through paper, picture and ink. Faces are the look's own: DM
+  Serif Display for the word and display type, Courier Prime typed
+  heavy for the couplets and labels, JetBrains Mono only under the
+  ORIGINAL.
+  Picture substitution, stated in the colophon: the look wants two
+  photographs of one moment, the second made again closer and
+  warmer. Scope forbids stock, the private profile photo and paid
+  generation, so both frames are drawn in code as inline SVG: white
+  birds over deep teal water in warm low sun. The ORIGINAL is the
+  wider, earlier frame (birds small and low, sun at the left); the
+  sheet is the same moment a step closer and re-posed (birds lifted
+  across the word, sun moved right and warmer), never the inset
+  enlarged. The word CRAFT takes its teal from the water, the
+  largest colour mass, and the white birds stand off it where they
+  cross. The couplets are typed from the about text, lower case as
+  the look sets them.
+  Unreasonable-craft translates the poster onto the full site: the
+  poster is the hero, then the name, intro, keywords, eight
+  products, about, education, the full stack and the writing follow
+  on the same ivory paper in the same two faces, the dot screen and
+  the water returning in the product plates that have no thumbnail.
+  No publication, date, price or byline is claimed anywhere.
+*/
+
 const contactLinks = [
   ["GitHub", ABOUT.LINKS.GITHUB],
   ["LinkedIn", ABOUT.LINKS.LINKEDIN],
@@ -18,317 +51,397 @@ const contactLinks = [
   ["dev.to", ABOUT.LINKS.DEVDOTTO],
 ] as const;
 
-const roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+const techNames: Record<string, string> = {
+  typescript: "TypeScript",
+  javascript: "JavaScript",
+  nextdotjs: "Next.js",
+  react: "React",
+  nodedotjs: "Node.js",
+  socketdotio: "Socket.IO",
+  html5: "HTML5",
+  css3: "CSS3",
+  github: "GitHub",
+  figma: "Figma",
+  Figma: "Figma",
+  yarn: "Yarn",
+  npm: "npm",
+  auth0: "Auth0",
+  docker: "Docker",
+  netlify: "Netlify",
+  vercel: "Vercel",
+  amazonaws: "AWS",
+  d3dotjs: "D3.js",
+  python: "Python",
+  svelte: "Svelte",
+  express: "Express",
+  mysql: "MySQL",
+  digitalocean: "DigitalOcean",
+  mongodb: "MongoDB",
+  git: "Git",
+  postgresql: "PostgreSQL",
+  microsoftazure: "Azure",
+  googlecloud: "Google Cloud",
+  heroku: "Heroku",
+  pnpm: "pnpm",
+  visualstudiocode: "VS Code",
+  bootstrap: "Bootstrap",
+  gitlab: "GitLab",
+  bitbucket: "Bitbucket",
+  android: "Android",
+  androidstudio: "Android Studio",
+  swift: "Swift",
+  mui: "MUI",
+  jira: "Jira",
+  playwright: "Playwright",
+  tonejs: "Tone.js",
+  airtable: "Airtable",
+};
 
 function prettyTechName(name: string) {
-  const names: Record<string, string> = {
-    nextdotjs: "Next.js",
-    nodedotjs: "Node.js",
-    socketdotio: "Socket.IO",
-    html5: "HTML5",
-    css3: "CSS3",
-    auth0: "Auth0",
-    amazonaws: "AWS",
-    d3dotjs: "D3.js",
-    digitalocean: "DigitalOcean",
-    mongodb: "MongoDB",
-    postgresql: "PostgreSQL",
-    microsoftazure: "Azure",
-    googlecloud: "Google Cloud",
-    visualstudiocode: "VS Code",
-    androidstudio: "Android Studio",
-    mui: "MUI",
-    tonejs: "Tone.js",
-  };
-  return names[name] || name.replace(/^\w/, (letter) => letter.toUpperCase());
+  return techNames[name] || name.replace(/^\w/, (letter) => letter.toUpperCase());
 }
 
-/* Deterministic soft specks where the scene hazes into the paper. */
-const specks = Array.from({ length: 90 }, (_, i) => {
-  const x = (i * 137 + 41) % 1200;
-  const y = 8 + ((i * 89 + 23) % 300);
-  const r = 1.6 + ((i * 7) % 5) * 1.1;
-  const o = 0.16 + ((i * 13) % 10) * 0.07;
-  return { x, y, r, o, key: i };
+/* Deterministic ranges, so nothing repeats at one value: the dissolve
+   specks, the sun path and the water ripples all vary by seed. */
+function seeded(i: number, salt: number) {
+  const x = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+const dissolveSpecks = Array.from({ length: 150 }, (_, i) => {
+  const t = seeded(i, 1);
+  return {
+    key: i,
+    x: seeded(i, 2) * 1600,
+    /* denser and larger lower down, where the picture goes whole */
+    y: 250 + Math.pow(t, 1.6) * 300,
+    r: 2 + t * 13 + seeded(i, 3) * 5,
+    o: 0.25 + t * 0.75,
+  };
 });
 
-const flowerDots = Array.from({ length: 70 }, (_, i) => {
-  const left = i % 2 === 0;
-  const x = left ? 60 + ((i * 53) % 330) : 810 + ((i * 47) % 330);
-  const y = 545 + ((i * 31) % 130);
-  const r = 3 + ((i * 5) % 4);
-  return { x, y, r, key: i, warm: i % 3 !== 0 };
+const ripples = Array.from({ length: 110 }, (_, i) => {
+  const y = 560 + Math.pow(seeded(i, 4), 1.35) * 420;
+  const depth = (y - 560) / 420;
+  return {
+    key: i,
+    x: seeded(i, 5) * 1600,
+    y,
+    w: 26 + depth * 120 + seeded(i, 6) * 70,
+    o: 0.1 + seeded(i, 7) * 0.3,
+    warm: seeded(i, 8) > 0.72,
+  };
 });
 
-/* The sunlit garden and loggia, drawn in code. Reused small in the
-   ORIGINAL inset so the inset honestly shows the same drawn scene. */
-function GardenScene({ idPrefix, small }: { idPrefix: string; small?: boolean }) {
-  const sky = `${idPrefix}-sky`;
-  const hill = `${idPrefix}-hill`;
-  const lawn = `${idPrefix}-lawn`;
-  const dots = `${idPrefix}-dots`;
-  const fade = `${idPrefix}-fade`;
+const sunPath = Array.from({ length: 46 }, (_, i) => {
+  const y = 575 + i * 9.4 + seeded(i, 9) * 6;
+  const depth = i / 46;
+  return {
+    key: i,
+    x: 1150 + (seeded(i, 10) - 0.5) * (90 + depth * 340),
+    y,
+    w: 34 + depth * 150 + seeded(i, 11) * 60,
+    o: 0.34 + seeded(i, 12) * 0.5,
+  };
+});
+
+/* One white bird, wings swept. Reused at several sizes and poses;
+   the sheet's birds are lifted and larger than the ORIGINAL's. */
+function Bird({
+  x,
+  y,
+  scale,
+  flip,
+  tone,
+}: {
+  x: number;
+  y: number;
+  scale: number;
+  flip?: boolean;
+  tone: string;
+}) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${flip ? -scale : scale} ${scale})`}>
+      <path
+        d="M-96 -20 C-58 -46 -30 -40 -9 -13 C-5 -22 5 -22 9 -13 C30 -40 58 -46 96 -20 C62 -9 36 1 15 10 C7 17 -7 17 -15 10 C-36 1 -62 -9 -96 -20 Z"
+        fill={tone}
+      />
+      <path
+        d="M-96 -20 C-70 -34 -44 -34 -24 -20 C-48 -14 -72 -12 -96 -20 Z"
+        fill="#d9c9a8"
+        opacity="0.85"
+      />
+      <path
+        d="M96 -20 C70 -34 44 -34 24 -20 C48 -14 72 -12 96 -20 Z"
+        fill="#d9c9a8"
+        opacity="0.7"
+      />
+      <ellipse cx="0" cy="2" rx="17" ry="12" fill="#fffaf0" />
+      <circle cx="13" cy="-8" r="8.5" fill="#fffaf0" />
+      <path d="M20 -9 L34 -6 L20 -3 Z" fill="#d99a3d" />
+      <circle cx="15" cy="-10" r="1.8" fill="#07382a" />
+      <path d="M-16 8 L-34 20 L-12 18 Z" fill="#e8dcc0" />
+    </g>
+  );
+}
+
+function Reeds({ x, height, lean }: { x: number; height: number; lean: number }) {
+  const stems = [-26, -12, 0, 14, 28];
+  return (
+    <g stroke="#0a4433" strokeLinecap="round" fill="none">
+      {stems.map((dx, i) => {
+        const h = height * (0.78 + seeded(i, x) * 0.34);
+        const tipX = x + dx + lean * (0.6 + seeded(i, x + 1) * 0.7);
+        return (
+          <g key={dx}>
+            <path
+              d={`M${x + dx} 1000 C${x + dx + lean * 0.3} ${1000 - h * 0.55} ${tipX} ${1000 - h * 0.85} ${tipX} ${1000 - h}`}
+              strokeWidth={i === 2 ? 5 : 3.4}
+            />
+            <ellipse
+              cx={tipX}
+              cy={1000 - h - 12}
+              rx="6"
+              ry="20"
+              fill="#7a4a22"
+              stroke="none"
+              transform={`rotate(${lean * 0.35} ${tipX} ${1000 - h - 12})`}
+            />
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+/* The sheet's picture, lower layer: warm sky wash and teal water,
+   dissolving up into the paper. The word sits over this layer and
+   the birds in front of the word. */
+function WaterLayer() {
   return (
     <svg
-      className={small ? styles.sceneSmall : styles.scene}
-      viewBox="0 0 1200 700"
+      className={styles.waterLayer}
+      viewBox="0 0 1600 1000"
       preserveAspectRatio="xMidYMax slice"
-      role="img"
-      aria-label="Drawn sunlit garden with a loggia, cypress trees and flower beds dissolving into ivory paper">
+      aria-hidden="true"
+      focusable="false">
       <defs>
-        <linearGradient id={sky} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#f7e8c3" />
-          <stop offset="55%" stopColor="#f3d9a4" />
+        <linearGradient id="s11-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#f6e3ba" />
+          <stop offset="62%" stopColor="#f2d49c" />
           <stop offset="100%" stopColor="#eec98e" />
         </linearGradient>
-        <linearGradient id={hill} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#8a9a5b" />
-          <stop offset="100%" stopColor="#5c703f" />
+        <linearGradient id="s11-water" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#2e7d68" />
+          <stop offset="34%" stopColor="#14604a" />
+          <stop offset="72%" stopColor="#0a4433" />
+          <stop offset="100%" stopColor="#06382a" />
         </linearGradient>
-        <linearGradient id={lawn} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#6d8148" />
-          <stop offset="100%" stopColor="#42552e" />
-        </linearGradient>
-        <pattern id={dots} width="11" height="11" patternUnits="userSpaceOnUse">
-          <circle cx="3" cy="3" r="1.7" fill="#7a2d1e" opacity="0.5" />
-        </pattern>
-        <linearGradient id={fade} x1="0" y1="0" x2="0" y2="1">
+        <radialGradient id="s11-sun" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0%" stopColor="#f7cf7e" />
+          <stop offset="72%" stopColor="#eaa94e" />
+          <stop offset="100%" stopColor="#eaa94e" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="s11-fade" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#000" />
-          <stop offset="34%" stopColor="#555" />
-          <stop offset="58%" stopColor="#bbb" />
-          <stop offset="78%" stopColor="#fff" />
+          <stop offset="26%" stopColor="#2e2e2e" />
+          <stop offset="40%" stopColor="#8a8a8a" />
+          <stop offset="52%" stopColor="#e2e2e2" />
+          <stop offset="62%" stopColor="#fff" />
           <stop offset="100%" stopColor="#fff" />
         </linearGradient>
-        <mask id={`${idPrefix}-mask`}>
-          <rect x="0" y="0" width="1200" height="700" fill={`url(#${fade})`} />
-          {specks.map((s) => (
-            <circle key={s.key} cx={s.x} cy={s.y} r={s.r + 2.4} fill="#fff" opacity={s.o} />
+        <mask id="s11-dissolve">
+          <rect x="0" y="0" width="1600" height="1000" fill="url(#s11-fade)" />
+          {dissolveSpecks.map((s) => (
+            <circle key={s.key} cx={s.x} cy={s.y} r={s.r} fill="#fff" opacity={s.o} />
           ))}
         </mask>
       </defs>
-
-      <g mask={small ? undefined : `url(#${idPrefix}-mask)`}>
-        <rect x="0" y="0" width="1200" height="700" fill={`url(#${sky})`} />
-        {/* sun, screened */}
-        <circle cx="905" cy="150" r="92" fill="#e8a33d" />
-        <circle cx="905" cy="150" r="92" fill={`url(#${dots})`} />
-        <circle cx="905" cy="150" r="118" fill="none" stroke="#c97e2c" strokeWidth="3" opacity="0.55" />
-        {/* birds */}
-        <g stroke="#4a3a26" strokeWidth="3.4" fill="none" strokeLinecap="round" opacity="0.75">
-          <path d="M238 128 q14 -12 28 0 q14 -12 28 0" />
-          <path d="M330 96 q11 -10 22 0 q11 -10 22 0" />
-          <path d="M160 180 q10 -9 20 0 q10 -9 20 0" />
-        </g>
-        {/* distant hills */}
-        <path d="M0 392 C180 300 340 330 520 372 C720 418 900 330 1200 386 L1200 700 L0 700 Z" fill={`url(#${hill})`} opacity="0.82" />
-        <path d="M0 448 C220 386 430 420 640 446 C860 474 1030 420 1200 452 L1200 700 L0 700 Z" fill="#55683a" opacity="0.9" />
-
-        {/* loggia */}
-        <g>
-          <rect x="408" y="330" width="384" height="196" fill="#e9d3a8" />
-          <rect x="408" y="330" width="384" height="196" fill={`url(#${dots})`} opacity="0.35" />
-          <path d="M382 336 L600 252 L818 336 Z" fill="#a64a2c" />
-          <path d="M382 336 L600 252 L818 336" fill="none" stroke="#7c331d" strokeWidth="7" />
-          <g stroke="#8a3d24" strokeWidth="3" opacity="0.65">
-            <path d="M440 318 L600 256 L760 318" fill="none" />
-            <path d="M496 300 L600 260 L704 300" fill="none" />
-          </g>
-          <rect x="566" y="282" width="68" height="46" fill="#f2e2ba" stroke="#8a6a3c" strokeWidth="4" />
-          <circle cx="600" cy="305" r="13" fill="#b3502f" />
-          {/* arches */}
-          {[448, 540, 632].map((x) => (
-            <g key={x}>
-              <path d={`M${x} 526 L${x} 408 A34 34 0 0 1 ${x + 68} 408 L${x + 68} 526 Z`} fill="#5d4630" />
-              <path d={`M${x + 9} 526 L${x + 9} 412 A25 25 0 0 1 ${x + 59} 412 L${x + 59} 526 Z`} fill="#8a6a45" opacity="0.85" />
-            </g>
-          ))}
-          <rect x="392" y="520" width="416" height="16" fill="#c9a86a" />
-          {/* climbing roses */}
-          <g fill="#b3502f">
-            {Array.from({ length: 16 }, (_, i) => (
-              <circle key={i} cx={414 + ((i * 61) % 372)} cy={344 + ((i * 37) % 150)} r={4 + (i % 3) * 1.6} opacity="0.9" />
-            ))}
-          </g>
-          <g fill="#5c703f">
-            {Array.from({ length: 14 }, (_, i) => (
-              <ellipse key={i} cx={424 + ((i * 71) % 356)} cy={352 + ((i * 43) % 146)} rx="11" ry="5" transform={`rotate(${(i * 29) % 70 - 35} ${424 + ((i * 71) % 356)} ${352 + ((i * 43) % 146)})`} opacity="0.85" />
-            ))}
-          </g>
-        </g>
-
-        {/* cypresses */}
-        {[300, 356, 848, 908].map((x, i) => (
-          <g key={x}>
-            <rect x={x - 4} y="512" width="8" height="34" fill="#5d4630" />
-            <path
-              d={`M${x} ${196 + (i % 2) * 34} C${x + 30} ${300 + (i % 2) * 20} ${x + 24} 430 ${x + 13} 522 L${x - 13} 522 C${x - 24} 430 ${x - 30} ${300 + (i % 2) * 20} ${x} ${196 + (i % 2) * 34} Z`}
-              fill="#33482a"
-            />
-            <path d={`M${x - 6} ${240 + (i % 2) * 30} C${x + 8} 340 ${x + 4} 440 ${x - 2} 516`} fill="none" stroke="#5c7a44" strokeWidth="5" opacity="0.8" />
-          </g>
+      <g mask="url(#s11-dissolve)">
+        <rect x="0" y="180" width="1600" height="380" fill="url(#s11-sky)" />
+        <circle cx="1150" cy="512" r="168" fill="url(#s11-sun)" />
+        <circle cx="1150" cy="512" r="74" fill="#f2bc63" />
+        {/* distant shore, darker so it comes in higher on the left */}
+        <path
+          d="M0 512 C180 486 340 500 520 518 C760 542 1040 528 1600 540 L1600 580 L0 580 Z"
+          fill="#0d4a38"
+          opacity="0.88"
+        />
+        <rect x="0" y="548" width="1600" height="452" fill="url(#s11-water)" />
+        {ripples.map((r) => (
+          <rect
+            key={r.key}
+            x={r.x}
+            y={r.y}
+            width={r.w}
+            height={3.4}
+            rx={1.7}
+            fill={r.warm ? "#eec98e" : "#bfe0d2"}
+            opacity={r.o}
+          />
         ))}
-
-        {/* olive tree, left */}
-        <g>
-          <path d="M150 540 C142 470 150 430 128 386 M150 540 C162 478 188 448 224 424 M150 540 C148 486 132 452 104 428" fill="none" stroke="#6a5136" strokeWidth="13" strokeLinecap="round" />
-          <g fill="#6d8148">
-            <ellipse cx="128" cy="372" rx="104" ry="58" />
-            <ellipse cx="224" cy="404" rx="82" ry="48" opacity="0.92" />
-            <ellipse cx="78" cy="414" rx="70" ry="44" opacity="0.92" />
-          </g>
-          <g fill="#93a75e">
-            {Array.from({ length: 22 }, (_, i) => (
-              <ellipse key={i} cx={52 + ((i * 47) % 250)} cy={338 + ((i * 29) % 104)} rx="13" ry="5" transform={`rotate(${(i * 37) % 80 - 40} ${52 + ((i * 47) % 250)} ${338 + ((i * 29) % 104)})`} opacity="0.9" />
-            ))}
-          </g>
-        </g>
-        {/* round tree, right */}
-        <g>
-          <path d="M1052 546 C1048 486 1040 452 1014 420 M1052 546 C1060 490 1082 458 1110 436" fill="none" stroke="#6a5136" strokeWidth="12" strokeLinecap="round" />
-          <ellipse cx="1058" cy="392" rx="108" ry="66" fill="#5c703f" />
-          <ellipse cx="1006" cy="420" rx="72" ry="46" fill="#6d8148" opacity="0.95" />
-          <g fill="#b3502f">
-            {Array.from({ length: 12 }, (_, i) => (
-              <circle key={i} cx={972 + ((i * 41) % 180)} cy={352 + ((i * 31) % 88)} r="5" opacity="0.92" />
-            ))}
-          </g>
-        </g>
-
-        {/* lawn, path, beds */}
-        <path d="M0 526 L1200 526 L1200 700 L0 700 Z" fill={`url(#${lawn})`} />
-        <path d="M552 700 L586 534 L614 534 L652 700 Z" fill="#e3c896" />
-        <g stroke="#b99a62" strokeWidth="4">
-          <path d="M578 576 L626 576" />
-          <path d="M570 620 L636 620" />
-          <path d="M560 664 L646 664" />
-        </g>
-        <path d="M0 560 C180 536 360 548 520 560 L520 700 L0 700 Z" fill="#4c6134" opacity="0.85" />
-        <path d="M1200 560 C1020 536 840 548 680 560 L680 700 L1200 700 Z" fill="#4c6134" opacity="0.85" />
-        {flowerDots.map((f) => (
-          <circle key={f.key} cx={f.x} cy={f.y} r={f.r} fill={f.warm ? "#c25436" : "#e8c96a"} opacity="0.95" />
-        ))}
-        <g stroke="#33482a" strokeWidth="4" strokeLinecap="round" opacity="0.8">
-          {Array.from({ length: 18 }, (_, i) => {
-            const x = 40 + i * 64;
-            return <path key={i} d={`M${x} 694 q4 -22 12 -30 M${x + 14} 694 q-2 -20 -10 -28`} fill="none" />;
-          })}
-        </g>
-        {/* halftone screen over the whole scene */}
-        <rect x="0" y="0" width="1200" height="700" fill={`url(#${dots})`} opacity="0.28" />
-      </g>
-      {/* specks drifting into the paper above the scene */}
-      {!small && (
-      <g fill="#a64a2c">
-        {specks.slice(0, 46).map((s) => (
-          <circle key={s.key} cx={s.x} cy={s.y * 0.72} r={s.r} opacity={s.o * 0.75} />
+        {sunPath.map((r) => (
+          <rect
+            key={r.key}
+            x={r.x - r.w / 2}
+            y={r.y}
+            width={r.w}
+            height={4.6}
+            rx={2.3}
+            fill="#f2bc63"
+            opacity={r.o}
+          />
         ))}
       </g>
-      )}
     </svg>
   );
 }
 
-/* Small drawn motifs for plates without a thumbnail, one per project. */
-function PlateMotif({ index, title }: { index: number; title: string }) {
-  const ink = "#33482a";
-  const red = "#a63a2a";
-  const ochre = "#c98a2d";
-  const common = {
-    fill: "none",
-    stroke: ink,
-    strokeWidth: 5,
-    strokeLinecap: "round" as const,
-  };
+/* The subject layer, in front of the word: white birds lifted across
+   the middle letters, reeds rising from the bottom corners. */
+function BirdLayer() {
   return (
     <svg
-      className={styles.motif}
+      className={styles.birdLayer}
+      viewBox="0 0 1600 1000"
+      preserveAspectRatio="xMidYMax slice"
+      role="img"
+      aria-label="Drawn white birds rising over deep teal water in warm low sun, crossing the printed word">
+      <Bird x={800} y={428} scale={1.9} tone="#fff6e6" />
+      <Bird x={512} y={512} scale={1.15} flip tone="#fdf0da" />
+      <Bird x={1096} y={540} scale={1.02} tone="#fff6e6" />
+      <Bird x={300} y={604} scale={0.78} tone="#f7e8cc" />
+      <Bird x={1318} y={650} scale={0.72} flip tone="#fdf0da" />
+      <Bird x={656} y={668} scale={0.58} tone="#f7e8cc" />
+      <Bird x={958} y={726} scale={0.5} flip tone="#fff6e6" />
+      <Reeds x={86} height={330} lean={26} />
+      <Reeds x={1520} height={286} lean={-30} />
+      <Reeds x={210} height={208} lean={18} />
+    </svg>
+  );
+}
+
+/* The ORIGINAL: the same moment wider and earlier. Birds small and
+   low, sun at the left, plain warm sky above. Whole, unscreened. */
+function OriginalScene() {
+  return (
+    <svg
+      className={styles.originalScene}
       viewBox="0 0 400 300"
       role="img"
-      aria-label={`Drawn halftone motif for ${title}`}>
-      <rect x="0" y="0" width="400" height="300" fill="#efe0bd" />
-      <circle cx="330" cy="58" r="34" fill={ochre} opacity="0.85" />
-      {index === 0 && (
-        <g {...common}>
-          {[34, 62, 90, 118].map((r) => (
-            <circle key={r} cx="200" cy="160" r={r} stroke={r % 56 === 34 ? red : ink} opacity="0.9" />
-          ))}
-          <circle cx="200" cy="160" r="13" fill={red} stroke="none" />
-          <path d="M96 252 q26 -18 52 0 q26 18 52 0 q26 -18 52 0 q26 18 52 0" stroke={red} />
-        </g>
-      )}
-      {index === 1 && (
-        <g {...common}>
-          <rect x="92" y="52" width="216" height="196" fill="#f7ecd2" />
-          <path d="M92 104 L308 104 M92 152 L308 152 M92 200 L308 200 M146 52 L146 248 M200 52 L200 248 M254 52 L254 248" strokeWidth="3.4" />
-          <rect x="200" y="152" width="54" height="48" fill={red} stroke="none" opacity="0.88" />
-          <path d="M128 52 L128 34 M272 52 L272 34" stroke={red} strokeWidth="8" />
-        </g>
-      )}
-      {index === 2 && (
-        <g {...common}>
-          <path d="M70 150 L200 62 L330 150" stroke={red} strokeWidth="9" />
-          <path d="M104 150 L104 252 M296 150 L296 252 M76 252 L324 252" />
-          <path d="M200 226 C150 188 140 150 168 134 C188 123 200 140 200 152 C200 140 212 123 232 134 C260 150 250 188 200 226 Z" fill={red} stroke="none" opacity="0.92" />
-        </g>
-      )}
-      {index === 3 && (
-        <g fontFamily="Georgia, serif" fontSize="54" textAnchor="middle">
-          {["S", "C", "R", "A", "B", "B", "L", "E"].map((letter, i) => (
-            <g key={i}>
-              <rect x={52 + (i % 4) * 76} y={66 + Math.floor(i / 4) * 92} width="62" height="76" fill={i === 4 ? red : "#f7ecd2"} stroke={ink} strokeWidth="4" />
-              <text x={83 + (i % 4) * 76} y={120 + Math.floor(i / 4) * 92} fill={i === 4 ? "#f7ecd2" : ink}>{letter}</text>
-            </g>
-          ))}
-        </g>
-      )}
-      {index === 4 && (
-        <g {...common}>
-          {Array.from({ length: 15 }, (_, i) => {
-            const h = 34 + Math.abs(Math.sin(i * 1.35)) * 118;
-            return <path key={i} d={`M${56 + i * 20} ${170 - h / 2} L${56 + i * 20} ${170 + h / 2}`} stroke={i % 4 === 0 ? red : ink} strokeWidth="8" />;
-          })}
-          <path d="M70 262 q32 -16 64 0 q32 16 64 0 q32 -16 64 0 q32 16 64 0" stroke={ochre} />
-        </g>
-      )}
-      {index === 5 && (
-        <g {...common}>
-          <rect x="86" y="44" width="228" height="216" fill="#f7ecd2" />
-          {[84, 126, 168].map((y) => (
-            <g key={y}>
-              <rect x="112" y={y} width="176" height="28" strokeWidth="3.6" />
-              <path d={`M124 ${y + 14} q18 -10 36 0 q18 10 36 0`} stroke={red} strokeWidth="3.6" />
-            </g>
-          ))}
-          <rect x="112" y="210" width="92" height="30" fill={red} stroke="none" />
-          <path d="M286 66 l18 18 l30 -34" stroke={ochre} strokeWidth="8" />
-        </g>
-      )}
-      {index === 6 && (
-        <g>
-          {Array.from({ length: 26 }, (_, i) => {
-            const x = 48 + ((i * 67) % 304);
-            const y = 44 + ((i * 43) % 212);
-            return i % 3 === 0 ? (
-              <rect key={i} x={x} y={y} width="22" height="22" fill="none" stroke={red} strokeWidth="4" transform={`rotate(${(i * 23) % 50 - 25} ${x + 11} ${y + 11})`} />
-            ) : (
-              <circle key={i} cx={x} cy={y} r={6 + (i % 4) * 2.4} fill={i % 3 === 1 ? ink : ochre} opacity="0.9" />
-            );
-          })}
-          <path d="M60 258 C140 210 260 292 344 232" {...common} stroke={red} strokeDasharray="3 12" />
-        </g>
-      )}
-      {index === 7 && (
-        <g {...common}>
-          {[0, 1, 2].map((i) => (
-            <g key={i}>
-              <rect x={56 + i * 104} y="72" width="88" height="156" fill={i === 1 ? "#e5cf9e" : "#f7ecd2"} />
-              <path d={`M${56 + i * 104} 112 L${144 + i * 104} 112 M${56 + i * 104} 188 L${144 + i * 104} 188`} strokeWidth="3.4" />
-              <circle cx={100 + i * 104} cy="150" r="17" stroke={red} />
-            </g>
-          ))}
-          <path d="M52 258 L348 258" stroke={ochre} strokeWidth="7" />
-        </g>
-      )}
+      aria-label="The same drawn scene wider and earlier: small white birds low over teal water, sun at the left">
+      <defs>
+        <linearGradient id="s11-orig-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#f8e9c8" />
+          <stop offset="100%" stopColor="#f0d29a" />
+        </linearGradient>
+        <linearGradient id="s11-orig-water" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#2e7d68" />
+          <stop offset="100%" stopColor="#0a4433" />
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="400" height="300" fill="url(#s11-orig-sky)" />
+      <circle cx="86" cy="158" r="34" fill="#f2bc63" />
+      <path d="M0 168 C70 158 150 164 230 172 C300 179 350 174 400 178 L400 196 L0 196 Z" fill="#0d4a38" opacity="0.85" />
+      <rect x="0" y="186" width="400" height="114" fill="url(#s11-orig-water)" />
+      {Array.from({ length: 26 }, (_, i) => (
+        <rect
+          key={i}
+          x={seeded(i, 21) * 380}
+          y={198 + seeded(i, 22) * 92}
+          width={16 + seeded(i, 23) * 44}
+          height={2.4}
+          rx={1.2}
+          fill={i % 4 === 0 ? "#f2bc63" : "#bfe0d2"}
+          opacity={0.25 + seeded(i, 24) * 0.4}
+        />
+      ))}
+      <g transform="translate(196 196) scale(0.52)">
+        <path
+          d="M-96 -20 C-58 -46 -30 -40 -9 -13 C-5 -22 5 -22 9 -13 C30 -40 58 -46 96 -20 C62 -9 36 1 15 10 C7 17 -7 17 -15 10 C-36 1 -62 -9 -96 -20 Z"
+          fill="#fff6e6"
+        />
+        <ellipse cx="0" cy="2" rx="17" ry="12" fill="#fffaf0" />
+        <circle cx="13" cy="-8" r="8.5" fill="#fffaf0" />
+        <path d="M20 -9 L34 -6 L20 -3 Z" fill="#d99a3d" />
+      </g>
+      <g transform="translate(108 228) scale(-0.36 0.36)">
+        <path
+          d="M-96 -20 C-58 -46 -30 -40 -9 -13 C-5 -22 5 -22 9 -13 C30 -40 58 -46 96 -20 C62 -9 36 1 15 10 C7 17 -7 17 -15 10 C-36 1 -62 -9 -96 -20 Z"
+          fill="#fdf0da"
+        />
+        <ellipse cx="0" cy="2" rx="17" ry="12" fill="#fffaf0" />
+      </g>
+      <g transform="translate(300 240) scale(0.3)">
+        <path
+          d="M-96 -20 C-58 -46 -30 -40 -9 -13 C-5 -22 5 -22 9 -13 C30 -40 58 -46 96 -20 C62 -9 36 1 15 10 C7 17 -7 17 -15 10 C-36 1 -62 -9 -96 -20 Z"
+          fill="#f7e8cc"
+        />
+        <ellipse cx="0" cy="2" rx="17" ry="12" fill="#fffaf0" />
+      </g>
+    </svg>
+  );
+}
+
+/* Crops of the water for plates with no thumbnail: each crop is the
+   sheet's own scene at a different scale, so the plates print as
+   part of the same picture. */
+const cropViews = [
+  "980 380 620 465",
+  "60 420 620 465",
+  "520 520 620 465",
+  "0 560 700 440",
+  "900 540 700 440",
+  "380 360 700 525",
+];
+
+function WaterCrop({ index, title }: { index: number; title: string }) {
+  return (
+    <svg
+      className={styles.crop}
+      viewBox={cropViews[index % cropViews.length]}
+      preserveAspectRatio="xMidYMid slice"
+      role="img"
+      aria-label={`Crop of the drawn teal water and birds for ${title}, which has no thumbnail`}>
+      <rect x="0" y="180" width="1600" height="380" fill="#f2d49c" />
+      <circle cx="1150" cy="512" r="120" fill="#eaa94e" opacity="0.9" />
+      <circle cx="1150" cy="512" r="74" fill="#f2bc63" />
+      <path
+        d="M0 512 C180 486 340 500 520 518 C760 542 1040 528 1600 540 L1600 580 L0 580 Z"
+        fill="#0d4a38"
+        opacity="0.88"
+      />
+      <rect x="0" y="548" width="1600" height="452" fill="#0e5240" />
+      {ripples.map((r) => (
+        <rect
+          key={r.key}
+          x={r.x}
+          y={r.y}
+          width={r.w}
+          height={3.4}
+          rx={1.7}
+          fill={r.warm ? "#eec98e" : "#bfe0d2"}
+          opacity={r.o}
+        />
+      ))}
+      {sunPath.map((r) => (
+        <rect
+          key={r.key}
+          x={r.x - r.w / 2}
+          y={r.y}
+          width={r.w}
+          height={4.6}
+          rx={2.3}
+          fill="#f2bc63"
+          opacity={r.o}
+        />
+      ))}
+      <Bird x={800} y={428} scale={1.9} tone="#fff6e6" />
+      <Bird x={512} y={512} scale={1.15} flip tone="#fdf0da" />
+      <Bird x={1096} y={540} scale={1.02} tone="#fff6e6" />
+      <Bird x={300} y={604} scale={0.78} tone="#f7e8cc" />
+      <Reeds x={86} height={330} lean={26} />
+      <Reeds x={1520} height={286} lean={-30} />
     </svg>
   );
 }
@@ -350,13 +463,11 @@ function ContactList({ className }: { className?: string }) {
 }
 
 function SectionHead({
-  folio,
   kicker,
   title,
   note,
   id,
 }: {
-  folio: string;
   kicker: string;
   title: string;
   note: string;
@@ -364,7 +475,6 @@ function SectionHead({
 }) {
   return (
     <div className={styles.sectionHead}>
-      <span className={styles.folioMark}>{folio}</span>
       <div>
         <p className={styles.kicker}>{kicker}</p>
         <h2 id={id}>{title}</h2>
@@ -384,132 +494,108 @@ export function Style11() {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap"
+          href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@800&display=swap"
           rel="stylesheet"
         />
       </Head>
 
       <main className={styles.page}>
-        <div className={styles.sheet}>
-          {/* Folio furniture */}
-          <div className={styles.folioBar}>
-            <span>Style No. 11</span>
-            <span className={styles.folioTitle}>Vintage editorial halftone</span>
-            <span>A portfolio, printed as a poster</span>
-            <span>Folio 1</span>
+        {/* The poster: three bands on bare ivory paper. */}
+        <header className={styles.poster}>
+          <div className={styles.couplets}>
+            <p className={styles.coupletOne}>
+              infinitely curious,
+              <br />
+              perpetually learning,
+            </p>
+            <p className={styles.coupletTwo}>
+              turning ideas into reality,
+              <br />
+              challenged every day.
+            </p>
           </div>
 
-          {/* Poster plate */}
-          <header className={styles.poster}>
-            <div className={styles.masthead}>
-              <p className={styles.roleLine}>
-                {LANDING.ROLE} <span aria-hidden="true">·</span> portfolio plate
-              </p>
-              <h1 className={styles.name} aria-label={LANDING.NAME}>
-                <span>Adele</span>
-                <span className={styles.nameItalic}>Beitvashahi</span>
-              </h1>
+          <figure className={styles.original}>
+            <div className={styles.originalFrame}>
+              <OriginalScene />
             </div>
+            <figcaption>ORIGINAL</figcaption>
+          </figure>
 
-            <figure className={styles.originalInset}>
-              <div className={styles.insetFrame}>
-                <GardenScene idPrefix="inset" small />
-              </div>
-              <figcaption>
-                <strong>Original</strong>
-                <span>Same scene, drawn in code. No photograph.</span>
-              </figcaption>
-            </figure>
+          <WaterLayer />
+          <p className={styles.word} aria-hidden="true">
+            CRAFT
+          </p>
+          <BirdLayer />
+          <div className={styles.grain} aria-hidden="true" />
+        </header>
 
-            <div className={styles.plateArea}>
-              <p className={styles.giantWord} aria-hidden="true">
-                BUILD
-              </p>
-              <div className={styles.sceneWrap}>
-                <GardenScene idPrefix="hero" />
-              </div>
-              <div className={styles.couplets}>
-                <p>
-                  I like turning ideas into reality,
-                  <br />
-                  and I can do anything I set my mind to.
-                </p>
-                <p>
-                  I&rsquo;m infinitely curious, perpetually learning,
-                  <br />
-                  and have a passion for problem solving!
-                </p>
-                <p className={styles.coupletNote}>
-                  Typed lines from the about text, folio 3.
-                </p>
-              </div>
-            </div>
-            <p className={styles.plateCaption}>
-              Plate 0 — The garden at full sun, hazing into the paper. The
-              word behind it is screened in the scene&rsquo;s own red.
-            </p>
-          </header>
-
-          {/* Standfirst row */}
-          <section className={styles.standfirst} aria-label="Introduction">
+        {/* The page under the poster. */}
+        <section className={styles.standfirst} aria-labelledby="s11-name">
+          <p className={styles.roleLine}>
+            {LANDING.ROLE} <span aria-hidden="true">·</span> Style No. 11,
+            vintage editorial halftone
+          </p>
+          <h1 id="s11-name" className={styles.name}>
+            Adele <em>Beitvashahi</em>
+          </h1>
+          <div className={styles.standGrid}>
             <div className={styles.standLead}>
-              <p className={styles.kicker}>Standfirst</p>
               <p className={styles.intro}>
                 {LANDING.CONTENT}{" "}
-                <em>accessible, lightweight, scalable, fast, secure,</em> and
-                thoughtfully written — the full index of qualities is typed
-                below.
+                <em>
+                  accessible, lightweight, scalable, fast, secure, responsive
+                </em>{" "}
+                and thoughtfully written. The full index is typed below.
               </p>
               <ContactList className={styles.contactList} />
             </div>
-            <div className={styles.standBody}>
-              <p>{LANDING.EXTRAS}</p>
-            </div>
+            <p className={styles.extras}>{LANDING.EXTRAS}</p>
             <aside className={styles.educationSlip}>
               <p className={styles.kicker}>Education</p>
               <strong>{EDUCATION.TITLE}</strong>
               <p>{EDUCATION.DEGREE}</p>
               <p className={styles.slipNote}>
-                {PRODUCTS.length} plates · {TECHSTACK.ICONS.length} specimen
-                lines · {LANDING.KEYWORDS.length} qualities indexed
+                {PRODUCTS.length} plates · {TECHSTACK.ICONS.length} tools ·{" "}
+                {LANDING.KEYWORDS.length} qualities
               </p>
             </aside>
-          </section>
+          </div>
+        </section>
 
-          {/* Keyword index */}
-          <section className={styles.keywordIndex} aria-labelledby="s11-keywords">
-            <SectionHead
-              folio="Folio 1, verso"
-              kicker="Index of qualities"
-              title="Typed in full"
-              note={`${LANDING.KEYWORDS.length} entries`}
-              id="s11-keywords"
-            />
-            <ol className={styles.keywordList}>
-              {LANDING.KEYWORDS.map((keyword, index) => (
-                <li key={keyword}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  {keyword}
-                </li>
-              ))}
-            </ol>
-          </section>
+        <section className={styles.keywords} aria-labelledby="s11-keywords">
+          <SectionHead
+            kicker="Index of qualities"
+            title="Typed in full"
+            note={`${LANDING.KEYWORDS.length} entries`}
+            id="s11-keywords"
+          />
+          <ol className={styles.keywordFlow}>
+            {LANDING.KEYWORDS.map((keyword, index) => (
+              <li key={keyword}>
+                <span className={styles.keywordNo}>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                {keyword}
+              </li>
+            ))}
+          </ol>
+        </section>
 
-          {/* Editorial plates */}
-          <section className={styles.plates} aria-labelledby="s11-work">
-            <SectionHead
-              folio="Folio 2"
-              kicker="The plates"
-              title="Work, printed"
-              note={`${PRODUCTS.length} plates, I–VIII`}
-              id="s11-work"
-            />
+        <section className={styles.plates} aria-labelledby="s11-work">
+          <SectionHead
+            kicker="The plates"
+            title="Work, printed"
+            note={`${PRODUCTS.length} plates`}
+            id="s11-work"
+          />
+          <div className={styles.plateGrid}>
             {PRODUCTS.map((product, index) => {
               const thumbnail =
                 "THUMBNAIL" in product.LINKS ? product.LINKS.THUMBNAIL : "";
               return (
                 <article
-                  className={`${styles.plate} ${index % 2 ? styles.plateFlip : ""}`}
+                  className={`${styles.plate} ${styles[`plate${index}`]}`}
                   key={product.TITLE}>
                   <figure className={styles.plateFigure}>
                     <div className={styles.plateImage}>
@@ -520,20 +606,24 @@ export function Style11() {
                           loading="lazy"
                         />
                       ) : (
-                        <PlateMotif index={index} title={product.TITLE} />
+                        <>
+                          <WaterCrop index={index} title={product.TITLE} />
+                          <span className={styles.plateInitial} aria-hidden="true">
+                            {product.TITLE.charAt(0)}
+                          </span>
+                        </>
                       )}
                     </div>
                     <figcaption className={styles.typedCaption}>
-                      Plate {roman[index]}. {product.TITLE} —{" "}
+                      Plate {index + 1}. {product.TITLE} —{" "}
                       {thumbnail
-                        ? "thumbnail, warmed and dot-screened for print."
-                        : "drawn motif, dot-screened. No thumbnail on file."}
+                        ? "thumbnail, warmed and printed through the dot screen."
+                        : "no thumbnail on file, so the plate is a crop of the sheet's water."}
                     </figcaption>
                   </figure>
                   <div className={styles.plateCopy}>
-                    <p className={styles.plateFolio}>
-                      <span>Plate {roman[index]}</span>
-                      <span>Folio 2.{index + 1}</span>
+                    <p className={styles.plateNo}>
+                      No. {String(index + 1).padStart(2, "0")}
                     </p>
                     <h3>{product.TITLE}</h3>
                     {product.CONTENT.map((paragraph) => (
@@ -564,128 +654,104 @@ export function Style11() {
                 </article>
               );
             })}
-          </section>
+          </div>
+        </section>
 
-          {/* Typed manuscript */}
-          <section className={styles.manuscript} aria-labelledby="s11-about">
-            <SectionHead
-              folio="Folio 3"
-              kicker="Typed manuscript"
-              title="About, as written"
-              note="Three columns, in order"
-              id="s11-about"
-            />
-            <div className={styles.manuscriptGrid}>
-              <article className={styles.msColumn}>
-                <p className={styles.msHead}>Column one — first person</p>
-                {ABOUT.CONTENT1.split("\n\n").map((paragraph, i) => (
-                  <p key={i}>{paragraph.trim()}</p>
-                ))}
-              </article>
-              <article className={styles.msColumn}>
-                <p className={styles.msHead}>Column two — third-person note, as written</p>
-                {ABOUT.CONTENT2.split("\n\n").map((paragraph, i) => (
-                  <p key={i}>{paragraph.trim()}</p>
-                ))}
-              </article>
-              <article className={styles.msColumn}>
-                <p className={styles.msHead}>Column three — first person</p>
-                {ABOUT.CONTENT3.split("\n\n").map((paragraph, i) => (
-                  <p key={i}>{paragraph.trim()}</p>
-                ))}
-                <div className={styles.msEducation}>
-                  <p className={styles.msHead}>Education slip</p>
-                  <p>
-                    {EDUCATION.TITLE}
-                    <br />
-                    {EDUCATION.DEGREE}
-                  </p>
-                </div>
-              </article>
+        <section className={styles.about} aria-labelledby="s11-about">
+          <SectionHead
+            kicker="About, as written"
+            title="In his own words"
+            note="First person, then third"
+            id="s11-about"
+          />
+          <div className={styles.aboutGrid}>
+            <div className={styles.aboutMain}>
+              {ABOUT.CONTENT1.split("\n\n").map((paragraph, i) => (
+                <p key={i} className={i === 0 ? styles.aboutLead : undefined}>
+                  {paragraph.trim()}
+                </p>
+              ))}
+              {ABOUT.CONTENT3.split("\n\n").map((paragraph, i) => (
+                <p key={i}>{paragraph.trim()}</p>
+              ))}
             </div>
-          </section>
+            <aside className={styles.thirdPerson}>
+              <p className={styles.kicker}>Third person, as written</p>
+              {ABOUT.CONTENT2.split("\n\n").map((paragraph, i) => (
+                <p key={i}>{paragraph.trim()}</p>
+              ))}
+              <div className={styles.aboutEducation}>
+                <p className={styles.kicker}>Education</p>
+                <p>
+                  {EDUCATION.TITLE}
+                  <br />
+                  <em>{EDUCATION.DEGREE}</em>
+                </p>
+              </div>
+            </aside>
+          </div>
+        </section>
 
-          {/* Printer's specimen index */}
-          <section className={styles.specimen} aria-labelledby="s11-stack">
-            <SectionHead
-              folio="Folio 4"
-              kicker="Printer&rsquo;s specimen index"
-              title="The stack, set in type"
-              note={`${TECHSTACK.ICONS.length} specimen lines`}
-              id="s11-stack"
-            />
-            <ol className={styles.specimenList}>
-              {TECHSTACK.ICONS.map((tech, index) => (
-                <li key={tech} className={styles[`specimen${index % 4}`]}>
-                  <span className={styles.specimenNo}>
+        <section className={styles.stack} aria-labelledby="s11-stack">
+          <SectionHead
+            kicker="The full stack"
+            title="Tools of the trade"
+            note={`${TECHSTACK.ICONS.length} tools`}
+            id="s11-stack"
+          />
+          <ol className={styles.toolFlow}>
+            {TECHSTACK.ICONS.map((tech, index) => (
+              <li key={tech} className={styles[`tool${index % 3}`]}>
+                <span className={styles.toolNo}>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                {prettyTechName(tech)}
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className={styles.writing} aria-labelledby="s11-blog">
+          <SectionHead
+            kicker="Published notes"
+            title="Writing"
+            note={`${BLOGPOSTS.length} entries`}
+            id="s11-blog"
+          />
+          <ol className={styles.writingList}>
+            {BLOGPOSTS.map((post, index) => (
+              <li key={post.LINK}>
+                <a href={post.LINK} target="_blank" rel="noreferrer">
+                  <span className={styles.writingNo}>
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className={styles.specimenName}>{prettyTechName(tech)}</span>
-                  <span className={styles.leader} aria-hidden="true" />
-                  <span className={styles.specimenKind}>
-                    {index % 4 === 0
-                      ? "display"
-                      : index % 4 === 1
-                        ? "italic"
-                        : index % 4 === 2
-                          ? "text"
-                          : "small caps"}
+                  <span className={styles.writingTitle}>{post.TITLE}</span>
+                  <span className={styles.writingArrow} aria-hidden="true">
+                    ↗
                   </span>
-                </li>
-              ))}
-            </ol>
-          </section>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-          {/* Contents */}
-          <section className={styles.contents} aria-labelledby="s11-blog">
-            <SectionHead
-              folio="Folio 5"
-              kicker="Contents"
-              title="Published notes"
-              note={`${BLOGPOSTS.length} entries`}
-              id="s11-blog"
-            />
-            <ol className={styles.contentsList}>
-              {BLOGPOSTS.map((post, index) => (
-                <li key={post.LINK}>
-                  <a href={post.LINK} target="_blank" rel="noreferrer">
-                    <span className={styles.contentsNo}>
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className={styles.contentsTitle}>{post.TITLE}</span>
-                    <span className={styles.leader} aria-hidden="true" />
-                    <span className={styles.contentsFolio}>
-                      folio 5.{index + 1} ↗
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          {/* Colophon */}
-          <footer className={styles.colophon}>
-            <div>
-              <p className={styles.kicker}>Colophon</p>
-              <p className={styles.colophonName}>{LANDING.NAME}</p>
-              <p>
-                {LANDING.ROLE} · {EDUCATION.TITLE}, {EDUCATION.DEGREE}
-              </p>
-              <p className={styles.colophonNote}>
-                Style No. 11, vintage editorial halftone. Scene and motifs
-                drawn in code; couplets typed from the about text; no
-                photograph, publisher, or date is claimed.
-              </p>
-            </div>
-            <ContactList className={styles.colophonContacts} />
-          </footer>
-
-          <div className={styles.folioBarBottom}>
-            <span>End of folio 5</span>
-            <span aria-hidden="true">❦</span>
-            <span>Style No. 11</span>
+        <footer className={styles.colophon}>
+          <div>
+            <p className={styles.kicker}>Colophon</p>
+            <p className={styles.colophonName}>{LANDING.NAME}</p>
+            <p>
+              {LANDING.ROLE} · {EDUCATION.TITLE}, {EDUCATION.DEGREE}
+            </p>
+            <p className={styles.colophonNote}>
+              Style No. 11, vintage editorial halftone. Both frames of the
+              birds and water are drawn in code; the sheet is the ORIGINAL
+              made again closer, warmer and re-posed, not enlarged. The
+              couplets are typed from the about text. No photograph,
+              publication, date or price is claimed.
+            </p>
           </div>
-        </div>
+          <ContactList className={styles.colophonContacts} />
+        </footer>
       </main>
       <FavoritesFooter />
       <StylePager currentStyle={11} />

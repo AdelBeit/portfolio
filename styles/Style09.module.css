@@ -1,39 +1,31 @@
-/* Style 09: Soft focus.
-   A blurred meadow / sky / water colour field drawn in code, with the
-   portfolio held sharp on frosted specimen windows. Text always sits on
-   near-opaque warm glass or on the pale sky glow, never white on pastel. */
+/* Style 9, Soft focus, Path A (screened way).
+   One picture thrown out of focus until it is the sheet's colour,
+   under a screen of small white squares in one patch and hairline
+   depth-of-field rings round one centre. One face, Geist, light
+   weights, ink #26211d or white, never grey. No glass, no button,
+   no pill, no bokeh, no drawn landscape: the ground is a real
+   picture (the Jamroom thumbnail, standing in for the nature
+   photograph scope forbids), and everything below the poster sits
+   on the pale ground it lifts to, so small type never sits on
+   texture. Dots and lines are kept out from behind every block of
+   type; white type sits on a seat in the ground's darkest colour. */
 
 .page {
-  --ink: #1e2d24;
-  --ink-soft: #3a4f41;
-  --ink-faint: #4d6355;
-  --moss: #2b5036;
-  --moss-deep: #1f3d29;
-  --cream: #f8f4e7;
-  --panel: rgba(248, 249, 241, 0.93);
-  --panel-strong: rgba(250, 250, 243, 0.97);
-  --hairline: rgba(30, 45, 36, 0.18);
-  --glass-edge: rgba(255, 255, 250, 0.75);
-  position: relative;
-  overflow-x: clip;
-  background: #dfe5d2;
-  color: var(--ink);
-  font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
-  font-size: 17px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
+  --ink: #26211d;
+  --white: #fffdf9;
+  --pale: #f3eee6;
+  --pale-deep: #eae1d2;
+  --seat: 26, 19, 16;
+  --margin: clamp(20px, 4.6vw, 64px);
+  --face: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
 
-/* Film grain over the whole sheet, photographic rather than decorative. */
-.page::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.16;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  background: var(--pale);
+  color: var(--ink);
+  font-family: var(--face);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 190px;
 }
 
 .page *,
@@ -43,1129 +35,711 @@
 }
 
 .page a {
-  color: var(--moss-deep);
+  color: inherit;
 }
 
 .page a:focus-visible {
-  outline: 3px solid var(--moss-deep);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 6px rgba(248, 244, 231, 0.9);
-  border-radius: 4px;
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
 }
 
 .page ::selection {
-  background: rgba(43, 80, 54, 0.28);
+  background: var(--ink);
+  color: var(--pale);
 }
 
-/* ---------- Shared photographic furniture ---------- */
-
-.bokeh {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.bokeh i {
-  position: absolute;
-  display: block;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 38% 34%,
-    rgba(255, 255, 248, 0.85),
-    var(--bokeh, rgba(255, 240, 205, 0.4)) 58%,
-    transparent 72%
-  );
-  border: 1px solid rgba(255, 255, 250, 0.28);
-  filter: blur(5px);
-  animation: bokehDrift 26s ease-in-out infinite alternate;
-}
-
-.bokeh i:nth-child(1) { width: 190px; height: 190px; left: 4%; top: 10%; opacity: 0.55; }
-.bokeh i:nth-child(2) { width: 90px; height: 90px; left: 22%; top: 58%; opacity: 0.7; animation-delay: -6s; }
-.bokeh i:nth-child(3) { width: 260px; height: 260px; right: 2%; top: 4%; opacity: 0.42; animation-delay: -11s; }
-.bokeh i:nth-child(4) { width: 64px; height: 64px; right: 26%; top: 44%; opacity: 0.8; animation-delay: -3s; }
-.bokeh i:nth-child(5) { width: 140px; height: 140px; left: 46%; bottom: 4%; opacity: 0.5; animation-delay: -15s; }
-.bokeh i:nth-child(6) { width: 48px; height: 48px; left: 64%; top: 16%; opacity: 0.85; animation-delay: -8s; }
-.bokeh i:nth-child(7) { width: 110px; height: 110px; right: 12%; bottom: 12%; opacity: 0.6; animation-delay: -19s; }
-
-@keyframes bokehDrift {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(18px, -14px, 0) scale(1.06); }
-}
-
-.heroContours,
-.specimenContours,
-.aboutContours,
-.blogContours {
-  position: absolute;
-  inset: -6% -8%;
-  width: 116%;
-  height: 112%;
-  pointer-events: none;
-}
-
-.heroContours { stroke: rgba(43, 80, 54, 0.3); }
-.specimenContours { stroke: var(--contour, rgba(255, 255, 248, 0.4)); }
-.aboutContours,
-.blogContours { stroke: rgba(248, 244, 231, 0.26); }
-
-.smallMark,
-.headMark,
-.heroMark,
-.colophonMark {
-  display: block;
-  margin-inline: auto;
-  stroke: currentColor;
-}
-
-.smallMark { width: 30px; height: 30px; color: var(--moss); }
-.headMark { width: 38px; height: 38px; color: var(--moss); }
-.heroMark { width: 46px; height: 46px; color: var(--moss-deep); }
-.colophonMark { width: 42px; height: 42px; color: var(--cream); }
-
-.sectionHead {
-  position: relative;
-  z-index: 2;
-  max-width: 780px;
-  margin: 0 auto clamp(2.4rem, 6vw, 4.2rem);
-  text-align: center;
-}
-
-.headCaption {
-  margin: 0.9rem 0 0.4rem;
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  font-size: 1.05rem;
-  color: var(--ink-faint);
-}
-
-.headTitle {
+.label {
   margin: 0;
-  font-size: clamp(2.6rem, 7vw, 4.6rem);
-  font-weight: 400;
-  letter-spacing: -0.028em;
-  line-height: 1.02;
-  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
 }
 
-.headNote {
-  max-width: 58ch;
-  margin: 1rem auto 0;
-  color: var(--ink-soft);
+.body {
+  margin: 0 0 1em;
   font-size: 1.02rem;
+  font-weight: 380;
+  line-height: 1.58;
+  text-wrap: pretty;
 }
 
-/* Frosted glass that stays genuinely legible: near-opaque warm white,
-   blur and saturation only deepen the colour behind it. */
-.captionPanel,
-.keywordPanel,
-.specimenPanel,
-.transcript,
-.education,
-.stackPanel,
-.blogItem {
-  background: var(--panel);
-  -webkit-backdrop-filter: blur(18px) saturate(1.45);
-  backdrop-filter: blur(18px) saturate(1.45);
-  border: 1px solid var(--glass-edge);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    0 24px 60px rgba(24, 42, 32, 0.22);
+.bodyLarge {
+  margin: 0 0 1em;
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  font-weight: 340;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
-/* ---------- Hero: blurred dawn field ---------- */
+/* ================= the poster ================= */
 
-.hero {
+.poster {
   position: relative;
-  overflow: hidden;
-  padding: clamp(3rem, 8vh, 5.5rem) clamp(1.1rem, 4vw, 3rem)
-    clamp(3.5rem, 9vh, 6rem);
+  isolation: isolate;
+  overflow: clip;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--white);
+  background: #241a17;
 }
 
-.heroField {
+.ground {
   position: absolute;
   inset: 0;
-  --bokeh: rgba(255, 226, 178, 0.5);
+  z-index: -1;
 }
 
-.heroSky {
+.groundPicture {
   position: absolute;
-  inset: 0 0 34% 0;
-  background: linear-gradient(
-    180deg,
-    #f4e9d2 0%,
-    #f6dfba 34%,
-    #f2cfa6 62%,
-    #eab79b 100%
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Defocus at the look's share of the width, lifted a little,
+     never greyed: blur, saturation and gain inside its ranges. */
+  filter: blur(30px) saturate(1.1) brightness(0.94);
+  transform: scale(1.18);
+}
+
+/* The dot screen: white squares, one patch over the upper right,
+   fading out before it reaches any type. Never round, never
+   coloured, never even across the sheet. */
+.dotScreen {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Crect x='2' y='2' width='8' height='8' rx='1.5' fill='white' fill-opacity='0.3'/%3E%3C/svg%3E");
+  -webkit-mask-image: radial-gradient(
+    ellipse 46% 38% at 56% 16%,
+    black 0%,
+    black 42%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    ellipse 46% 38% at 56% 16%,
+    black 0%,
+    black 42%,
+    transparent 78%
   );
 }
 
-.heroSun {
+/* Hairline rings round one centre, upper right. They stop being
+   drawn where the seat takes over, so no line crosses the
+   headline. */
+.rings {
   position: absolute;
-  width: 62vmin;
-  height: 62vmin;
-  right: 6%;
-  top: -8%;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 252, 232, 0.98) 0%,
-    rgba(255, 236, 188, 0.75) 34%,
-    rgba(250, 205, 150, 0.28) 58%,
-    transparent 72%
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: rgba(255, 253, 249, 0.55);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 52%,
+    transparent 74%
   );
-  filter: blur(10px);
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 52%,
+    transparent 74%
+  );
 }
 
-.heroTreeline {
+/* The seat: the ground's darkest colour, eased stops, under the
+   headline and the fact row. A veil of the same colour at the
+   head keeps the corner labels readable over any part of the
+   picture. */
+.seat {
   position: absolute;
-  left: -8%;
-  right: -8%;
-  top: 47%;
-  height: 24%;
+  inset: 0;
   background:
-    radial-gradient(ellipse 34% 90% at 14% 60%, rgba(96, 122, 82, 0.85), transparent 70%),
-    radial-gradient(ellipse 40% 100% at 42% 46%, rgba(78, 108, 74, 0.9), transparent 72%),
-    radial-gradient(ellipse 36% 92% at 72% 58%, rgba(104, 126, 84, 0.85), transparent 70%),
-    radial-gradient(ellipse 30% 84% at 94% 50%, rgba(70, 100, 72, 0.9), transparent 70%),
-    linear-gradient(180deg, transparent, rgba(84, 112, 78, 0.75) 55%, rgba(70, 102, 70, 0.9));
-  filter: blur(16px);
-}
-
-.heroMeadow {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 60%;
-  bottom: 14%;
-  background:
-    radial-gradient(ellipse 46% 120% at 20% 20%, rgba(214, 188, 106, 0.75), transparent 68%),
-    radial-gradient(ellipse 52% 130% at 78% 8%, rgba(150, 168, 96, 0.8), transparent 70%),
-    linear-gradient(180deg, #9db06e 0%, #7d9a5c 46%, #5f8558 100%);
-  filter: blur(6px);
-}
-
-.heroWater {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 19%;
-  background:
-    repeating-linear-gradient(
-      180deg,
-      rgba(255, 246, 218, 0.34) 0 3px,
-      transparent 3px 15px
+    linear-gradient(
+      to bottom,
+      rgba(var(--seat), 0.62) 0%,
+      rgba(var(--seat), 0.34) 12%,
+      rgba(var(--seat), 0) 26%
     ),
-    radial-gradient(ellipse 40% 130% at 74% 0%, rgba(250, 214, 158, 0.65), transparent 66%),
-    linear-gradient(180deg, #6f9a8a 0%, #47776e 52%, #335f5c 100%);
-  filter: blur(3px);
+    linear-gradient(
+      to top,
+      rgba(var(--seat), 0.92) 0%,
+      rgba(var(--seat), 0.88) 30%,
+      rgba(var(--seat), 0.66) 46%,
+      rgba(var(--seat), 0.34) 60%,
+      rgba(var(--seat), 0) 76%
+    );
 }
 
-.heroLeak {
+/* One grain over the whole poster, faint enough to be surface,
+   never noise. */
+.grain {
   position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 16%;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 214, 160, 0.55),
-    rgba(255, 190, 150, 0.18) 55%,
-    transparent
-  );
-  filter: blur(14px);
-  mix-blend-mode: screen;
+  inset: 0;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
 }
 
-.heroInner {
-  position: relative;
-  z-index: 2;
-  max-width: 1080px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.heroCaption {
-  margin: 1rem 0 1.6rem;
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  font-size: clamp(1rem, 2.4vw, 1.15rem);
-  color: var(--ink-soft);
-}
-
-.name {
-  margin: 0;
-  font-size: clamp(3.4rem, 12.5vw, 9rem);
-  font-weight: 400;
-  letter-spacing: -0.032em;
-  line-height: 0.94;
-  color: var(--ink);
-  text-shadow:
-    0 0 46px rgba(255, 248, 224, 0.95),
-    0 0 120px rgba(255, 240, 205, 0.8);
-}
-
-.name span {
-  display: block;
-}
-
-.nameSecond {
-  margin-left: 0.55em;
-  color: var(--moss-deep);
-}
-
-.role {
+.posterTop {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.1rem;
-  margin: 1.7rem 0 0;
-  font-size: 0.92rem;
-  font-weight: 600;
-  letter-spacing: 0.38em;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: calc(var(--margin) * 0.72) var(--margin) 0;
+}
+
+.posterLabel {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.085em;
   text-transform: uppercase;
-  color: var(--moss-deep);
-  text-shadow: 0 0 26px rgba(255, 248, 224, 0.95);
+  font-variant-numeric: tabular-nums;
 }
 
-.role::before,
-.role::after {
-  content: "";
-  width: clamp(2rem, 9vw, 6rem);
-  height: 1px;
-  background: rgba(31, 61, 41, 0.55);
-}
-
-.intro {
-  max-width: 30ch;
-  margin: 1.3rem auto 0;
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  font-size: clamp(1.45rem, 4.2vw, 2.15rem);
-  line-height: 1.25;
-  color: var(--ink);
-  text-shadow: 0 0 30px rgba(255, 248, 224, 0.9);
-}
-
-.captionPanel {
-  margin: clamp(2.4rem, 6vh, 3.8rem) auto 0;
-  max-width: 920px;
-  padding: clamp(1.5rem, 4vw, 2.6rem);
-  border-radius: 18px;
-  text-align: left;
-}
-
-.extras {
+/* What stands at the rings' centre, printed plainly. It carries
+   its own small seat so it holds over the brightest part of the
+   ground, and the dots are masked away behind it. */
+.centreNote {
+  position: absolute;
+  top: 31%;
+  right: var(--margin);
+  width: min(300px, 62vw);
   margin: 0;
-  font-size: clamp(1.05rem, 2.4vw, 1.22rem);
-  line-height: 1.65;
-  color: var(--ink);
+  padding: 1.1rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 380;
+  line-height: 1.45;
+  background: radial-gradient(
+    ellipse 120% 130% at 50% 50%,
+    rgba(var(--seat), 0.66) 0%,
+    rgba(var(--seat), 0.5) 58%,
+    rgba(var(--seat), 0) 100%
+  );
 }
 
-.captionFacts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.6rem;
-  margin-top: 1.8rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--hairline);
-}
-
-.captionFacts p {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 0.98rem;
-}
-
-.captionFacts span {
+.centreNote span {
   display: block;
-  margin-bottom: 0.35rem;
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--moss);
+  margin-top: 0.45em;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.posterFoot {
+  padding: 0 var(--margin) calc(var(--margin) * 0.72);
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(3.4rem, 11.5vw, 10.5rem);
+  font-weight: 340;
+  line-height: 0.99;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.sub {
+  margin: 1.4rem 0 0;
+  max-width: 34ch;
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+  font-weight: 380;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.factRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem 2.5rem;
+  margin-top: clamp(2rem, 6vh, 4rem);
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 253, 249, 0.55);
+}
+
+.fact {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .contacts {
-  margin-top: 1.6rem;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--hairline);
-}
-
-.contacts ul,
-.colophonContacts ul {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.2rem 0.4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: 0.4rem 1.6rem;
 }
 
 .contacts a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0.45rem 0.85rem;
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  font-size: 1.18rem;
+  font-size: 1rem;
+  font-weight: 500;
   text-decoration: none;
   border-bottom: 1px solid transparent;
+  transition: border-color 150ms ease;
 }
 
-.contacts a:hover {
-  border-bottom-color: var(--moss);
+@media (hover: hover) and (pointer: fine) {
+  .contacts a:hover {
+    border-bottom-color: currentColor;
+  }
 }
 
-/* ---------- Keyword focus index ---------- */
+/* ================= below the poster =================
+   The pale ground the photograph lifts to. One margin, hairlines,
+   the same label and headline voices at reading sizes. */
 
-.keywordSection {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(3rem, 8vw, 5.5rem) clamp(1.1rem, 4vw, 3rem);
-  background:
-    radial-gradient(ellipse 55% 90% at 12% 0%, rgba(214, 188, 106, 0.55), transparent 66%),
-    radial-gradient(ellipse 60% 100% at 88% 100%, rgba(71, 119, 110, 0.65), transparent 68%),
-    linear-gradient(180deg, #5f8558 0%, #5d8264 42%, #47776e 100%);
+.keywords,
+.work,
+.about,
+.stackSection,
+.writing {
+  padding: clamp(4.5rem, 11vh, 8rem) var(--margin) 0;
 }
 
-.keywordPanel {
-  position: relative;
-  z-index: 2;
-  max-width: 980px;
-  margin: 0 auto;
-  padding: clamp(2rem, 5vw, 3.4rem);
-  border-radius: 20px;
-  text-align: center;
+.sectionHead {
+  max-width: 72rem;
+  margin-bottom: clamp(2.2rem, 6vh, 4rem);
 }
 
-.keywordTitle {
-  margin: 1rem 0 0.3rem;
-  font-size: clamp(2rem, 5.5vw, 3.2rem);
-  font-weight: 400;
-  letter-spacing: -0.024em;
-  line-height: 1.05;
+.sectionTitle {
+  margin: 0.35em 0 0;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  font-weight: 340;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
-.keywordCaption {
-  margin: 0 0 1.8rem;
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  color: var(--ink-faint);
-  font-size: 1.05rem;
+.sectionNote {
+  margin: 1rem 0 0;
+  max-width: 52ch;
+  font-size: 1.02rem;
+  font-weight: 380;
+  line-height: 1.55;
 }
 
-.keywords {
+/* Keywords at uneven sizes, flush left, ragged right: a field,
+   not a table and not a row of tags. */
+.keywordField {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.35rem 0.55rem;
+  align-items: baseline;
+  gap: 0.35em 0.9em;
+  max-width: 78rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  font-size: clamp(1.15rem, 3vw, 1.5rem);
-  line-height: 1.45;
-  color: var(--ink);
 }
 
-.keywords li {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.55rem;
+.keyword0,
+.keyword1,
+.keyword2,
+.keyword3 {
+  font-weight: 340;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
 }
 
-.keywords li::after {
-  content: "·";
-  color: var(--moss);
-  font-style: normal;
+.keyword0 {
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
 }
 
-.keywords li:last-child::after {
-  content: "";
+.keyword1 {
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
 }
 
-/* ---------- Work: specimen windows over shifting grounds ---------- */
-
-.work {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(3.5rem, 9vw, 6.5rem) clamp(1.1rem, 4vw, 3rem);
-  background:
-    radial-gradient(ellipse 60% 42% at 8% 0%, rgba(246, 223, 186, 0.8), transparent 66%),
-    radial-gradient(ellipse 55% 40% at 96% 12%, rgba(178, 198, 168, 0.75), transparent 68%),
-    linear-gradient(180deg, #e9ecda 0%, #dde5cf 46%, #cfdcc6 100%);
+.keyword2 {
+  font-size: clamp(1.65rem, 3.6vw, 2.8rem);
+  font-weight: 300;
 }
 
-.specimens {
-  position: relative;
-  z-index: 2;
+.keyword3 {
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  font-weight: 380;
+}
+
+.extras {
+  max-width: 62ch;
+  margin: clamp(2.5rem, 7vh, 4.5rem) 0 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(38, 33, 29, 0.35);
+  font-size: 1.08rem;
+  font-weight: 380;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* Products: alternating, unequal columns, hairline between.
+   Sharp pictures and type specimens at the same size, so neither
+   reads as the lesser state. */
+.productList {
+  border-top: 1px solid rgba(38, 33, 29, 0.35);
+}
+
+.product {
   display: grid;
-  gap: clamp(2.2rem, 6vw, 4rem);
-  max-width: 1180px;
-  margin: 0 auto;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1.8rem, 5vw, 5rem);
+  align-items: start;
+  padding: clamp(2.4rem, 7vh, 4.5rem) 0;
+  border-bottom: 1px solid rgba(38, 33, 29, 0.35);
 }
 
-.specimen {
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: 1.04fr 0.96fr;
-  align-items: center;
-  padding: clamp(1.4rem, 4.5vw, 3.2rem);
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 250, 0.55);
-  box-shadow: 0 30px 70px rgba(24, 42, 32, 0.24);
+.productAlt {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 }
 
-.specimenAlt {
-  grid-template-columns: 0.96fr 1.04fr;
-}
-
-.specimenAlt .window {
+.productAlt .figure {
   order: 2;
 }
 
-.specimenAlt .specimenPanel {
-  order: 1;
-}
-
-.specimenField {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 52% 76% at 16% 8%, var(--glow), transparent 66%),
-    radial-gradient(ellipse 58% 84% at 88% 96%, var(--deep), transparent 70%),
-    linear-gradient(180deg, var(--sky) 0%, var(--mid) 52%, var(--deep) 130%);
-}
-
-/* Eight exposures of one landscape, dawn to evening water. */
-.ground1 { --sky: #f2cfa6; --mid: #9db06e; --deep: #47776e; --glow: rgba(255, 238, 196, 0.85); --bokeh: rgba(255, 226, 178, 0.5); --contour: rgba(255, 255, 248, 0.42); }
-.ground2 { --sky: #cfe0d8; --mid: #7fa79b; --deep: #33625e; --glow: rgba(238, 250, 240, 0.8); --bokeh: rgba(214, 240, 226, 0.5); --contour: rgba(255, 255, 248, 0.4); }
-.ground3 { --sky: #b9c9a4; --mid: #6f8f5e; --deep: #39543c; --glow: rgba(236, 244, 198, 0.75); --bokeh: rgba(220, 238, 190, 0.48); --contour: rgba(255, 255, 248, 0.38); }
-.ground4 { --sky: #f4dfae; --mid: #d9b96e; --deep: #8a7a44; --glow: rgba(255, 246, 210, 0.9); --bokeh: rgba(255, 232, 176, 0.55); --contour: rgba(90, 74, 36, 0.34); }
-.ground5 { --sky: #dde4e2; --mid: #a8bcb4; --deep: #5d7a74; --glow: rgba(255, 255, 250, 0.9); --bokeh: rgba(240, 248, 244, 0.55); --contour: rgba(51, 84, 74, 0.3); }
-.ground6 { --sky: #c2d2a8; --mid: #7d9a5c; --deep: #425f3e; --glow: rgba(240, 246, 200, 0.78); --bokeh: rgba(224, 240, 196, 0.48); --contour: rgba(255, 255, 248, 0.38); }
-.ground7 { --sky: #eec3b2; --mid: #b98a8a; --deep: #5f4a5e; --glow: rgba(255, 228, 204, 0.85); --bokeh: rgba(255, 214, 196, 0.5); --contour: rgba(255, 246, 238, 0.4); }
-.ground8 { --sky: #a9b8c4; --mid: #5d7a84; --deep: #2e4a52; --glow: rgba(230, 240, 244, 0.78); --bokeh: rgba(206, 230, 238, 0.5); --contour: rgba(255, 255, 248, 0.38); }
-
-.window {
-  position: relative;
-  z-index: 2;
+.figure {
   margin: 0;
 }
 
-.windowMat {
-  padding: clamp(0.6rem, 2vw, 0.95rem);
-  background: #fbfaf2;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 12px;
-  box-shadow: 0 22px 48px rgba(20, 36, 28, 0.3);
-}
-
-.windowMat img,
-.motif {
+.figure img {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 6px;
+  outline: 1px solid rgba(38, 33, 29, 0.12);
+  outline-offset: -1px;
+  transition: transform 300ms var(--ease-out);
 }
 
-.motif {
-  background:
-    radial-gradient(ellipse 70% 90% at 50% 0%, rgba(246, 233, 210, 0.9), transparent 70%),
-    linear-gradient(180deg, #eef0e2, #dde5d2);
+@media (hover: hover) and (pointer: fine) {
+  .product:hover .figure img {
+    transform: scale(1.012);
+  }
 }
 
-.windowCaption {
-  margin-top: 0.8rem;
-  padding: 0.55rem 1rem;
-  border-radius: 10px;
-  background: var(--panel-strong);
-  border: 1px solid var(--glass-edge);
-  box-shadow: 0 10px 26px rgba(20, 36, 28, 0.2);
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  font-size: 0.98rem;
-  text-align: center;
-  color: var(--ink-soft);
-}
-
-.specimenPanel {
+.specimen {
   position: relative;
-  z-index: 3;
-  margin-left: clamp(-3rem, -3vw, -1.2rem);
-  padding: clamp(1.5rem, 3.6vw, 2.4rem);
-  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: clip;
+  background: var(--pale-deep);
+  outline: 1px solid rgba(38, 33, 29, 0.12);
+  outline-offset: -1px;
 }
 
-.specimenAlt .specimenPanel {
-  margin-left: 0;
-  margin-right: clamp(-3rem, -3vw, -1.2rem);
+/* Muted tints in one warm family, the colours a blurred picture
+   lifts to; never a flat brand block. */
+.product:nth-child(4n + 1) .specimen {
+  background: #e6ddcf;
 }
 
-.specimenLabel {
-  margin: 0 0 0.5rem;
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--moss);
+.product:nth-child(4n + 2) .specimen {
+  background: #dde0d2;
 }
 
-.specimenTitle {
-  margin: 0 0 0.9rem;
-  font-size: clamp(2rem, 4.6vw, 3rem);
-  font-weight: 400;
-  letter-spacing: -0.026em;
-  line-height: 1.04;
+.product:nth-child(4n + 3) .specimen {
+  background: #e3d8dc;
 }
 
-.specimenText {
-  margin: 0 0 0.9rem;
-  color: var(--ink-soft);
-  font-size: 1.02rem;
+.product:nth-child(4n) .specimen {
+  background: #d8dde2;
 }
 
-.stackLabel {
-  margin: 1.3rem 0 0.35rem;
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--moss);
-}
-
-.specimenStack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  font-size: 1.12rem;
-  color: var(--ink);
-}
-
-.specimenStack li {
-  display: inline-flex;
-  gap: 0.5rem;
-}
-
-.specimenStack li::after {
-  content: "·";
-  color: var(--moss);
-  font-style: normal;
-}
-
-.specimenStack li:last-child::after {
-  content: "";
-}
-
-.specimenLinks {
-  margin: 1.4rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.specimenLinks li {
-  border-top: 1px solid var(--hairline);
-}
-
-.specimenLinks a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 48px;
-  padding: 0.55rem 0.15rem;
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  font-size: 1.14rem;
-  text-decoration: none;
-  transition: padding-left 0.25s ease, color 0.25s ease;
-}
-
-.specimenLinks a span {
-  font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
-  font-style: normal;
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--moss);
-}
-
-.specimenLinks a:hover {
-  padding-left: 0.55rem;
-  color: var(--moss);
-}
-
-/* Sharp drawn specimen line work. */
-.motifLine {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.motifFaint {
-  fill: none;
-  stroke: rgba(58, 79, 65, 0.55);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-}
-
-.motifAccent {
-  fill: rgba(43, 80, 54, 0.88);
-  stroke: var(--moss-deep);
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-}
-
-.motifAccentLine {
-  fill: none;
-  stroke: var(--moss);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.motifSoft {
-  fill: rgba(150, 168, 96, 0.45);
-  stroke: rgba(58, 79, 65, 0.6);
-  stroke-width: 1.6;
-}
-
-.motifTile {
-  fill: rgba(251, 250, 242, 0.95);
-  stroke: var(--ink-soft);
-  stroke-width: 1.8;
-}
-
-.motifOrbit {
-  fill: none;
-  stroke: rgba(58, 79, 65, 0.55);
-  stroke-width: 1.6;
-  stroke-dasharray: 5 7;
-}
-
-.motifLetter {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-size: 25px;
-  fill: var(--ink);
-}
-
-.motifPoints {
-  font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
-  font-size: 11px;
-  fill: var(--ink-faint);
-}
-
-/* ---------- About: glass transcript over dusk water ---------- */
-
-.about {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(3.5rem, 9vw, 6.5rem) clamp(1.1rem, 4vw, 3rem);
-  background:
-    radial-gradient(ellipse 55% 60% at 84% 0%, rgba(238, 195, 178, 0.55), transparent 66%),
-    repeating-linear-gradient(
-      180deg,
-      rgba(255, 246, 218, 0.12) 0 3px,
-      transparent 3px 22px
-    ),
-    linear-gradient(180deg, #7a6a72 0%, #4c5f63 38%, #33555a 72%, #27474e 100%);
-}
-
-.aboutField,
-.blogField {
+.specimenRings {
   position: absolute;
   inset: 0;
-  --bokeh: rgba(255, 222, 190, 0.42);
+  width: 100%;
+  height: 100%;
+  stroke: rgba(38, 33, 29, 0.34);
 }
 
-.about .sectionHead,
-.blog .sectionHead {
-  max-width: 820px;
-  padding: clamp(1.8rem, 4.5vw, 2.8rem);
-  border-radius: 20px;
-  background: var(--panel);
-  -webkit-backdrop-filter: blur(18px) saturate(1.45);
-  backdrop-filter: blur(18px) saturate(1.45);
-  border: 1px solid var(--glass-edge);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    0 24px 60px rgba(16, 32, 34, 0.3);
-}
-
-.transcripts {
+.specimen span {
   position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(1.2rem, 3vw, 2rem);
-  align-items: start;
-  max-width: 1180px;
-  margin: 0 auto;
+  padding: 0 0.6em;
+  font-size: clamp(2.2rem, 5.4vw, 4.4rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
-.transcript {
-  padding: clamp(1.5rem, 3.4vw, 2.2rem);
-  border-radius: 18px;
+.productText {
+  min-width: 0;
 }
 
-.transcript1 {
-  margin-top: 0;
-}
-
-.transcript2 {
-  margin-top: 2.6rem;
-}
-
-.transcript3 {
-  margin-top: 1.2rem;
-}
-
-.transcriptLabel {
-  margin: 0 0 1.1rem;
-  padding-bottom: 0.8rem;
-  border-bottom: 1px solid var(--hairline);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
+.caption {
+  margin-top: 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--moss);
+  font-variant-numeric: tabular-nums;
 }
 
-.transcriptText {
-  margin: 0 0 1rem;
-  color: var(--ink-soft);
+.productTitle {
+  margin: 0.3em 0 0.55em;
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  font-weight: 340;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.stack {
+  margin: 1.2em 0 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.productLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.8rem;
+  margin: 0.6em 0 0;
+}
+
+.productLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 1rem;
-  line-height: 1.68;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(38, 33, 29, 0.45);
+  transition: border-color 150ms ease;
 }
 
-.transcriptText:last-child {
-  margin-bottom: 0;
+@media (hover: hover) and (pointer: fine) {
+  .productLinks a:hover {
+    border-bottom-color: var(--ink);
+  }
+}
+
+/* About: the first-person voice wide, the third-person passage
+   and education in a narrower column beside it. */
+.aboutGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.aboutVoice {
+  max-width: 62ch;
+}
+
+.aboutAside {
+  padding-top: 0.2rem;
+  border-top: 1px solid rgba(38, 33, 29, 0.35);
+}
+
+.aboutAside .label {
+  margin-bottom: 1.1em;
 }
 
 .education {
-  position: relative;
-  z-index: 2;
-  max-width: 680px;
-  margin: clamp(2.4rem, 6vw, 3.6rem) auto 0;
-  padding: clamp(1.6rem, 4vw, 2.4rem);
-  border-radius: 18px;
-  text-align: center;
-}
-
-.educationLabel {
-  margin: 0.9rem 0 0.3rem;
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--moss);
+  margin-top: 2.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(38, 33, 29, 0.35);
 }
 
 .educationTitle {
-  margin: 0;
-  font-size: clamp(1.7rem, 4.5vw, 2.4rem);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  margin: 0.4em 0 0.3em;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 340;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
 }
 
-.educationDegree {
-  margin: 0.4rem 0 0;
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  font-size: 1.2rem;
-  color: var(--ink-soft);
-}
-
-/* ---------- Stack: soft index ---------- */
-
-.stackSection {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(3.5rem, 9vw, 6.5rem) clamp(1.1rem, 4vw, 3rem);
-  background:
-    radial-gradient(ellipse 58% 70% at 10% 100%, rgba(150, 168, 96, 0.5), transparent 68%),
-    radial-gradient(ellipse 52% 64% at 92% 0%, rgba(246, 223, 186, 0.75), transparent 66%),
-    linear-gradient(180deg, #e6ebdb 0%, #d8e2cc 100%);
-}
-
-.stackPanel {
-  position: relative;
-  z-index: 2;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: clamp(1.6rem, 4.5vw, 3rem);
-  border-radius: 20px;
-}
-
+/* The stack index: three quiet columns, numbers tabular. */
 .stackIndex {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0 clamp(1.4rem, 3.5vw, 2.6rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 5vw, 5rem);
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid rgba(38, 33, 29, 0.35);
 }
 
 .stackIndex li {
   display: flex;
+  gap: 1em;
   align-items: baseline;
-  gap: 0.8rem;
-  padding: 0.62rem 0;
-  border-bottom: 1px dotted rgba(43, 80, 54, 0.4);
+  padding: 0.72em 0;
+  border-bottom: 1px solid rgba(38, 33, 29, 0.18);
+  font-size: 1.05rem;
+  font-weight: 380;
 }
 
 .stackNumber {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  font-size: 0.98rem;
-  color: var(--moss);
-  min-width: 1.9em;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
 }
 
-.stackName {
-  font-size: 1.02rem;
-  color: var(--ink);
-  overflow-wrap: anywhere;
-}
-
-/* ---------- Blog: quiet captions over evening water ---------- */
-
-.blog {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(3.5rem, 9vw, 6.5rem) clamp(1.1rem, 4vw, 3rem);
-  background:
-    radial-gradient(ellipse 50% 56% at 14% 0%, rgba(238, 195, 178, 0.5), transparent 66%),
-    repeating-linear-gradient(
-      180deg,
-      rgba(255, 246, 218, 0.1) 0 3px,
-      transparent 3px 24px
-    ),
-    linear-gradient(180deg, #5f4a5e 0%, #3d4f5c 48%, #2c454e 100%);
-}
-
-.blogList {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  gap: clamp(1.4rem, 4vw, 2.2rem);
-  max-width: 880px;
-  margin: 0 auto;
+/* Writing: two large lines between hairlines. */
+.writingList {
+  margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid rgba(38, 33, 29, 0.35);
 }
 
-.blogItem {
-  padding: clamp(1.8rem, 5vw, 3rem);
-  border-radius: 20px;
-  text-align: center;
-}
-
-.blogCaption {
-  margin: 0.9rem 0 0.7rem;
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--moss);
-}
-
-.blogTitle {
-  display: inline-block;
-  max-width: 26ch;
-  padding: 0.3rem 0.2rem;
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  font-size: clamp(1.55rem, 4.4vw, 2.35rem);
-  line-height: 1.22;
-  color: var(--ink);
+.writingList a {
+  display: flex;
+  gap: 1.6rem;
+  align-items: baseline;
+  padding: clamp(1.4rem, 4vh, 2.2rem) 0;
+  border-bottom: 1px solid rgba(38, 33, 29, 0.35);
+  font-size: clamp(1.35rem, 3vw, 2.2rem);
+  font-weight: 340;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
   text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: color 0.25s ease, border-color 0.25s ease;
+  text-wrap: balance;
+  transition: padding-left 300ms var(--ease-out);
 }
 
-.blogTitle:hover {
-  color: var(--moss-deep);
-  border-bottom-color: var(--moss);
+@media (hover: hover) and (pointer: fine) {
+  .writingList a:hover {
+    padding-left: 0.6rem;
+  }
 }
 
-/* ---------- Colophon ---------- */
-
+/* Colophon: name, the substitution stated again, contacts, mark. */
 .colophon {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(3.5rem, 9vw, 5.5rem) clamp(1.1rem, 4vw, 3rem)
-    clamp(4.5rem, 10vw, 6.5rem);
-  text-align: center;
-  color: var(--cream);
-  background:
-    radial-gradient(ellipse 46% 70% at 50% 0%, rgba(238, 195, 178, 0.42), transparent 68%),
-    radial-gradient(ellipse 60% 80% at 12% 110%, rgba(71, 119, 110, 0.55), transparent 70%),
-    linear-gradient(180deg, #2c454e 0%, #22392c 78%, #1c2f24 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr);
+  gap: clamp(1.8rem, 5vw, 5rem);
+  align-items: start;
+  margin: clamp(5rem, 13vh, 9rem) var(--margin) 0;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(38, 33, 29, 0.45);
 }
 
 .colophonName {
-  margin: 1.2rem 0 0;
-  font-size: clamp(2.4rem, 7vw, 4.2rem);
-  font-weight: 400;
-  letter-spacing: -0.026em;
-  line-height: 1.02;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 380;
+  letter-spacing: -0.02em;
 }
 
-.colophonRole {
-  margin: 0.7rem auto 0;
-  max-width: 52ch;
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  font-size: 1.15rem;
-  color: rgba(248, 244, 231, 0.88);
+.colophonNote {
+  max-width: 48ch;
+  margin: 0.8em 0 0;
+  font-size: 0.98rem;
+  font-weight: 380;
+  line-height: 1.55;
 }
 
 .colophonContacts {
-  margin-top: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .colophonContacts a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0.45rem 0.85rem;
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  font-size: 1.18rem;
-  color: var(--cream);
+  font-size: 1rem;
+  font-weight: 500;
   text-decoration: none;
   border-bottom: 1px solid transparent;
+  transition: border-color 150ms ease;
 }
 
-.colophonContacts a:hover {
-  border-bottom-color: var(--cream);
-}
-
-.colophon .colophonContacts a:focus-visible {
-  outline-color: var(--cream);
-  box-shadow: 0 0 0 6px rgba(28, 47, 36, 0.9);
-}
-
-.colophonNote {
-  max-width: 56ch;
-  margin: 1.8rem auto 0;
-  font-size: 0.95rem;
-  color: rgba(248, 244, 231, 0.82);
-}
-
-/* ---------- Responsive ---------- */
-
-@media (max-width: 1020px) {
-  .transcripts {
-    grid-template-columns: 1fr;
-    max-width: 720px;
-  }
-
-  .transcript2,
-  .transcript3 {
-    margin-top: 0;
-  }
-
-  .stackIndex {
-    grid-template-columns: repeat(3, 1fr);
+@media (hover: hover) and (pointer: fine) {
+  .colophonContacts a:hover {
+    border-bottom-color: var(--ink);
   }
 }
+
+.colophonMark {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ================= small screens ================= */
 
 @media (max-width: 860px) {
-  .specimen,
-  .specimenAlt {
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
+  .product,
+  .productAlt {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .specimenAlt .window {
-    order: 1;
+  .productAlt .figure {
+    order: 0;
   }
 
-  .specimenAlt .specimenPanel {
-    order: 2;
-  }
-
-  .specimenPanel,
-  .specimenAlt .specimenPanel {
-    margin: 0;
-  }
-
-  .captionFacts {
-    grid-template-columns: 1fr;
-    gap: 1.1rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .page {
-    font-size: 16px;
-  }
-
-  .name {
-    font-size: clamp(2.55rem, 15vw, 4.6rem);
-  }
-
-  .nameSecond {
-    margin-left: 0.18em;
-  }
-
-  .role {
-    letter-spacing: 0.26em;
-    gap: 0.7rem;
+  .aboutGrid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .stackIndex {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .bokeh i:nth-child(1) { width: 120px; height: 120px; }
-  .bokeh i:nth-child(3) { width: 160px; height: 160px; }
-  .bokeh i:nth-child(5) { width: 96px; height: 96px; }
+  .colophon {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .colophonMark {
+    text-align: left;
+  }
+
+  .centreNote {
+    top: 24%;
+  }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 540px) {
   .stackIndex {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .specimenLinks a {
-    font-size: 1.05rem;
+  .headline {
+    font-size: clamp(3.1rem, 15.5vw, 4.6rem);
+  }
+
+  .centreNote {
+    top: 17%;
+    right: var(--margin);
+    left: var(--margin);
+    width: auto;
+  }
+
+  .factRow {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
-/* ---------- Reduced motion ---------- */
-
+/* Reduced motion: same sheet, no movement. Colour and border
+   changes stay; transforms and the writing indent go. */
 @media (prefers-reduced-motion: reduce) {
-  .bokeh i {
-    animation: none;
+  .page *,
+  .page *::before,
+  .page *::after {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
   }
 
-  .specimenLinks a,
-  .blogTitle {
-    transition: none;
-  }
-
-  .specimenLinks a:hover {
-    padding-left: 0.15rem;
+  .figure img,
+  .writingList a {
+    transform: none;
+    padding-left: 0;
   }
 }

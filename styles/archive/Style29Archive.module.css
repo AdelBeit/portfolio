@@ -1,0 +1,1215 @@
+/* Style 29 — Memphis and Y2K sticker sheet.
+   A cream sticker-album backing sheet on a lavender desktop grid.
+   Every readable surface is a solid die-cut sticker: white border ring,
+   black outline, hard offset shadow, slight rotation. Confetti, squiggles,
+   checkerboard and zigzag pattern stay in the margins and headers. */
+
+.desktop {
+  --ink: #141414;
+  --cream: #fff6e3;
+  --paper: #fffdf6;
+  --pink: #ffb7d5;
+  --pink-deep: #ff8fab;
+  --mint: #9ff0d2;
+  --sky: #8fd8ff;
+  --lavender: #c9b8ff;
+  --butter: #ffe066;
+  --coral: #ff6b6b;
+  --desktop: #b9a8e8;
+  min-height: 100vh;
+  padding: clamp(10px, 3vw, 36px) clamp(8px, 3vw, 36px) 132px;
+  background-color: var(--desktop);
+  background-image:
+    linear-gradient(rgba(20, 20, 20, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 20, 20, 0.14) 1px, transparent 1px);
+  background-size: 34px 34px;
+  color: var(--ink);
+  font-family: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  overflow-x: clip;
+}
+
+.desktop *,
+.desktop *::before,
+.desktop *::after {
+  box-sizing: border-box;
+}
+
+.desktop a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--butter);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sheet {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  background-color: var(--cream);
+  background-image: radial-gradient(rgba(20, 20, 20, 0.13) 1.6px, transparent 1.7px);
+  background-size: 26px 26px;
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  box-shadow: 14px 14px 0 rgba(20, 20, 20, 0.85);
+  overflow: clip;
+}
+
+/* ---------- desktop taskbar + pattern bands ---------- */
+
+.taskbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 12px clamp(16px, 4vw, 40px);
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.taskbarStart {
+  padding: 6px 14px;
+  border: 2px solid var(--cream);
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--ink);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65);
+}
+
+.taskbarItem {
+  padding: 6px 12px;
+  border: 2px solid rgba(255, 246, 227, 0.55);
+  border-radius: 8px;
+}
+
+.taskbarCounts {
+  margin-left: auto;
+  color: var(--butter);
+}
+
+.checker {
+  height: 22px;
+  background-image:
+    linear-gradient(45deg, var(--ink) 25%, transparent 25%, transparent 75%, var(--ink) 75%),
+    linear-gradient(45deg, var(--ink) 25%, #ffffff 25%, #ffffff 75%, var(--ink) 75%);
+  background-color: #ffffff;
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+  border-bottom: 3px solid var(--ink);
+}
+
+.zigzag {
+  height: 26px;
+  margin: 6px clamp(16px, 4vw, 40px);
+  background:
+    linear-gradient(135deg, var(--ink) 25%, transparent 25%) -13px 0 / 26px 26px,
+    linear-gradient(225deg, var(--ink) 25%, transparent 25%) -13px 0 / 26px 26px;
+}
+
+/* ---------- hero collage ---------- */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(24px, 4vw, 52px);
+  padding: clamp(30px, 5vw, 60px) clamp(18px, 4.5vw, 52px) clamp(36px, 5vw, 56px);
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sparkle {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+.sparkleA {
+  top: 26px;
+  left: 46%;
+  color: var(--butter);
+}
+
+.sparkleB {
+  top: 44%;
+  left: 12px;
+  width: 30px;
+  height: 30px;
+  color: var(--pink-deep);
+  animation-delay: 1.1s;
+}
+
+.sparkleC {
+  right: 18px;
+  bottom: 30px;
+  width: 34px;
+  height: 34px;
+  color: var(--sky);
+  animation-delay: 2s;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.22) rotate(14deg);
+  }
+}
+
+.heroMain {
+  position: relative;
+  min-width: 0;
+  padding-top: 8px;
+}
+
+.heroKicker {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 8px 16px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 0 0 4px #ffffff, 6px 6px 0 4px var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+
+.heroKicker span {
+  color: #c2185b;
+}
+
+.chromeName {
+  position: relative;
+  margin: 0;
+  font-family: "Archivo Black", "Arial Black", Arial, sans-serif;
+  font-size: clamp(2.4rem, 7vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  transform: rotate(-1.2deg);
+}
+
+.chromeShadow {
+  position: absolute;
+  inset: 0;
+  color: var(--ink);
+  transform: translate(7px, 8px);
+}
+
+.chromeFace {
+  position: relative;
+  /* Solid fallback first: if gradient text clipping is unsupported,
+     the name still renders as a solid, readable dark sticker. */
+  color: #2b3a55;
+  background-image: linear-gradient(
+    180deg,
+    #fdfdff 0%,
+    #cfe4ff 26%,
+    #7fa8d9 44%,
+    #eef6ff 52%,
+    #5b7fae 68%,
+    #d7e9ff 86%,
+    #8fb4dd 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .chromeFace {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+.heroSquiggle {
+  display: block;
+  width: min(430px, 86%);
+  height: 26px;
+  margin-top: 20px;
+  color: #e63946;
+  transform: rotate(-1deg);
+}
+
+.roleBadge {
+  position: absolute;
+  right: clamp(-6px, 1vw, 14px);
+  bottom: 6px;
+  width: 188px;
+  height: 188px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: var(--coral);
+  clip-path: polygon(
+    50% 0%, 59% 12%, 72% 5%, 76% 19%, 90% 15%, 90% 30%, 100% 36%,
+    94% 48%, 100% 60%, 89% 66%, 92% 80%, 79% 82%, 79% 96%, 66% 90%,
+    57% 100%, 48% 89%, 35% 97%, 31% 84%, 17% 88%, 16% 74%, 3% 70%,
+    9% 58%, 0% 47%, 11% 39%, 7% 25%, 21% 24%, 24% 10%, 37% 15%
+  );
+  transform: rotate(9deg);
+  filter: drop-shadow(5px 6px 0 rgba(20, 20, 20, 0.9));
+}
+
+.roleBadge span {
+  max-width: 118px;
+  font-family: "Archivo Black", "Arial Black", Arial, sans-serif;
+  font-size: 1.02rem;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.roleBadge small {
+  display: block;
+  margin-top: 6px;
+  font-family: "Permanent Marker", "Comic Sans MS", cursive;
+  font-size: 0.78rem;
+  font-weight: 400;
+  text-transform: none;
+}
+
+.smiley {
+  position: absolute;
+  left: clamp(0px, 2vw, 22px);
+  bottom: -6px;
+  width: 92px;
+  height: 92px;
+  transform: rotate(-10deg);
+  filter: drop-shadow(4px 5px 0 rgba(20, 20, 20, 0.9));
+}
+
+.heroSide {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding-top: 26px;
+}
+
+.speechSticker {
+  position: relative;
+  padding: 24px 26px 22px;
+  background: var(--paper);
+  border: 3.5px solid var(--ink);
+  border-radius: 30px 34px 30px 10px;
+  box-shadow: 0 0 0 5px #ffffff, 9px 9px 0 5px var(--ink);
+  transform: rotate(1.1deg);
+}
+
+.speechSticker::after {
+  content: "";
+  position: absolute;
+  left: 34px;
+  bottom: -17px;
+  width: 30px;
+  height: 30px;
+  background: var(--paper);
+  border-right: 3.5px solid var(--ink);
+  border-bottom: 3.5px solid var(--ink);
+  transform: rotate(52deg) skew(18deg, 18deg);
+}
+
+.intro {
+  margin: 0 0 14px;
+  font-size: clamp(1.18rem, 2.2vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.intro mark {
+  padding: 0 6px;
+  background: var(--butter);
+  color: var(--ink);
+  border-radius: 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.extras {
+  margin: 0;
+  font-size: 0.99rem;
+  line-height: 1.62;
+}
+
+.contactStickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 14px;
+  padding: 4px 2px 2px 8px;
+}
+
+.contactSticker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 11px 20px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 0 0 4px #ffffff, 6px 6px 0 4px var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 160ms ease;
+}
+
+.contactSticker::before {
+  content: "";
+  position: absolute;
+  inset: 3px 8px auto;
+  height: 42%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.contactSticker:hover {
+  transform: rotate(0deg) translateY(-3px) scale(1.04);
+}
+
+.contactTone0 { background: var(--pink); transform: rotate(-3deg); }
+.contactTone1 { background: var(--mint); transform: rotate(2deg); }
+.contactTone2 { background: var(--butter); transform: rotate(-1.5deg); }
+.contactTone3 { background: var(--sky); transform: rotate(3deg); }
+.contactTone4 { background: var(--lavender); transform: rotate(-2.5deg); }
+
+.eduTape {
+  align-self: flex-start;
+  margin: 0;
+  padding: 12px 20px;
+  background: rgba(255, 224, 102, 0.82);
+  border-left: 3px dashed rgba(20, 20, 20, 0.45);
+  border-right: 3px dashed rgba(20, 20, 20, 0.45);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.45;
+  transform: rotate(-1.6deg);
+}
+
+/* ---------- sections ---------- */
+
+.section {
+  padding: clamp(30px, 5vw, 52px) clamp(18px, 4.5vw, 52px);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.sectionNumber {
+  flex: none;
+  font-family: "Archivo Black", "Arial Black", Arial, sans-serif;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  line-height: 1;
+  color: #2b3a55;
+  background-image: linear-gradient(180deg, #fdfdff, #9dbede 45%, #eef6ff 55%, #6d90ba);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(3px 3px 0 var(--ink));
+  transform: rotate(-3deg);
+}
+
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .sectionNumber {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+.sectionKicker {
+  margin: 0 0 4px;
+  font-family: "Permanent Marker", "Comic Sans MS", cursive;
+  font-size: 1rem;
+  color: #c2185b;
+  transform: rotate(-1deg);
+}
+
+.sectionHead h2 {
+  margin: 0;
+  font-family: "Archivo Black", "Arial Black", Arial, sans-serif;
+  font-size: clamp(1.7rem, 4.4vw, 2.9rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.sectionCount {
+  margin-left: auto;
+  flex: none;
+  max-width: 190px;
+  padding: 9px 15px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 0 0 4px #ffffff, 5px 5px 0 4px var(--ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: center;
+  transform: rotate(2deg);
+}
+
+/* ---------- keyword sticker sheet ---------- */
+
+.keywordSheet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 16px;
+  margin: 0;
+  padding: 26px clamp(14px, 3vw, 30px);
+  list-style: none;
+  background: var(--paper);
+  border: 3.5px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: 0 0 0 5px #ffffff, 10px 10px 0 5px var(--ink);
+  background-image: radial-gradient(rgba(20, 20, 20, 0.1) 1.4px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+.keywordSticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 9px 17px;
+  border: 3px solid var(--ink);
+  box-shadow: 0 0 0 4px #ffffff, 5px 5px 0 4px var(--ink);
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.25;
+}
+
+.keywordSticker:nth-child(3n) { transform: rotate(-2.4deg); }
+.keywordSticker:nth-child(3n + 1) { transform: rotate(1.8deg); }
+.keywordSticker:nth-child(4n) { transform: rotate(-1deg) translateY(3px); }
+.keywordSticker:nth-child(5n) { transform: rotate(2.8deg); }
+
+.keywordIndex {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0.62;
+}
+
+.keywordTone0 { background: var(--pink); }
+.keywordTone1 { background: var(--mint); }
+.keywordTone2 { background: var(--butter); }
+.keywordTone3 { background: var(--sky); }
+.keywordTone4 { background: var(--lavender); }
+.keywordTone5 { background: #ffc9a3; }
+
+.keywordShape0 { border-radius: 999px; }
+.keywordShape1 { border-radius: 16px 22px 14px 24px; }
+.keywordShape2 { border-radius: 8px; }
+.keywordShape3 { border-radius: 24px 10px 24px 10px; }
+
+/* ---------- project sticker windows ---------- */
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(30px, 4vw, 46px) clamp(24px, 3.5vw, 40px);
+  padding: 8px 4px 14px;
+}
+
+.projectWindow {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 3.5px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 0 0 0 5px #ffffff, 11px 11px 0 5px var(--ink);
+  overflow: hidden;
+}
+
+.projectTiltLeft { transform: rotate(-1.1deg); }
+.projectTiltRight { transform: rotate(1.1deg) translateY(22px); }
+
+.windowBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border-bottom: 3.5px solid var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.windowTone0 { background: var(--pink); }
+.windowTone1 { background: var(--sky); }
+.windowTone2 { background: var(--mint); }
+.windowTone3 { background: var(--butter); }
+
+.windowDots {
+  display: inline-flex;
+  gap: 6px;
+  flex: none;
+}
+
+.windowDots i {
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.windowDots i:nth-child(1) { background: var(--coral); }
+.windowDots i:nth-child(2) { background: var(--butter); }
+.windowDots i:nth-child(3) { background: var(--mint); }
+
+.windowFile {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: lowercase;
+}
+
+.windowNumber {
+  margin-left: auto;
+  flex: none;
+  padding: 3px 10px;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+
+.projectFigure {
+  position: relative;
+  margin: 0;
+  border-bottom: 3.5px solid var(--ink);
+  background: #ffffff;
+}
+
+.projectFigure > svg,
+.projectFigure > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.projectFigure figcaption {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  max-width: calc(100% - 24px);
+  padding: 5px 12px;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 0.76rem;
+  font-weight: 700;
+  transform: rotate(-1.5deg);
+}
+
+.tapeStrip {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 128px;
+  height: 30px;
+  background: rgba(255, 224, 102, 0.78);
+  border-left: 3px dashed rgba(20, 20, 20, 0.4);
+  border-right: 3px dashed rgba(20, 20, 20, 0.4);
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.motifMark {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 86px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 0 0 0 3px #ffffff, 4px 4px 0 3px var(--ink);
+  overflow: hidden;
+  transform: rotate(4deg);
+}
+
+.motifMark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.projectBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px 24px 24px;
+}
+
+.projectBody h3 {
+  margin: 0 0 12px;
+  font-family: "Archivo Black", "Arial Black", Arial, sans-serif;
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  line-height: 1.12;
+  text-transform: uppercase;
+}
+
+.projectBody p {
+  margin: 0 0 12px;
+  font-size: 0.99rem;
+  line-height: 1.62;
+}
+
+.stackStickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 8px 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.stackStickers li {
+  padding: 5px 12px;
+  background: #f3efff;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.stackStickers li:nth-child(2n) { background: #fff3bf; transform: rotate(-1.6deg); }
+.stackStickers li:nth-child(3n) { background: #e2f7ec; transform: rotate(1.6deg); }
+
+.projectLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.projectLinks a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffd3e4, var(--pink-deep));
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), 5px 5px 0 var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 160ms ease;
+}
+
+.projectLinks a:nth-child(2) {
+  background: linear-gradient(180deg, #d8f2ff, var(--sky));
+}
+
+.projectLinks a:nth-child(3) {
+  background: linear-gradient(180deg, #fff6c9, var(--butter));
+}
+
+.projectLinks a:hover {
+  transform: translateY(-3px) rotate(-1.5deg);
+}
+
+/* ---------- sticker journal ---------- */
+
+.journal {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3.5vw, 38px);
+  align-items: start;
+  padding: 10px 4px 6px;
+}
+
+.journalPanel {
+  position: relative;
+  padding: 34px 26px 44px;
+  border: 3.5px solid var(--ink);
+  border-radius: 10px 22px 12px 24px;
+  box-shadow: 0 0 0 5px #ffffff, 10px 10px 0 5px var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, transparent 34px, rgba(230, 57, 70, 0.4) 34px, rgba(230, 57, 70, 0.4) 36px, transparent 36px),
+    repeating-linear-gradient(180deg, transparent 0, transparent 27px, rgba(90, 140, 200, 0.35) 27px, rgba(90, 140, 200, 0.35) 28px);
+  background-position: 0 0, 0 12px;
+}
+
+.journalPink { background-color: #fff5f9; }
+.journalSky { background-color: #f2faff; }
+.journalMint { background-color: #f2fff8; }
+
+.journalTiltLeft { transform: rotate(-1.2deg); }
+.journalTiltRight { transform: rotate(1.2deg) translateY(18px); }
+
+.journalTape {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  width: 118px;
+  height: 30px;
+  background: rgba(143, 216, 255, 0.75);
+  border-left: 3px dashed rgba(20, 20, 20, 0.4);
+  border-right: 3px dashed rgba(20, 20, 20, 0.4);
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+.journalPanel h3 {
+  margin: 0 0 16px 16px;
+  font-family: "Permanent Marker", "Comic Sans MS", cursive;
+  font-size: 1.32rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #a4133c;
+  transform: rotate(-1deg);
+}
+
+.journalPanel p {
+  margin: 0 0 14px 16px;
+  font-size: 0.97rem;
+  line-height: 28px;
+}
+
+.journalPage {
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  font-family: "Permanent Marker", "Comic Sans MS", cursive;
+  font-size: 0.85rem;
+  color: #5b4a8a;
+  transform: rotate(-3deg);
+}
+
+.eduBadge {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 520px;
+  margin-top: 16px;
+  padding: 30px 44px;
+  text-align: center;
+  background: var(--butter);
+  clip-path: polygon(
+    50% 0%, 58% 14%, 71% 6%, 75% 21%, 89% 16%, 89% 32%, 100% 40%,
+    93% 52%, 100% 64%, 88% 69%, 90% 84%, 77% 83%, 74% 98%, 62% 89%,
+    52% 100%, 43% 88%, 30% 96%, 27% 82%, 13% 86%, 13% 71%, 0% 64%,
+    8% 52%, 0% 40%, 12% 33%, 10% 18%, 24% 20%, 28% 6%, 40% 14%
+  );
+  transform: rotate(-1.5deg);
+  filter: drop-shadow(6px 7px 0 rgba(20, 20, 20, 0.9));
+}
+
+.eduBadgeKicker {
+  font-family: "Permanent Marker", "Comic Sans MS", cursive;
+  font-size: 0.95rem;
+  color: #a4133c;
+}
+
+.eduBadge strong {
+  font-family: "Archivo Black", "Arial Black", Arial, sans-serif;
+  font-size: clamp(1.15rem, 3vw, 1.55rem);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.eduBadge span:last-child {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* ---------- sticker index ---------- */
+
+.stackIndex {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 24px clamp(14px, 3vw, 30px);
+  list-style: none;
+  background: var(--paper);
+  border: 3.5px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: 0 0 0 5px #ffffff, 10px 10px 0 5px var(--ink);
+}
+
+.stackIndex li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 52px;
+  padding: 8px 14px 8px 8px;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.stackIndex li:nth-child(3n) { transform: rotate(-1deg); }
+.stackIndex li:nth-child(4n) { transform: rotate(1deg); }
+
+.stackChip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* ---------- glossy blog badges ---------- */
+
+.blogBadges {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(26px, 4vw, 44px);
+  padding: 8px 4px 12px;
+}
+
+.blogBadge {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 168px;
+  padding: 30px 34px 28px;
+  border: 3.5px solid var(--ink);
+  border-radius: 44px;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -14px 24px rgba(20, 20, 20, 0.14),
+    0 0 0 5px #ffffff,
+    11px 11px 0 5px var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 180ms ease;
+}
+
+.blogBadge::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: 8%;
+  width: 34%;
+  height: 170%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: rotate(18deg);
+  pointer-events: none;
+}
+
+.blogBadgePink {
+  background: linear-gradient(165deg, #ffd9e8, var(--pink) 45%, var(--pink-deep));
+  transform: rotate(-1.4deg);
+}
+
+.blogBadgeSky {
+  background: linear-gradient(165deg, #dcf4ff, var(--sky) 45%, #5cb8e8);
+  transform: rotate(1.4deg) translateY(16px);
+}
+
+.blogBadge:hover {
+  transform: rotate(0deg) translateY(-4px) scale(1.015);
+}
+
+.blogBadgeKicker {
+  position: relative;
+  font-family: "Permanent Marker", "Comic Sans MS", cursive;
+  font-size: 0.95rem;
+  color: #7a1030;
+}
+
+.blogBadgeSky .blogBadgeKicker {
+  color: #0d4a6e;
+}
+
+.blogBadgeTitle {
+  position: relative;
+  font-family: "Archivo Black", "Arial Black", Arial, sans-serif;
+  font-size: clamp(1.08rem, 2.2vw, 1.42rem);
+  line-height: 1.3;
+}
+
+.blogBadgeArrow {
+  position: relative;
+  align-self: flex-end;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-top: auto;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 4px 4px 0 var(--ink);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* ---------- colophon ---------- */
+
+.colophon {
+  padding: clamp(28px, 4vw, 44px) clamp(18px, 4.5vw, 52px) clamp(40px, 5vw, 56px);
+  text-align: center;
+}
+
+.colophonSquiggle {
+  display: block;
+  width: min(360px, 80%);
+  height: 24px;
+  margin: 0 auto 20px;
+  color: #7b5cd6;
+}
+
+.colophonName {
+  margin: 0 0 10px;
+  font-family: "Archivo Black", "Arial Black", Arial, sans-serif;
+  font-size: clamp(1.2rem, 3.4vw, 1.9rem);
+  text-transform: uppercase;
+}
+
+.colophonNote {
+  max-width: 560px;
+  margin: 0 auto 24px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.colophonLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.colophonLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 19px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 0 0 4px #ffffff, 5px 5px 0 4px var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 160ms ease;
+}
+
+.colophonLinks a:nth-child(2n) { transform: rotate(2deg); background: var(--mint); }
+.colophonLinks a:nth-child(3n) { transform: rotate(-2deg); background: var(--pink); }
+
+.colophonLinks a:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 980px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroMain {
+    padding-bottom: 96px;
+  }
+
+  .roleBadge {
+    right: 8px;
+    bottom: 0;
+    width: 164px;
+    height: 164px;
+  }
+
+  .smiley {
+    bottom: 8px;
+  }
+
+  .heroSide {
+    padding-top: 6px;
+  }
+
+  .journal {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .journalTiltRight {
+    transform: rotate(1deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .projects,
+  .blogBadges {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projectTiltRight,
+  .blogBadgeSky {
+    transform: rotate(0.8deg);
+  }
+
+  .projectTiltLeft,
+  .blogBadgePink {
+    transform: rotate(-0.8deg);
+  }
+
+  .sectionHead {
+    flex-wrap: wrap;
+  }
+
+  .sectionCount {
+    margin-left: 0;
+  }
+
+  .taskbarCounts {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .desktop {
+    padding-bottom: 150px;
+  }
+
+  .sheet {
+    border-radius: 18px;
+    box-shadow: 8px 8px 0 rgba(20, 20, 20, 0.85);
+  }
+
+  .heroMain {
+    padding-bottom: 118px;
+  }
+
+  .roleBadge {
+    width: 148px;
+    height: 148px;
+  }
+
+  .roleBadge span {
+    max-width: 100px;
+    font-size: 0.9rem;
+  }
+
+  .smiley {
+    width: 72px;
+    height: 72px;
+  }
+
+  .speechSticker {
+    padding: 20px 20px 18px;
+  }
+
+  .keywordSheet,
+  .stackIndex {
+    padding: 20px 14px;
+  }
+
+  .keywordSticker {
+    font-size: 0.92rem;
+    padding: 8px 14px;
+  }
+
+  .stackIndex {
+    grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+    gap: 13px;
+  }
+
+  .journalPanel {
+    padding: 32px 18px 42px;
+  }
+
+  .journalPanel h3,
+  .journalPanel p {
+    margin-left: 10px;
+  }
+
+  .eduBadge {
+    padding: 34px 40px;
+  }
+
+  .blogBadge {
+    padding: 26px 24px 24px;
+    border-radius: 34px;
+  }
+
+  .motifMark {
+    width: 64px;
+  }
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle {
+    animation: none;
+  }
+
+  .contactSticker,
+  .projectLinks a,
+  .blogBadge,
+  .colophonLinks a {
+    transition: none;
+  }
+
+  .contactSticker:hover,
+  .projectLinks a:hover,
+  .blogBadge:hover,
+  .colophonLinks a:hover {
+    transform: none;
+  }
+}

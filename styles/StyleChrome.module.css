@@ -7,7 +7,7 @@
   right: max(1rem, env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
   display: grid;
-  grid-template-columns: 1fr auto auto 1fr;
+  grid-template-columns: 1fr auto auto auto 1fr;
   align-items: stretch;
   overflow: hidden;
   min-width: min(24rem, calc(100vw - 2rem));
@@ -96,6 +96,42 @@
   outline-offset: -3px;
 }
 
+.archiveButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0.65rem 0.8rem;
+  border: 0;
+  border-right: 2px solid #171512;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.archiveButton:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.archiveButton:focus-visible {
+  outline: 3px solid #2457a6;
+  outline-offset: -3px;
+}
+
+.pagerArchiveMark {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
 /* Variant skins for styles 1 and 2, kept recognizable. */
 
 .pagerUtilitarian {
@@ -129,7 +165,8 @@
 }
 
 .pagerSuper .pagerCount,
-.pagerSuper .heartButton {
+.pagerSuper .heartButton,
+.pagerSuper .archiveButton {
   border-color: #4a2415;
 }
 

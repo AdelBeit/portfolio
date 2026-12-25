@@ -10,6 +10,14 @@ import {
 import { FavoritesFooter, StylePager } from "./StylePager";
 import styles from "../../styles/Style22.module.css";
 
+/* Style 22, Experimental poster, Path A.
+   A diary kept in posters, translated to a page: eight product sheets,
+   no two sharing a layout (A to H), a ground, or a treatment. One hue
+   family (pink to deep red), neutrals, Archivo regular set tight, the
+   line of feeling said once and lying on the picture, a credits row
+   that never repeats its form. Texture lives inside the pictures only;
+   grounds, flat parts and letters stay flat. */
+
 const contactLinks = [
   ["GitHub", ABOUT.LINKS.GITHUB],
   ["LinkedIn", ABOUT.LINKS.LINKEDIN],
@@ -18,8 +26,8 @@ const contactLinks = [
   ["dev.to", ABOUT.LINKS.DEVDOTTO],
 ] as const;
 
-/* The subject's own words, verbatim from ABOUT.CONTENT1. */
-const FEELING_LINE = "infinitely curious, perpetually learning.";
+/* The subject's own words, verbatim from ABOUT.CONTENT1, said once. */
+const FEELING_LINE = "I like turning ideas into reality.";
 
 function prettyTechName(name: string) {
   const names: Record<string, string> = {
@@ -40,194 +48,91 @@ function prettyTechName(name: string) {
     androidstudio: "Android Studio",
     mui: "MUI",
     tonejs: "Tone.js",
+    airtable: "Airtable",
+    figma: "Figma",
+    github: "GitHub",
+    yarn: "Yarn",
+    npm: "npm",
+    react: "React",
+    typescript: "TypeScript",
+    javascript: "JavaScript",
+    express: "Express",
+    python: "Python",
+    playwright: "Playwright",
+    bootstrap: "Bootstrap",
+    docker: "Docker",
+    git: "Git",
+    netlify: "Netlify",
   };
   return names[name] || name.replace(/^\w/, (letter) => letter.toUpperCase());
 }
 
 function paragraphs(text: string) {
-  return text.split("\n\n").map((paragraph) => paragraph.trim()).filter(Boolean);
+  return text
+    .split("\n\n")
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
 }
 
-/* One treatment and one ground per print. The grid never changes. */
-const PRINTS = [
-  { treatment: "burned to light", ground: "groundCharcoal", kind: "treatBurnedThumb" },
-  { treatment: "one-ink screen", ground: "groundWhite", kind: "treatScreenThumb" },
-  { treatment: "cut out", ground: "groundCobalt", kind: "treatCutout" },
-  { treatment: "mapped into one hue", ground: "groundCharcoal", kind: "treatHue" },
-  { treatment: "blurred", ground: "groundWhite", kind: "treatBlur" },
-  { treatment: "burned to light", ground: "groundCobalt", kind: "treatBurnedDrawn" },
-  { treatment: "one-ink screen", ground: "groundCharcoal", kind: "treatScreenDrawn" },
-  { treatment: "cut out", ground: "groundWhite", kind: "treatCutout" },
+/* Layout, ground and treatment per sheet: no two sheets share any of
+   the three, as a set in this look is made. */
+const SHEETS = [
+  { layout: "A", layoutName: "object on flat", treatment: "mapped into one hue" },
+  { layout: "C", layoutName: "whisper", treatment: "blurred, one window sharp" },
+  { layout: "F", layoutName: "stacked block", treatment: "cut out" },
+  { layout: "B", layoutName: "giant word", treatment: "one-ink screen" },
+  { layout: "E", layoutName: "scattered line", treatment: "washed print" },
+  { layout: "G", layoutName: "half and half", treatment: "threshold" },
+  { layout: "H", layoutName: "cut-out on picture", treatment: "pixelled" },
+  { layout: "D", layoutName: "band", treatment: "burned to light" },
 ] as const;
 
-function HeroHand() {
+function Barcode() {
+  const bars = [3, 1, 2, 1, 4, 2, 1, 3, 1, 1, 2, 4, 1, 2, 3, 1];
+  let x = 0;
   return (
     <svg
-      className={styles.hand}
-      viewBox="0 0 700 860"
-      role="img"
-      aria-label="A large hand printed in one cobalt ink, partly burned to white">
-      <defs>
-        <pattern id="s22-halftone" width="18" height="18" patternUnits="userSpaceOnUse">
-          <circle cx="5" cy="5" r="3.4" fill="#ffffff" />
-        </pattern>
-      </defs>
-      <g fill="currentColor">
-        {/* fingers, wrist cropped by the bottom trim */}
-        <rect x="528" y="238" width="58" height="232" rx="29" transform="rotate(13 557 470)" />
-        <rect x="448" y="118" width="64" height="330" rx="32" transform="rotate(5 480 448)" />
-        <rect x="358" y="66" width="68" height="382" rx="34" transform="rotate(-2 392 448)" />
-        <rect x="262" y="104" width="62" height="338" rx="31" transform="rotate(-10 293 442)" />
-        {/* thumb */}
-        <rect x="96" y="356" width="64" height="252" rx="32" transform="rotate(-40 128 482)" />
-        {/* palm and wrist */}
-        <path d="M196 860 L214 486 Q218 402 300 388 L462 374 Q548 376 552 462 L540 860 Z" />
-      </g>
-      {/* palm lines, left white by the burn */}
-      <g fill="none" stroke="#ffffff" strokeWidth="7" strokeLinecap="round" opacity="0.8">
-        <path d="M262 520 Q360 472 478 512" />
-        <path d="M258 596 Q350 640 470 606" />
-        <path d="M300 700 Q380 660 452 700" />
-      </g>
-      {/* the burn: white eating into ink, halftone at its edge */}
-      <g fill="#ffffff">
-        <ellipse cx="392" cy="96" rx="52" ry="66" />
-        <ellipse cx="128" cy="372" rx="44" ry="56" transform="rotate(-40 128 372)" />
-        <ellipse cx="408" cy="566" rx="92" ry="64" opacity="0.92" />
-        <ellipse cx="548" cy="452" rx="40" ry="72" opacity="0.9" />
-      </g>
-      <g fill="url(#s22-halftone)">
-        <ellipse cx="392" cy="178" rx="58" ry="42" />
-        <ellipse cx="300" cy="500" rx="70" ry="52" />
-        <ellipse cx="500" cy="626" rx="64" ry="48" />
-      </g>
+      className={styles.barcode}
+      viewBox="0 0 64 28"
+      aria-hidden="true"
+      focusable="false">
+      {bars.map((width, index) => {
+        const barX = x;
+        x += width + 1.6;
+        return <rect key={index} x={barX} y="0" width={width} height="28" />;
+      })}
     </svg>
   );
 }
 
-/* One drawn object per print without a thumbnail. Bold flat shapes only,
-   so the treatment, not the drawing, does the work. */
-function PrintObject({ index }: { index: number }) {
-  const common = {
-    viewBox: "0 0 600 600",
-    "aria-hidden": true as const,
-    focusable: false as const,
-  };
-  switch (index) {
-    case 2: /* Shelter Donation Manager: a form and a coin */
-      return (
-        <svg {...common}>
-          <g fill="currentColor">
-            <rect x="120" y="70" width="320" height="460" rx="10" />
-          </g>
-          <g style={{ fill: "var(--bg)" }}>
-            <rect x="162" y="128" width="236" height="34" />
-            <rect x="162" y="196" width="236" height="34" />
-            <rect x="162" y="264" width="150" height="34" />
-            <rect x="162" y="402" width="236" height="52" />
-          </g>
-          <circle cx="452" cy="430" r="92" fill="currentColor" />
-          <path d="M452 378 v104 M400 430 h104" style={{ stroke: "var(--bg)" }} strokeWidth="26" strokeLinecap="round" />
-        </svg>
-      );
-    case 3: /* Scrabble Buddy: letter tiles */
-      return (
-        <svg {...common}>
-          <g fill="currentColor" fontWeight="800" fontSize="92" textAnchor="middle">
-            {[
-              ["S", 92, 96], ["C", 232, 96], ["R", 372, 96],
-              ["A", 162, 256], ["B", 302, 256], ["B", 442, 256],
-              ["L", 92, 416], ["E", 232, 416], ["?", 372, 416],
-            ].map(([letter, x, y]) => (
-              <g key={`${letter}-${x}`}>
-                <rect x={Number(x) - 62} y={Number(y) - 62} width="124" height="124" rx="14" />
-                <text x={x} y={Number(y) + 34} style={{ fill: "var(--bg)" }}>{letter}</text>
-              </g>
-            ))}
-          </g>
-        </svg>
-      );
-    case 4: /* Audiobook Generator: an open book, waveform above it */
-      return (
-        <svg {...common}>
-          <g fill="currentColor">
-            {[70, 130, 190, 250, 310, 370, 430, 490].map((x, i) => (
-              <rect key={x} x={x} y={150 - [34, 72, 108, 58, 122, 84, 44, 66][i]} width="30" height={[68, 144, 216, 116, 244, 168, 88, 132][i]} rx="15" />
-            ))}
-            <path d="M300 330 C220 282 130 282 62 312 L62 520 C130 490 220 490 300 538 C380 490 470 490 538 520 L538 312 C470 282 380 282 300 330 Z" />
-          </g>
-          <path d="M300 330 L300 538" style={{ stroke: "var(--bg)" }} strokeWidth="12" />
-        </svg>
-      );
-    case 5: /* Smart Autofill: form fields and the cursor that fills them */
-      return (
-        <svg {...common}>
-          <g fill="currentColor">
-            <rect x="86" y="86" width="380" height="428" rx="10" />
-          </g>
-          <g style={{ fill: "var(--bg)" }}>
-            <rect x="128" y="140" width="296" height="40" />
-            <rect x="128" y="216" width="296" height="40" />
-            <rect x="128" y="292" width="200" height="40" />
-            <rect x="128" y="400" width="296" height="58" />
-          </g>
-          <path
-            d="M392 330 L392 540 L452 478 L492 566 L540 544 L500 458 L576 458 Z"
-            fill="currentColor"
-            style={{ stroke: "var(--bg)" }}
-            strokeWidth="14"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-    case 6: /* Icon Ether: scattered icon shapes */
-      return (
-        <svg {...common}>
-          <g fill="currentColor">
-            <circle cx="128" cy="132" r="58" />
-            <rect x="268" y="72" width="116" height="116" rx="18" />
-            <path d="M478 66 L548 188 L408 188 Z" />
-            <rect x="76" y="272" width="104" height="104" rx="52" />
-            <circle cx="316" cy="330" r="66" />
-            <path d="M452 268 h96 v96 h-96 Z M500 292 l0 48 M476 316 h48" />
-            <path d="M96 452 q44 -64 88 0 q44 64 88 0" fill="none" stroke="currentColor" strokeWidth="30" strokeLinecap="round" />
-            <rect x="356" y="440" width="150" height="104" rx="16" />
-            <circle cx="150" cy="540" r="34" />
-          </g>
-          <g style={{ fill: "var(--bg)" }}>
-            <circle cx="316" cy="330" r="28" />
-            <rect x="392" y="478" width="78" height="28" />
-          </g>
-        </svg>
-      );
-    case 7: /* Bord: a film strip */
-      return (
-        <svg {...common}>
-          <g fill="currentColor">
-            <rect x="170" y="30" width="260" height="560" />
-          </g>
-          <g style={{ fill: "var(--bg)" }}>
-            {[64, 196, 328, 460].map((y) => (
-              <rect key={y} x="216" y={y} width="168" height="104" />
-            ))}
-            {[64, 132, 200, 268, 336, 404, 472, 540].map((y) => (
-              <g key={y}>
-                <rect x="184" y={y} width="18" height="26" />
-                <rect x="398" y={y} width="18" height="26" />
-              </g>
-            ))}
-          </g>
-          <path d="M282 222 L282 282 L336 252 Z" fill="currentColor" />
-          <path d="M282 486 L282 546 L336 516 Z" fill="currentColor" />
-        </svg>
-      );
-    default:
-      return (
-        <svg {...common}>
-          <circle cx="300" cy="300" r="190" fill="currentColor" />
-        </svg>
-      );
-  }
+/* The credits row: No., the copyright, the name, and nothing about the
+   subject. Its form changes on every sheet and never repeats. */
+function CreditsRow({ variant }: { variant: number }) {
+  const cells: [string, string][] = [
+    ["No.", "022"],
+    ["©", "All rights reserved."],
+    ["Name", LANDING.NAME],
+  ];
+  const order =
+    variant % 3 === 0
+      ? cells
+      : variant % 3 === 1
+        ? [cells[2], cells[0]]
+        : [cells[1], cells[2]];
+  const barred = variant % 2 === 1;
+  return (
+    <div
+      className={`${styles.credits} ${barred ? styles.creditsBarred : ""}`}
+      aria-hidden="true">
+      {order.map(([label, value]) => (
+        <span key={label} className={styles.creditCell}>
+          <b>{label}</b>
+          <span>{value}</span>
+        </span>
+      ))}
+      {variant === 4 ? <Barcode /> : null}
+    </div>
+  );
 }
 
 function ContactList({ label }: { label: string }) {
@@ -239,30 +144,205 @@ function ContactList({ label }: { label: string }) {
           href={href}
           target={href.startsWith("http") ? "_blank" : undefined}
           rel="noreferrer">
-          <span>{name}</span>
-          <span aria-hidden="true">↗</span>
+          {name}
+          <span aria-hidden="true"> ↗</span>
         </a>
       ))}
     </nav>
   );
 }
 
-const transcript: { credit: string; text: string }[] = [
-  ...paragraphs(ABOUT.CONTENT1).map((text, i) => ({
-    credit: `first person · note 1.${i + 1}`,
-    text,
-  })),
-  ...paragraphs(ABOUT.CONTENT2).map((text, i) => ({
-    credit: `third person · note 2.${i + 1}`,
-    text,
-  })),
-  ...paragraphs(ABOUT.CONTENT3).map((text, i) => ({
-    credit: `first person · note 3.${i + 1}`,
-    text,
-  })),
+/* The hero picture: one object close, a cursor cut out of the sheet and
+   cropped by the right trim. It does what the line says: a click is
+   where an idea becomes a thing. */
+function HeroCursor() {
+  return (
+    <svg
+      className={styles.cursor}
+      viewBox="0 0 420 560"
+      role="img"
+      aria-label="A computer cursor, cut out in flat pink and cropped by the edge of the sheet">
+      <path
+        d="M70 30 L70 430 L168 338 L228 500 L306 468 L246 310 L380 310 Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+/* One drawn picture per sheet without a thumbnail, pushed through that
+   sheet's one treatment. Bold flat shapes; the treatment does the work. */
+function SheetPicture({ index }: { index: number }) {
+  const common = {
+    viewBox: "0 0 640 520",
+    "aria-hidden": true as const,
+    focusable: false as const,
+    className: styles.pictureSvg,
+  };
+  switch (index) {
+    case 2: /* Shelter Donation Manager: a roof and a heart, cut out */
+      return (
+        <svg {...common}>
+          <path
+            d="M40 300 L320 60 L600 300 L540 300 L320 130 L100 300 Z"
+            fill="currentColor"
+          />
+          <path
+            d="M320 470 C180 380 150 300 205 252 C250 214 305 240 320 282 C335 240 390 214 435 252 C490 300 460 380 320 470 Z"
+            fill="currentColor"
+          />
+        </svg>
+      );
+    case 3: /* Scrabble Buddy: tiles in a one-ink dot screen */
+      return (
+        <svg {...common}>
+          <defs>
+            <pattern
+              id="s22-screen"
+              width="13"
+              height="13"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(45)">
+              <circle cx="4" cy="4" r="3.6" fill="currentColor" />
+            </pattern>
+          </defs>
+          {[
+            ["S", 70, 60], ["C", 225, 60], ["R", 380, 60],
+            ["A", 148, 215], ["B", 303, 215], ["B", 458, 215],
+            ["L", 70, 370], ["E", 225, 370], ["?", 380, 370],
+          ].map(([letter, x, y]) => (
+            <g key={`${letter}-${x}-${y}`}>
+              <rect
+                x={Number(x)}
+                y={Number(y)}
+                width="132"
+                height="132"
+                fill="url(#s22-screen)"
+              />
+              <text
+                x={Number(x) + 66}
+                y={Number(y) + 92}
+                textAnchor="middle"
+                fontSize="76"
+                fontWeight="700"
+                fill="currentColor">
+                {letter}
+              </text>
+            </g>
+          ))}
+        </svg>
+      );
+    case 4: /* Audiobook Generator: a waveform, washed pale */
+      return (
+        <svg {...common}>
+          {[36, 118, 200, 282, 364, 446, 528].map((x, i) => {
+            const heights = [150, 300, 440, 240, 400, 200, 320];
+            const height = heights[i];
+            return (
+              <rect
+                key={x}
+                x={x}
+                y={260 - height / 2}
+                width="52"
+                height={height}
+                rx="26"
+                fill="currentColor"
+                opacity={i === 2 ? 1 : 0.32 + i * 0.07}
+              />
+            );
+          })}
+        </svg>
+      );
+    case 5: /* Smart Autofill: a form at two levels, cursor crossing */
+      return (
+        <svg {...common}>
+          <rect x="90" y="40" width="380" height="440" fill="currentColor" />
+          <g className={styles.pictureKnockout}>
+            <rect x="132" y="96" width="296" height="42" />
+            <rect x="132" y="172" width="296" height="42" />
+            <rect x="132" y="248" width="190" height="42" />
+            <rect x="132" y="376" width="296" height="56" />
+          </g>
+          <path
+            d="M400 300 L400 492 L462 432 L502 512 L548 492 L508 408 L584 408 Z"
+            className={styles.pictureAccent}
+          />
+        </svg>
+      );
+    case 6: /* Icon Ether: shapes coming apart into pixels */
+      return (
+        <svg {...common}>
+          {Array.from({ length: 12 }, (_, row) =>
+            Array.from({ length: 16 }, (_, col) => {
+              const cx = col * 40 + 20;
+              const cy = row * 44 + 22;
+              const inCircle = (cx - 200) ** 2 + (cy - 190) ** 2 < 130 ** 2;
+              const inSquare = cx > 400 && cx < 580 && cy > 60 && cy < 240;
+              const inBand = cy > 350 && cy < 470 && (cx + cy) % 160 < 84;
+              if (!inCircle && !inSquare && !inBand) return null;
+              const fade = ((col * 7 + row * 13) % 5) / 5;
+              return (
+                <rect
+                  key={`${row}-${col}`}
+                  x={col * 40 + 3}
+                  y={row * 44 + 3}
+                  width="34"
+                  height="38"
+                  fill="currentColor"
+                  opacity={0.45 + fade * 0.55}
+                />
+              );
+            })
+          )}
+        </svg>
+      );
+    case 7: /* Bord: a film strip burned to light */
+      return (
+        <svg {...common}>
+          <defs>
+            <pattern
+              id="s22-burn-edge"
+              width="16"
+              height="16"
+              patternUnits="userSpaceOnUse">
+              <circle cx="4" cy="4" r="3" fill="currentColor" />
+            </pattern>
+          </defs>
+          <rect x="215" y="-10" width="230" height="540" fill="currentColor" />
+          <g className={styles.pictureKnockout}>
+            {[36, 156, 276, 396].map((y) => (
+              <rect key={y} x="258" y={y} width="144" height="88" />
+            ))}
+            {[30, 92, 154, 216, 278, 340, 402, 464].map((y) => (
+              <g key={y}>
+                <rect x="230" y={y} width="16" height="24" />
+                <rect x="414" y={y} width="16" height="24" />
+              </g>
+            ))}
+          </g>
+          <ellipse cx="330" cy="200" rx="105" ry="72" fill="url(#s22-burn-edge)" />
+          <ellipse cx="330" cy="200" rx="72" ry="46" className={styles.pictureKnockout} />
+          <ellipse cx="300" cy="430" rx="88" ry="58" fill="url(#s22-burn-edge)" />
+          <ellipse cx="300" cy="430" rx="54" ry="34" className={styles.pictureKnockout} />
+        </svg>
+      );
+    default:
+      return (
+        <svg {...common}>
+          <circle cx="320" cy="260" r="190" fill="currentColor" />
+        </svg>
+      );
+  }
+}
+
+const aboutEntries = [
+  { mark: "1", text: ABOUT.CONTENT1 },
+  { mark: "2", text: ABOUT.CONTENT2 },
+  { mark: "3", text: ABOUT.CONTENT3 },
 ];
 
 export function Style22() {
+  const [firstName, ...restName] = LANDING.NAME.split(" ");
   return (
     <>
       <Head>
@@ -270,252 +350,256 @@ export function Style22() {
         <meta name="description" content={LANDING.META_DESCRIPTION} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap"
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;700&display=swap"
           rel="stylesheet"
         />
       </Head>
 
       <main className={styles.page}>
-        {/* Print 00 — the subject, burned to white in one ink */}
-        <header className={`${styles.sheet} ${styles.groundWhite} ${styles.hero}`}>
-          <div className={styles.trimLine}>
-            <span>Style 22</span>
-            <span>Experimental poster</span>
-            <span>{PRODUCTS.length} prints</span>
-            <span>{TECHSTACK.ICONS.length} credits</span>
-          </div>
-
-          <p className={styles.ghost} aria-hidden="true">Beitvashahi</p>
-
+        {/* The day's sheet: the line, the cursor, the name at the trim */}
+        <header className={`${styles.sheet} ${styles.hero}`}>
           <div className={styles.heroTop}>
-            <div>
-              <h1 className={styles.name}>{LANDING.NAME}</h1>
-              <p className={styles.role}>{LANDING.ROLE}</p>
-            </div>
-            <p className={styles.heroTreatment} aria-hidden="true">
-              print 00 · one ink · burned to light
+            <p className={styles.sheetMark}>
+              Style 22 · Experimental poster
             </p>
+            <nav className={styles.index} aria-label="On this page">
+              <a href="#s22-work">Work</a>
+              <a href="#s22-about">About</a>
+              <a href="#s22-stack">Stack</a>
+              <a href="#s22-writing">Writing</a>
+            </nav>
           </div>
 
-          <figure className={styles.heroFigure}>
-            <HeroHand />
-          </figure>
+          <span className={styles.heroDisc} aria-hidden="true" />
+          <HeroCursor />
 
-          <div className={styles.heroCredits}>
+          <h1 className={styles.name}>
+            <span>{firstName}</span>
+            <span className={styles.nameSecond}>{restName.join(" ")}</span>
+          </h1>
+          <p className={styles.role}>{LANDING.ROLE}</p>
+
+          <p className={styles.feeling}>{FEELING_LINE}</p>
+
+          <div className={styles.heroText}>
             <p className={styles.intro}>
-              {LANDING.CONTENT} accessible, fast, secure, and thoughtfully written.
+              {LANDING.CONTENT} accessible, fast, secure, and thoughtfully
+              written.
             </p>
-            <p className={styles.extras}>{LANDING.EXTRAS}</p>
-            <p className={styles.educationCredit}>
+            <p className={styles.bodyText}>{LANDING.EXTRAS}</p>
+            <p className={styles.educationLine}>
               <span>Education</span>
-              <strong>{EDUCATION.TITLE}</strong>
-              {EDUCATION.DEGREE}
+              <strong>
+                {EDUCATION.TITLE}, {EDUCATION.DEGREE}
+              </strong>
             </p>
             <ContactList label="Contact links" />
           </div>
 
-          <p className={styles.feeling}>{FEELING_LINE}</p>
+          <p className={styles.keywords}>
+            <span className={styles.keywordsLabel}>Keywords</span>
+            {LANDING.KEYWORDS.join(" · ")}
+          </p>
 
-          <div className={styles.keywordCredits}>
-            <span className={styles.creditLabel}>Keywords</span>
-            <ul>
-              {LANDING.KEYWORDS.map((keyword, index) => (
-                <li key={keyword}>
-                  {String(index + 1).padStart(2, "0")} {keyword}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <CreditsRow variant={0} />
         </header>
 
-        {/* Prints 01-08 */}
-        <section aria-label="Projects as a print series">
+        {/* Eight sheets, eight layouts, eight treatments */}
+        <section id="s22-work" aria-label="Projects">
           {PRODUCTS.map((product, index) => {
-            const print = PRINTS[index];
+            const sheet = SHEETS[index];
             const thumbnail =
               "THUMBNAIL" in product.LINKS ? product.LINKS.THUMBNAIL : undefined;
-            const objectFirst = index % 2 === 0;
             return (
               <article
                 key={product.TITLE}
-                className={`${styles.sheet} ${styles[print.ground]} ${styles.printSheet}`}>
-                <div className={styles.trimLine}>
-                  <span>Print {String(index + 1).padStart(2, "0")}</span>
-                  <span>{print.treatment}</span>
-                  <span>{product.TITLE}</span>
-                </div>
+                className={`${styles.sheet} ${styles[`sheet${index}`]}`}
+                aria-labelledby={`s22-product-${index}`}>
+                <p className={styles.sheetMark} aria-hidden="true">
+                  {sheet.layout} · {sheet.layoutName} · {sheet.treatment}
+                </p>
 
-                <div className={`${styles.printBody} ${objectFirst ? "" : styles.printBodyFlip}`}>
-                  <figure className={styles.printFigure}>
-                    <div className={`${styles.objectWrap} ${styles[print.kind]}`}>
-                      {thumbnail ? (
-                        <img
-                          src={thumbnail}
-                          alt={`${product.TITLE} preview, ${print.treatment}`}
-                          loading="lazy"
-                        />
-                      ) : (
-                        <PrintObject index={index} />
-                      )}
-                      <span className={styles.treatmentVeil} aria-hidden="true" />
-                      {print.kind === "treatBlur" ? (
-                        <span className={styles.sharpDetail} aria-hidden="true" />
-                      ) : null}
-                    </div>
-                    <figcaption className={styles.caption}>
-                      {thumbnail
-                        ? `${product.TITLE} preview, ${print.treatment}.`
-                        : `Drawn object for ${product.TITLE}, ${print.treatment}.`}
-                    </figcaption>
-                  </figure>
+                <h2
+                  id={`s22-product-${index}`}
+                  className={`${styles.productTitle} ${styles[`title${index}`]}`}
+                  aria-label={index === 2 || index === 4 ? product.TITLE : undefined}>
+                  {index === 2 ? (
+                    <>
+                      <span>Shelter</span>
+                      <span>Donation</span>
+                      <span>Manager</span>
+                    </>
+                  ) : index === 4 ? (
+                    <>
+                      <span>Audiobook</span>
+                      <span className={styles.titleScattered}>Generator</span>
+                    </>
+                  ) : (
+                    product.TITLE
+                  )}
+                </h2>
 
-                  <div className={styles.printText}>
-                    <p className={styles.printKicker} aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")} / {print.treatment}
+                <figure className={styles.picture}>
+                  {index === 0 && thumbnail ? (
+                    <span className={styles.mapWrap}>
+                      <img
+                        src={thumbnail}
+                        alt={`${product.TITLE} preview, mapped into one pink hue`}
+                        loading="lazy"
+                      />
+                    </span>
+                  ) : index === 1 && thumbnail ? (
+                    <span className={styles.blurWrap}>
+                      <img
+                        className={styles.blurBase}
+                        src={thumbnail}
+                        alt={`${product.TITLE} preview, blurred with one sharp window`}
+                        loading="lazy"
+                      />
+                      <img
+                        className={styles.blurWindow}
+                        src={thumbnail}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                      />
+                    </span>
+                  ) : (
+                    <SheetPicture index={index} />
+                  )}
+                  <figcaption className={styles.caption}>
+                    {product.TITLE}, {sheet.treatment}.
+                  </figcaption>
+                </figure>
+
+                <div className={styles.productText}>
+                  {product.CONTENT.map((paragraph) => (
+                    <p key={paragraph} className={styles.bodyText}>
+                      {paragraph}
                     </p>
-                    <h2 className={styles.printTitle}>{product.TITLE}</h2>
-                    {product.CONTENT.map((paragraph) => (
-                      <p key={paragraph} className={styles.bodyText}>{paragraph}</p>
-                    ))}
-                    <p className={styles.stackCredit}>
-                      <span>Stack</span>
-                      {product.STACK.map(prettyTechName).join(" · ")}
-                    </p>
-                    <div className={styles.printLinks}>
-                      {product.LINKS.LINK ? (
-                        <a href={product.LINKS.LINK} target="_blank" rel="noreferrer">
-                          Live <span aria-hidden="true">↗</span>
-                        </a>
-                      ) : null}
-                      {product.LINKS.CODE ? (
-                        <a href={product.LINKS.CODE} target="_blank" rel="noreferrer">
-                          Code <span aria-hidden="true">↗</span>
-                        </a>
-                      ) : null}
-                      {product.LINKS.VIDEO ? (
-                        <a href={product.LINKS.VIDEO} target="_blank" rel="noreferrer">
-                          Video <span aria-hidden="true">↗</span>
-                        </a>
-                      ) : null}
-                    </div>
+                  ))}
+                  <p className={styles.stackLine}>
+                    <span>Stack</span>
+                    {product.STACK.map(prettyTechName).join(" · ")}
+                  </p>
+                  <div className={styles.productLinks}>
+                    {product.LINKS.LINK ? (
+                      <a href={product.LINKS.LINK} target="_blank" rel="noreferrer">
+                        Live<span aria-hidden="true"> ↗</span>
+                      </a>
+                    ) : null}
+                    {product.LINKS.CODE ? (
+                      <a href={product.LINKS.CODE} target="_blank" rel="noreferrer">
+                        Code<span aria-hidden="true"> ↗</span>
+                      </a>
+                    ) : null}
+                    {product.LINKS.VIDEO ? (
+                      <a href={product.LINKS.VIDEO} target="_blank" rel="noreferrer">
+                        Video<span aria-hidden="true"> ↗</span>
+                      </a>
+                    ) : null}
                   </div>
                 </div>
 
-                <div className={styles.footCredits} aria-hidden="true">
-                  <span>{LANDING.NAME}</span>
-                  <span>{product.TITLE}</span>
-                  <span>{print.treatment}</span>
-                  <span>stack {product.STACK.length}</span>
-                  <span>print {String(index + 1).padStart(2, "0")} of {PRODUCTS.length}</span>
-                </div>
+                <CreditsRow variant={index + 1} />
               </article>
             );
           })}
         </section>
 
-        {/* About — tiny-credit transcript */}
+        {/* About: three entries, read at full size */}
         <section
-          className={`${styles.sheet} ${styles.groundCharcoal}`}
-          aria-labelledby="s22-about">
-          <div className={styles.trimLine}>
-            <span>Transcript</span>
-            <span>{ABOUT.TITLE.toLowerCase()}</span>
-            <span>{transcript.length} credits</span>
-          </div>
-          <h2 id="s22-about" className={styles.sheetTitle}>About, in credits</h2>
-          <div className={styles.transcript}>
-            {transcript.map((row) => (
-              <div key={row.credit} className={styles.transcriptRow}>
-                <p className={styles.transcriptCredit}>{row.credit}</p>
-                <p className={styles.bodyText}>{row.text}</p>
+          id="s22-about"
+          className={`${styles.sheet} ${styles.about}`}
+          aria-labelledby="s22-about-title">
+          <p className={styles.sheetMark} aria-hidden="true">
+            About · three entries
+          </p>
+          <span className={styles.aboutCopy} aria-hidden="true">
+            ©
+          </span>
+          <h2 id="s22-about-title" className={styles.sectionTitle}>
+            {ABOUT.TITLE.charAt(0) + ABOUT.TITLE.slice(1).toLowerCase()}
+          </h2>
+          <div className={styles.aboutGrid}>
+            {aboutEntries.map((entry) => (
+              <div key={entry.mark} className={styles.aboutEntry}>
+                <p className={styles.aboutMark} aria-hidden="true">
+                  {entry.mark}
+                </p>
+                {paragraphs(entry.text).map((paragraph) => (
+                  <p key={paragraph} className={styles.bodyText}>
+                    {paragraph}
+                  </p>
+                ))}
               </div>
             ))}
-            <div className={styles.transcriptRow}>
-              <p className={styles.transcriptCredit}>education</p>
-              <p className={styles.bodyText}>
-                <strong>{EDUCATION.TITLE}</strong> — {EDUCATION.DEGREE}
-              </p>
-            </div>
           </div>
+          <p className={styles.educationLine}>
+            <span>Education</span>
+            <strong>
+              {EDUCATION.TITLE}, {EDUCATION.DEGREE}
+            </strong>
+          </p>
+          <CreditsRow variant={9} />
         </section>
 
-        {/* Stack — credit roll */}
+        {/* The stack, set as one tight block on the hue */}
         <section
-          className={`${styles.sheet} ${styles.groundCobalt}`}
-          aria-labelledby="s22-stack">
-          <div className={styles.trimLine}>
-            <span>Credit roll</span>
-            <span>stack</span>
-            <span>{TECHSTACK.ICONS.length} credits</span>
-          </div>
-          <h2 id="s22-stack" className={styles.sheetTitle}>The stack, credited</h2>
-          <ol className={styles.creditRoll}>
-            {TECHSTACK.ICONS.map((tech, index) => (
-              <li key={tech}>
-                <span>credit {String(index + 1).padStart(2, "0")}</span>
-                <strong>{prettyTechName(tech)}</strong>
-              </li>
-            ))}
-          </ol>
+          id="s22-stack"
+          className={`${styles.sheet} ${styles.stackSheet}`}
+          aria-labelledby="s22-stack-title">
+          <p className={styles.sheetMark} aria-hidden="true">
+            Stack · {TECHSTACK.ICONS.length} tools
+          </p>
+          <h2 id="s22-stack-title" className={styles.stackTitle}>
+            Stack
+          </h2>
+          <p className={styles.stackAll}>
+            {TECHSTACK.ICONS.map(prettyTechName).join(" · ")}
+          </p>
+          <CreditsRow variant={10} />
         </section>
 
-        {/* Blog — colophon notes */}
-        <section
-          className={`${styles.sheet} ${styles.groundWhite}`}
-          aria-labelledby="s22-blog">
-          <div className={styles.trimLine}>
-            <span>Colophon</span>
-            <span>notes</span>
-            <span>{BLOGPOSTS.length} notes</span>
-          </div>
-          <h2 id="s22-blog" className={styles.sheetTitle}>Colophon notes</h2>
-          <ol className={styles.colophon}>
-            {BLOGPOSTS.map((post, index) => (
+        {/* Writing, and the way back to the person */}
+        <footer
+          id="s22-writing"
+          className={`${styles.sheet} ${styles.foot}`}
+          aria-labelledby="s22-writing-title">
+          <p className={styles.sheetMark} aria-hidden="true">
+            Writing · {BLOGPOSTS.length} pieces
+          </p>
+          <h2 id="s22-writing-title" className={styles.sectionTitle}>
+            Writing
+          </h2>
+          <ol className={styles.blogList}>
+            {BLOGPOSTS.map((post) => (
               <li key={post.LINK}>
-                <span className={styles.colophonNumber} aria-hidden="true">
-                  note {String(index + 1).padStart(2, "0")}
-                </span>
                 <a href={post.LINK} target="_blank" rel="noreferrer">
-                  {post.TITLE} <span aria-hidden="true">↗</span>
+                  {post.TITLE}
+                  <span aria-hidden="true"> ↗</span>
                 </a>
               </li>
             ))}
           </ol>
-          <p className={styles.colophonNote}>
-            Set in one tight grotesk. Printed in one ink on white, charcoal, and
-            cobalt. Every object above was pushed through exactly one treatment.
-          </p>
-        </section>
-
-        {/* Last print */}
-        <footer className={`${styles.sheet} ${styles.groundCharcoal} ${styles.lastPrint}`}>
-          <div className={styles.trimLine}>
-            <span>Last print</span>
-            <span>Style 22</span>
-            <span>end of series</span>
+          <div className={styles.footPerson}>
+            <p className={styles.footName}>{LANDING.NAME}</p>
+            <p className={styles.role}>{LANDING.ROLE}</p>
+            <p className={styles.educationLine}>
+              <span>Education</span>
+              <strong>
+                {EDUCATION.TITLE}, {EDUCATION.DEGREE}
+              </strong>
+            </p>
+            <ContactList label="Contact links, again" />
           </div>
-          <p className={styles.ghostSmall} aria-hidden="true">Beitvashahi</p>
-          <div className={styles.lastPrintBody}>
-            <div>
-              <p className={styles.name}>{LANDING.NAME}</p>
-              <p className={styles.role}>{LANDING.ROLE}</p>
-              <p className={styles.feeling}>{FEELING_LINE}</p>
-              <p className={styles.educationCredit}>
-                <span>Education</span>
-                <strong>{EDUCATION.TITLE}</strong>
-                {EDUCATION.DEGREE}
-              </p>
-            </div>
-            <ContactList label="Contact links, repeated" />
-          </div>
-          <div className={styles.footCredits} aria-hidden="true">
-            <span>{PRODUCTS.length} prints</span>
-            <span>{TECHSTACK.ICONS.length} stack credits</span>
-            <span>{LANDING.KEYWORDS.length} keywords</span>
-            <span>one ink</span>
-          </div>
+          <CreditsRow variant={11} />
         </footer>
       </main>
 

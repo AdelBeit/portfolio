@@ -1,1176 +1,206 @@
-/* Style 31 — Transit timetable.
-   Enamel station signage on a tiled wall: navy terminus sign, black
-   departure board, eight line colours, route-diagram stops, passenger
-   information notices, a printed station index, yellow service notices. */
+/* Style 31, Transit timetable, Path A.
+   Two inks on warm paper: signal red and near-black. One grotesque family
+   (Libre Franklin), tabular figures wherever a number is read, hairline
+   rules, square corners throughout. The sheet is bound at its left edge:
+   a column of punched holes runs down the margin on wide screens. */
 
 .page {
-  --ink: #0b1f35;
-  --ink-soft: #24384f;
-  --enamel: #fbfaf6;
-  --enamel-dim: #f1eee3;
-  --wall: #d9d5c7;
-  --grout: #b9b3a0;
-  --signal: #ffcf00;
-  --board: #101114;
-  --amber: #ffb000;
-  --focus: #b0006d;
-  min-height: 100vh;
+  --paper: #f5f1e6;
+  --paper-deep: #ece5d3;
+  --ink: #1b1812;
+  --ink-soft: #4a4436;
+  --red: #b80f26;
+  --red-deep: #8f0b1e;
+  --rule: #c9c0a8;
+  --surround: #211d16;
+  background: var(--surround);
   color: var(--ink);
-  font-family: "Barlow", "Helvetica Neue", Arial, sans-serif;
-  background:
-    linear-gradient(var(--grout) 1.5px, transparent 1.5px),
-    linear-gradient(90deg, var(--grout) 1.5px, transparent 1.5px),
-    linear-gradient(180deg, #e6e2d4, var(--wall));
-  background-size: 72px 36px, 72px 36px, 100% 100%;
-  overflow-x: clip;
-  padding: clamp(12px, 3vw, 36px) clamp(10px, 3vw, 36px) 132px;
-  box-sizing: border-box;
+  font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding: clamp(0.75rem, 3vw, 2.5rem) clamp(0.5rem, 3vw, 2.5rem) 11rem;
+  isolation: isolate;
 }
 
-.page *,
-.page *::before,
-.page *::after {
-  box-sizing: border-box;
-}
-
-.page a {
-  color: inherit;
-}
-
-.page a:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-.main {
-  max-width: 1180px;
+.sheet {
+  position: relative;
+  max-width: 76rem;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(18px, 3.5vw, 34px);
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px rgb(0 0 0 / 0.4);
+  padding: clamp(1.25rem, 4vw, 3.25rem) clamp(1.1rem, 4.5vw, 3.5rem)
+    clamp(2rem, 5vw, 3.5rem) clamp(2.4rem, 6vw, 4.75rem);
+  overflow-wrap: break-word;
 }
 
-/* Shared enamel panel treatment */
-.infoPanel,
-.qualities,
-.departures,
-.lines,
-.information,
-.stationIndex,
-.serviceNotices {
-  background: var(--enamel);
-  border: 2px solid var(--ink);
-  box-shadow: 7px 7px 0 rgba(11, 31, 53, 0.85);
-  padding: clamp(18px, 3.5vw, 38px);
-  position: relative;
-}
-
-.infoPanel::before,
-.qualities::before,
-.departures::before,
-.lines::before,
-.information::before,
-.stationIndex::before,
-.serviceNotices::before {
+.sheet::before {
   content: "";
   position: absolute;
-  inset: 7px;
-  border: 1px solid rgba(11, 31, 53, 0.16);
+  inset: 0 auto 0 0;
+  width: clamp(1.5rem, 3.5vw, 2.75rem);
+  border-right: 1px solid var(--rule);
+  background-image: radial-gradient(circle at center, var(--surround) 0 0.32rem, rgb(0 0 0 / 0.18) 0.36rem, transparent 0.44rem);
+  background-size: 100% 4.5rem;
+  background-position: center 2rem;
+  background-repeat: repeat-y;
   pointer-events: none;
+  user-select: none;
+}
+
+.page a { color: var(--ink); text-underline-offset: 0.18em; }
+.page a:focus-visible, .tableScroll:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.tabular { font-variant-numeric: tabular-nums; }
+.visuallyHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.leader { flex: 1; border-bottom: 2px dotted var(--rule); transform: translateY(-0.28em); min-width: 1.5rem; }
+
+/* Structural wrappers (layout lives on their children/grids) */
+.cover, .coverTitle, .howTo, .frontRight, .serviceMain, .clause { min-width: 0; }
+
+/* Cover */
+.coverTop { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding-bottom: 0.7rem; }
+.coverTop p { margin: 0; }
+.coverTopMid { color: var(--red-deep); }
+.redBand { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; background: var(--red); color: #fff; padding: clamp(0.9rem, 2.5vw, 1.4rem) clamp(1rem, 3vw, 1.75rem); }
+.redBand p { margin: 0; font-size: clamp(1.35rem, 4.2vw, 2.6rem); font-weight: 900; letter-spacing: -0.015em; line-height: 1.05; text-transform: uppercase; text-wrap: balance; }
+.clock { flex: none; width: clamp(3.4rem, 8vw, 5.5rem); height: auto; color: #fff; }
+.coverGrid { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: clamp(1.75rem, 5vw, 4rem); padding-top: clamp(1.75rem, 5vw, 3.25rem); }
+.name { margin: 0; font-size: clamp(2.55rem, 6.8vw, 5.4rem); font-weight: 900; line-height: 0.94; letter-spacing: -0.028em; text-transform: uppercase; }
+.name span { display: block; }
+.name span:last-child { color: var(--red-deep); }
+.role { margin: 1.1rem 0 0; font-size: clamp(1.3rem, 3.4vw, 2.1rem); font-weight: 800; letter-spacing: -0.01em; }
+.roleArrow { color: var(--red); }
+.introLead { margin: 1.25rem 0 0; max-width: 34rem; font-size: clamp(1.08rem, 2.2vw, 1.35rem); line-height: 1.5; text-wrap: pretty; }
+.introLead em { font-weight: 600; }
+.validity { align-self: start; border: 3px solid var(--ink); padding: 1.1rem 1.25rem 1.25rem; }
+.validityHead { margin: 0 0 0.9rem; font-size: 0.85rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; }
+.validityList { margin: 0; }
+.validityList div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid var(--rule); }
+.validityList dt { font-size: 0.95rem; font-weight: 500; }
+.validityList dd { margin: 0; font-size: 1.7rem; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
+.validityList div:last-child dd { color: var(--red-deep); font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.validityNote { margin: 0.9rem 0 0; font-size: 0.88rem; line-height: 1.5; color: var(--ink-soft); }
+
+/* Front matter */
+.frontMatter { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.75rem, 5vw, 4rem); margin-top: clamp(2.25rem, 6vw, 3.75rem); padding-top: 1.5rem; border-top: 3px solid var(--ink); }
+.smallHead { margin: 0 0 1rem; font-size: 0.85rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red-deep); }
+.howToList { margin: 0; padding: 0; list-style: none; counter-reset: howto; }
+.howToList li { counter-increment: howto; position: relative; padding: 0.65rem 0 0.65rem 2.6rem; border-top: 1px solid var(--rule); font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
+.howToList li::before { content: counter(howto); position: absolute; left: 0; top: 0.55rem; width: 1.7rem; height: 1.7rem; display: grid; place-items: center; background: var(--ink); color: var(--paper); font-weight: 800; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.contentsNav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin-top: 1.4rem; }
+.contentsNav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; font-size: 0.95rem; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.extras { margin: 0 0 1.75rem; font-size: 1.06rem; line-height: 1.65; max-width: 62ch; text-wrap: pretty; }
+.contactList { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.contactList a { display: flex; align-items: baseline; gap: 0.75rem; min-height: 2.9rem; padding: 0.45rem 0.25rem; font-size: 1.15rem; font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.educationLine { margin: 1.4rem 0 0; font-size: 1rem; line-height: 1.55; }
+.educationLabel { display: block; font-size: 0.78rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red-deep); margin-bottom: 0.3rem; }
+
+/* Sections */
+.section { margin-top: clamp(2.75rem, 7vw, 4.5rem); }
+.sectionHead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 0.75rem clamp(1.5rem, 5vw, 4rem); align-items: end; padding-bottom: 1rem; border-bottom: 3px solid var(--ink); margin-bottom: 1.75rem; }
+.sectionHead h2 { margin: 0; font-size: clamp(1.9rem, 5vw, 3.2rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.02; text-transform: uppercase; text-wrap: balance; }
+.sectionHead p { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--ink-soft); text-wrap: pretty; }
+
+.qualityList { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(1.5rem, 4vw, 3rem); }
+.qualityList li { display: flex; gap: 0.8rem; align-items: baseline; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); font-size: 1rem; font-weight: 500; line-height: 1.4; }
+.qualityNo { flex: none; font-size: 0.8rem; font-weight: 800; color: var(--red-deep); font-variant-numeric: tabular-nums; }
+
+.tableScroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.summaryTable { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: 1rem; }
+.summaryTable caption { text-align: left; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); padding-bottom: 0.7rem; }
+.summaryTable th, .summaryTable td { text-align: left; padding: 0.7rem 0.9rem 0.7rem 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+.summaryTable thead th { font-size: 0.78rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; border-bottom: 3px solid var(--ink); padding-bottom: 0.55rem; }
+.summaryTable tbody tr:nth-child(even) { background: var(--paper-deep); }
+.summaryTable tbody th { font-weight: 800; font-size: 1.08rem; }
+.summaryTable a { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.serviceNo { font-weight: 900; color: var(--red-deep); font-variant-numeric: tabular-nums; font-size: 1.15rem; }
+
+/* Services */
+.service { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 15.5rem; gap: clamp(1.25rem, 3.5vw, 2.75rem); padding: clamp(1.75rem, 4vw, 2.75rem) 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 1.5rem; }
+.service:last-child { border-bottom: 3px solid var(--ink); }
+.serviceNumber { margin: 0; font-size: clamp(3rem, 6vw, 4.6rem); font-weight: 900; line-height: 0.9; letter-spacing: -0.03em; color: var(--red); font-variant-numeric: tabular-nums; user-select: none; }
+.serviceKicker { margin: 0.35rem 0 0.5rem; font-size: 0.8rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red-deep); }
+.serviceTitle { margin: 0 0 1rem; font-size: clamp(1.9rem, 4.6vw, 3rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.02; text-wrap: balance; }
+.serviceText { margin: 0 0 0.9rem; max-width: 58ch; font-size: 1.05rem; line-height: 1.65; text-wrap: pretty; }
+.serviceLinks { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+.serviceLinks a { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; font-weight: 800; font-size: 1rem; text-decoration: none; border-bottom: 3px solid var(--red); }
+.linkMark { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; background: var(--red); color: #fff; font-size: 0.85rem; font-weight: 900; }
+.serviceFigure { margin: 1.6rem 0 0; max-width: 34rem; }
+.serviceFigure img, .plateSvg { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; outline: 1px solid rgb(0 0 0 / 0.12); outline-offset: -1px; background: var(--paper-deep); }
+.serviceFigure figcaption { margin-top: 0.55rem; font-size: 0.85rem; line-height: 1.45; color: var(--ink-soft); }
+.plateNumber { font-family: "Libre Franklin", sans-serif; font-size: 44px; font-weight: 900; fill: var(--red); letter-spacing: -0.02em; }
+.plateBar { fill: var(--ink); }
+.plateRule { stroke: var(--ink); stroke-width: 3; }
+.plateCaption { font-family: "Libre Franklin", sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 0.18em; fill: var(--ink-soft); }
+
+.calls { border-left: 3px solid var(--ink); padding-left: 1.15rem; align-self: start; }
+.callsHead { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; margin: 0.35rem 0 0.9rem; font-size: 0.82rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; }
+.callsCount { font-size: 1.5rem; color: var(--red-deep); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.callsList { margin: 0; padding: 0; list-style: none; }
+.callsList li { position: relative; display: flex; align-items: baseline; gap: 0.6rem; padding: 0.42rem 0; border-bottom: 1px dotted var(--rule); font-size: 0.98rem; font-weight: 600; line-height: 1.35; }
+.callTick { position: absolute; left: calc(-1.15rem - 3px); top: 0.95rem; width: 0.85rem; height: 3px; background: var(--red); }
+.callName { flex: 1; padding-left: 0.35rem; }
+.callNo { font-size: 0.78rem; font-weight: 800; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+/* Conditions */
+.clauses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.75rem, 5vw, 3.5rem); }
+.clause h3 { margin: 0 0 0.9rem; font-size: 1.12rem; font-weight: 800; line-height: 1.3; text-wrap: balance; }
+.clauseNo { color: var(--red-deep); font-variant-numeric: tabular-nums; }
+.clause p { margin: 0 0 0.9rem; font-size: 1rem; line-height: 1.68; text-wrap: pretty; }
+.educationSchool { font-size: 1.25rem; font-weight: 800; }
+
+/* Index */
+.indexList { margin: 0; padding: 0; list-style: none; columns: 3; column-gap: clamp(1.75rem, 4vw, 3.25rem); }
+.indexList li { display: flex; align-items: baseline; gap: 0.65rem; padding: 0.5rem 0; border-bottom: 1px solid var(--rule); font-size: 0.98rem; break-inside: avoid; }
+.indexNo { flex: none; font-size: 0.78rem; font-weight: 800; color: var(--red-deep); font-variant-numeric: tabular-nums; }
+.indexName { font-weight: 700; }
+.indexServices { flex: none; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* Notices */
+.notices { border-top: 1px solid var(--rule); }
+.notice { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: clamp(1rem, 4vw, 3rem); padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
+.noticeLabel { margin: 0.4rem 0 0; font-size: 0.8rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red-deep); }
+.notice h3 { margin: 0; font-size: clamp(1.25rem, 3vw, 1.8rem); font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; }
+.notice a { text-decoration-color: var(--red); text-decoration-thickness: 3px; }
+
+/* Back cover */
+.backCover { margin-top: clamp(3rem, 7vw, 4.5rem); }
+.backBand { height: 1.1rem; background: var(--red); margin-bottom: 1.75rem; }
+.backName { margin: 0; font-size: clamp(1.5rem, 4vw, 2.4rem); font-weight: 900; letter-spacing: -0.015em; text-transform: uppercase; }
+.backMeta { margin: 0.7rem 0 0; max-width: 52ch; font-size: 0.95rem; line-height: 1.6; color: var(--ink-soft); }
+.backLinks { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.backLinks a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 800; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+
+@supports (-webkit-text-stroke: 2px red) {
+  .serviceNumber { color: transparent; -webkit-text-stroke: 2px var(--red); }
+}
+
+/* Hover, motion */
+@media (hover: hover) and (pointer: fine) {
+  .contactList a, .contentsNav a, .serviceLinks a, .backLinks a, .summaryTable a, .notice a { transition: color 150ms ease; }
+  .contactList a:hover, .contentsNav a:hover, .serviceLinks a:hover, .backLinks a:hover, .summaryTable a:hover, .notice a:hover { color: var(--red-deep); }
 }
-
-/* ---------- Wayfinding bar ---------- */
-
-.wayfindingBar {
-  background: var(--ink);
-  color: #ffffff;
-  border: 2px solid var(--ink);
-  box-shadow: 7px 7px 0 rgba(11, 31, 53, 0.45);
-  padding: 14px clamp(16px, 3vw, 28px) 10px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 28px;
-}
-
-.networkLabel {
-  margin: 0;
-  font-weight: 800;
-  font-size: 1.05rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.networkCounts {
-  margin: 0;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.82rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--signal);
-}
-
-.wayfindingNav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 6px;
-  width: 100%;
-  border-top: 1px solid rgba(255, 255, 255, 0.35);
-  padding-top: 6px;
-}
-
-.wayfindingNav a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 6px 12px;
-  font-weight: 700;
-  font-size: 0.98rem;
-  text-decoration: none;
-}
-
-.wayfindingNav a:hover {
-  background: var(--signal);
-  color: var(--ink);
-}
-
-.wayfindingNav a:focus-visible {
-  outline-color: var(--signal);
-}
-
-.arrow {
-  display: inline-block;
-  font-weight: 800;
-  transition: transform 160ms ease;
-}
-
-a:hover .arrow {
-  transform: translateX(3px);
-}
-
-/* ---------- Terminus sign ---------- */
-
-.terminusSign {
-  background: var(--ink);
-  color: #ffffff;
-  border: 2px solid var(--ink);
-  box-shadow: 9px 9px 0 rgba(11, 31, 53, 0.45);
-  overflow: hidden;
-}
-
-.lineStripes {
-  display: flex;
-  height: 14px;
-}
-
-.lineStripes span {
-  flex: 1 1 0;
-}
-
-.signBody {
-  padding: clamp(26px, 5vw, 58px) clamp(20px, 5vw, 56px) clamp(22px, 4vw, 42px);
-  border-left: 14px solid var(--signal);
-}
-
-.signKicker {
-  margin: 0 0 10px;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--signal);
-}
-
-.stationName {
-  margin: 0;
-  font-size: clamp(2.55rem, 9.2vw, 6.4rem);
-  line-height: 0.98;
-  font-weight: 800;
-  letter-spacing: -0.015em;
-  overflow-wrap: break-word;
-}
-
-.signRole {
-  margin: 16px 0 0;
-  font-size: clamp(1.15rem, 2.6vw, 1.6rem);
-  font-weight: 600;
-}
-
-.tactileEdge {
-  height: 22px;
-  background:
-    radial-gradient(circle at 11px 11px, var(--ink) 4.5px, transparent 5.5px),
-    var(--signal);
-  background-size: 26px 22px, 100% 100%;
-  border-top: 2px solid var(--ink);
-}
-
-/* ---------- Passenger information + connections ---------- */
-
-.infoPanel {
-  display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(240px, 1fr);
-  gap: clamp(22px, 4vw, 48px);
-}
-
-.infoText,
-.lineText {
-  min-width: 0;
-}
-
-.panelHeading {
-  margin: 0 0 16px;
-  font-size: clamp(1.35rem, 3vw, 1.8rem);
-  font-weight: 800;
-  letter-spacing: 0.01em;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.infoRoundel {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: #0057a8;
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 1.25rem;
-  line-height: 1;
-}
-
-.introLine {
-  margin: 0 0 14px;
-  font-size: clamp(1.2rem, 2.6vw, 1.55rem);
-  line-height: 1.3;
-  font-weight: 600;
-  max-width: 34ch;
-}
-
-.extrasText {
-  margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.62;
-  color: var(--ink-soft);
-  max-width: 62ch;
-}
-
-.educationLine {
-  margin: 20px 0 0;
-  padding-top: 14px;
-  border-top: 3px solid var(--ink);
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-.educationLabel {
-  display: block;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
-
-.connectionsBoard {
-  background: var(--ink);
-  color: #ffffff;
-  padding: 20px 20px 14px;
-  align-self: start;
-}
-
-.connectionsBoard .panelHeading {
-  color: var(--signal);
-  margin-bottom: 8px;
-}
-
-.connectionList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.connectionList li {
-  border-top: 1px solid rgba(255, 255, 255, 0.35);
-}
-
-.connectionList a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 48px;
-  padding: 8px 4px;
-  font-size: 1.12rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.connectionList a:hover {
-  color: var(--signal);
-}
-
-.connectionList a:focus-visible {
-  outline-color: var(--signal);
-}
-
-.connectionsNote {
-  margin: 12px 0 2px;
-  font-size: 0.92rem;
-  line-height: 1.45;
-  color: #d7e2ee;
-}
-
-/* ---------- Section signs ---------- */
-
-.sectionSign {
-  border-bottom: 4px solid var(--ink);
-  padding-bottom: 14px;
-  margin-bottom: clamp(18px, 3vw, 28px);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 28px;
-}
-
-.sectionSign h2 {
-  margin: 0;
-  font-size: clamp(1.7rem, 4.4vw, 2.6rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-}
-
-.sectionSign p {
-  margin: 0;
-  max-width: 58ch;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--ink-soft);
-}
-
-/* ---------- Service qualities index ---------- */
-
-.qualityList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 0 28px;
-}
-
-.qualityList li {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding: 8px 2px;
-  border-bottom: 1px solid rgba(11, 31, 53, 0.28);
-  font-size: 1.02rem;
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.qualityCode {
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.8rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  background: var(--ink);
-  color: var(--signal);
-  padding: 2px 6px;
-  flex: 0 0 auto;
-}
-
-/* ---------- Departure board ---------- */
-
-.board {
-  background: var(--board);
-  color: #ffffff;
-  border: 3px solid var(--board);
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.14);
-  padding: clamp(10px, 2.5vw, 22px);
-}
-
-.boardTable {
-  width: 100%;
-  border-collapse: collapse;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-variant-numeric: tabular-nums;
-}
-
-.boardCaption {
-  text-align: left;
-  font-family: "Barlow", "Helvetica Neue", Arial, sans-serif;
-  font-weight: 800;
-  font-size: 1.05rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--amber);
-  padding: 2px 6px 14px;
-}
-
-.boardTable th,
-.boardTable td {
-  padding: 11px 10px;
-  text-align: left;
-  vertical-align: middle;
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
-}
-
-.boardTable thead th {
-  border-top: none;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--amber);
-  padding-bottom: 8px;
-}
-
-.boardTable tbody tr:hover {
-  background: rgba(255, 176, 0, 0.09);
-}
-
-.lineChip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 42px;
-  min-height: 30px;
-  padding: 3px 8px;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 0.95rem;
-}
-
-.destinationCell {
-  font-family: "Barlow", "Helvetica Neue", Arial, sans-serif;
-  font-size: clamp(1.05rem, 2.6vw, 1.35rem);
-  font-weight: 700;
-}
-
-.destinationCell a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  text-decoration: none;
-  color: #ffffff;
-}
-
-.destinationCell a:hover {
-  color: var(--amber);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.destinationCell a:focus-visible {
-  outline-color: var(--amber);
-}
-
-.destinationCode {
-  display: block;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  color: #b9c6d4;
-}
-
-.tabular {
-  font-variant-numeric: tabular-nums;
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-
-.boardConnections {
-  color: var(--amber);
-  font-size: 0.92rem;
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-/* ---------- Network diagram ---------- */
-
-.networkFigure {
-  margin: clamp(20px, 3.5vw, 34px) 0 0;
-  background: #ffffff;
-  border: 2px solid var(--ink);
-  padding: clamp(12px, 2.5vw, 24px);
-}
-
-.networkSvg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.networkLabel {
-  font-family: "Barlow", "Helvetica Neue", Arial, sans-serif;
-  font-size: 17px;
-  font-weight: 700;
-  fill: var(--ink);
-}
-
-.networkTerminus {
-  font-family: "Barlow", "Helvetica Neue", Arial, sans-serif;
-  font-size: 18px;
-  font-weight: 800;
-  fill: var(--ink);
-}
-
-.networkFigure figcaption {
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(11, 31, 53, 0.3);
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--ink-soft);
-}
-
-/* ---------- Line guides ---------- */
-
-.lineGuide {
-  border: 2px solid var(--ink);
-  background: #ffffff;
-  margin-bottom: clamp(20px, 3.5vw, 34px);
-  scroll-margin-top: 18px;
-}
-
-.lineGuide:last-child {
-  margin-bottom: 0;
-}
-
-.lineBand {
-  background: var(--line);
-  color: #ffffff;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 18px;
-  padding: 14px clamp(16px, 3vw, 26px);
-}
-
-.lineBandCode {
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-weight: 700;
-  font-size: 1.05rem;
-  background: #ffffff;
-  color: var(--ink);
-  padding: 4px 10px;
-}
-
-.lineBandTitle {
-  margin: 0;
-  font-size: clamp(1.55rem, 4vw, 2.3rem);
-  font-weight: 800;
-  line-height: 1.05;
-}
-
-.lineBandMeta {
-  margin-left: auto;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.84rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.lineBody {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(230px, 1fr);
-  gap: clamp(20px, 4vw, 42px);
-  padding: clamp(18px, 3vw, 30px);
-}
-
-.lineText p {
-  margin: 0 0 14px;
-  font-size: 1.07rem;
-  line-height: 1.62;
-  color: var(--ink-soft);
-  max-width: 62ch;
-}
-
-.lineConnections {
-  margin-top: 20px;
-  border-top: 3px solid var(--line);
-  padding-top: 12px;
-}
-
-.lineConnectionsLabel {
-  display: block;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-
-.lineConnections ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.lineConnections a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 46px;
-  padding: 8px 16px;
-  background: var(--ink);
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 1.02rem;
-  text-decoration: none;
-}
-
-.lineConnections a:hover {
-  background: var(--line);
-}
-
-.posterFigure {
-  margin: 0;
-  align-self: start;
-  border: 2px solid var(--ink);
-  background: var(--enamel-dim);
-}
-
-.posterFigure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-}
-
-.motifSvg {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  background:
-    linear-gradient(rgba(11, 31, 53, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(11, 31, 53, 0.07) 1px, transparent 1px),
-    #ffffff;
-  background-size: 26px 26px;
-}
-
-.motifLetter {
-  font-family: "Barlow", "Helvetica Neue", Arial, sans-serif;
-  font-size: 34px;
-  font-weight: 800;
-}
-
-.posterFigure figcaption {
-  background: var(--line);
-  color: #ffffff;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.8rem;
-  font-weight: 600;
-  line-height: 1.45;
-  padding: 9px 12px;
-}
-
-/* Route diagram: stops on the coloured line, wrapping to further rows */
-.routeDiagram {
-  border-top: 1px solid rgba(11, 31, 53, 0.3);
-  padding: 16px clamp(16px, 3vw, 30px) 20px;
-  background: var(--enamel);
-}
-
-.routeLabel {
-  margin: 0 0 14px;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.stopList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
-  row-gap: 18px;
-}
-
-.stop,
-.stopFirst,
-.stopLast {
-  position: relative;
-  text-align: center;
-  padding: 30px 6px 0;
-}
-
-.stop::before,
-.stopFirst::before,
-.stopLast::before {
-  content: "";
-  position: absolute;
-  top: 9px;
-  left: 0;
-  right: 0;
-  height: 7px;
-  background: var(--line);
-}
-
-.stopFirst::before {
-  left: 50%;
-}
-
-.stopLast::before {
-  right: 50%;
-}
-
-.stopDot {
-  position: absolute;
-  top: 2px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 21px;
-  height: 21px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 5px solid var(--line);
-  z-index: 1;
-}
-
-.stopFirst .stopDot,
-.stopLast .stopDot {
-  width: 25px;
-  height: 25px;
-  top: 0;
-  border-color: var(--ink);
-  box-shadow: inset 0 0 0 3px var(--line);
-}
-
-.stopName {
-  display: block;
-  font-weight: 700;
-  font-size: 0.98rem;
-  line-height: 1.25;
-  overflow-wrap: break-word;
-}
-
-.stopNumber {
-  display: block;
-  margin-top: 3px;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.74rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-soft);
-}
-
-/* ---------- Information notices ---------- */
-
-.noticeGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 3vw, 26px);
-}
-
-.infoNotice,
-.educationPanel {
-  background: #ffffff;
-  border: 2px solid var(--ink);
-  border-top: 10px solid #0057a8;
-  padding: clamp(18px, 3vw, 28px);
-}
-
-.educationPanel {
-  border-top-color: var(--signal);
-  background: var(--ink);
-  color: #ffffff;
-}
-
-.infoNotice h3,
-.educationPanel h3 {
-  margin: 0 0 16px;
-  font-size: 1.25rem;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  line-height: 1.25;
-}
-
-.infoNotice p {
-  margin: 0 0 14px;
-  font-size: 1.04rem;
-  line-height: 1.62;
-  color: var(--ink-soft);
-}
-
-.infoNotice p:last-child {
-  margin-bottom: 0;
-}
-
-.educationSchool {
-  margin: 0 0 6px;
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
-  font-weight: 800;
-  line-height: 1.15;
-}
-
-.educationPanel p {
-  margin: 0 0 12px;
-  font-size: 1.08rem;
-  line-height: 1.5;
-}
-
-.educationNote {
-  color: var(--signal);
-  font-weight: 600;
-}
-
-/* ---------- Station index ---------- */
-
-.indexPanel {
-  background: #ffffff;
-  border: 2px solid var(--ink);
-  padding: clamp(8px, 2vw, 18px) clamp(12px, 2.5vw, 24px);
-}
-
-.indexTable {
-  width: 100%;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-}
-
-.indexCaption {
-  text-align: left;
-  font-weight: 800;
-  font-size: 1rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 8px 6px 12px;
-}
-
-.indexTable th,
-.indexTable td {
-  padding: 7px 8px;
-  text-align: left;
-  vertical-align: middle;
-  border-top: 1px solid rgba(11, 31, 53, 0.24);
-}
-
-.indexTable thead th {
-  border-top: none;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  padding-bottom: 6px;
-}
-
-.indexTable tbody th {
-  font-size: 1.04rem;
-  font-weight: 700;
-}
-
-.indexTable tbody tr:hover {
-  background: var(--enamel-dim);
-}
-
-.indexCode {
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--ink-soft);
-  width: 64px;
-}
-
-.servingChips {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.servingChip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 36px;
-  min-height: 26px;
-  padding: 2px 7px;
-  color: #ffffff;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-
-.indexOnly {
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--ink-soft);
-}
-
-/* ---------- Service notices ---------- */
-
-.noticeBoards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 3vw, 26px);
-}
-
-.serviceNotice {
-  background: var(--signal);
-  border: 2px solid var(--ink);
-  box-shadow: 6px 6px 0 rgba(11, 31, 53, 0.85);
-  padding: clamp(18px, 3vw, 28px);
-  position: relative;
-}
-
-.serviceNotice::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 12px;
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--ink) 0 14px,
-    var(--signal) 14px 28px
-  );
-}
-
-.serviceNoticeLabel {
-  margin: 10px 0 12px;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.serviceNotice h3 {
-  margin: 0;
-  font-size: clamp(1.25rem, 2.8vw, 1.65rem);
-  font-weight: 800;
-  line-height: 1.3;
-}
-
-.serviceNotice a {
-  display: inline-block;
-  min-height: 44px;
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 5px;
-}
-
-.serviceNotice a:hover {
-  background: var(--ink);
-  color: var(--signal);
-}
-
-/* ---------- Way out ---------- */
-
-.wayOut {
-  background: var(--ink);
-  color: #ffffff;
-  border: 2px solid var(--ink);
-  box-shadow: 9px 9px 0 rgba(11, 31, 53, 0.45);
-  overflow: hidden;
-  padding-bottom: 0;
-}
-
-.wayOutLabel {
-  margin: 0;
-  padding: clamp(22px, 4vw, 36px) clamp(20px, 5vw, 56px) 0;
-  font-size: clamp(1.6rem, 4vw, 2.4rem);
-  font-weight: 800;
-  color: var(--signal);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-.wayOutName {
-  margin: 8px 0 0;
-  padding: 0 clamp(20px, 5vw, 56px);
-  font-size: clamp(1.5rem, 4.4vw, 2.6rem);
-  font-weight: 800;
-  line-height: 1.12;
-}
-
-.wayOutMeta {
-  margin: 12px 0 0;
-  padding: 0 clamp(20px, 5vw, 56px);
-  max-width: 62ch;
-  font-size: 1rem;
-  line-height: 1.55;
-  color: #d7e2ee;
-}
-
-.wayOutLinks {
-  list-style: none;
-  margin: 20px 0 26px;
-  padding: 0 clamp(20px, 5vw, 56px);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.wayOutLinks a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 46px;
-  padding: 8px 16px;
-  border: 2px solid #ffffff;
-  color: #ffffff;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.wayOutLinks a:hover {
-  background: var(--signal);
-  border-color: var(--signal);
-  color: var(--ink);
-}
-
-.wayOutLinks a:focus-visible {
-  outline-color: var(--signal);
-}
-
-/* ---------- Responsive ---------- */
-
-@media (max-width: 900px) {
-  .infoPanel,
-  .lineBody {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .posterFigure {
-    max-width: 520px;
-  }
-
-  .noticeGrid,
-  .noticeBoards {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .page {
-    padding-bottom: 150px;
-  }
-
-  .boardTable th,
-  .boardTable td {
-    padding: 9px 5px;
-  }
-
-  .boardTable thead th {
-    font-size: 0.66rem;
-    letter-spacing: 0.08em;
-  }
-
-  /* Platform numbers repeat in every line-guide band, so the column
-     drops on narrow screens instead of forcing the board to overflow. */
-  .boardTable th:nth-child(3),
-  .boardTable td:nth-child(3) {
-    display: none;
-  }
-
-  .lineChip {
-    min-width: 36px;
-    padding: 3px 5px;
-    font-size: 0.86rem;
-  }
-
-  .destinationCell {
-    font-size: 1.02rem;
-  }
-
-  .boardConnections {
-    font-size: 0.8rem;
-  }
-
-  .tabular {
-    font-size: 0.95rem;
-  }
-
-  .networkLabel {
-    font-size: 21px;
-  }
-
-  .networkTerminus {
-    font-size: 22px;
-  }
-
-  .qualityList {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .lineBandMeta {
-    margin-left: 0;
-    width: 100%;
-  }
-
-  .stopList {
-    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
-  }
-
-  .indexCode {
-    width: 48px;
-  }
-}
-
-@media (max-width: 380px) {
-  .stationName {
-    font-size: 2.35rem;
-  }
-
-  .signBody {
-    border-left-width: 9px;
-  }
-
-  .board {
-    padding: 8px 6px;
-  }
-
-  .boardTable th,
-  .boardTable td {
-    padding: 8px 3px;
-  }
-
-  .destinationCode {
-    letter-spacing: 0.1em;
-  }
-
-  .indexTable th,
-  .indexTable td {
-    padding: 7px 4px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .arrow {
-    transition: none;
-  }
+  .page * { transition: none !important; }
+}
 
-  a:hover .arrow {
-    transform: none;
-  }
+/* Responsive recomposition */
+@media (max-width: 62rem) {
+  .coverGrid { grid-template-columns: minmax(0, 1fr); }
+  .validity { max-width: 26rem; }
+  .service { grid-template-columns: 4.25rem minmax(0, 1fr); }
+  .calls { grid-column: 2; max-width: 26rem; }
+  .qualityList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .indexList { columns: 2; }
+}
+@media (max-width: 44rem) {
+  .sheet { padding-left: clamp(1.1rem, 5vw, 1.5rem); }
+  .sheet::before { display: none; }
+  .coverTopMid { display: none; }
+  .frontMatter, .sectionHead, .clauses { grid-template-columns: minmax(0, 1fr); }
+  .service { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+  .serviceNumber { font-size: 2.6rem; }
+  .calls { grid-column: auto; }
+  .qualityList { grid-template-columns: minmax(0, 1fr); }
+  .indexList { columns: 1; }
+  .notice { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+  .redBand p { font-size: 1.25rem; }
 }

@@ -10,6 +10,25 @@ import {
 import { FavoritesFooter, StylePager } from "./StylePager";
 import styles from "../../styles/Style25.module.css";
 
+/* Style 25, Fragmented photography, Path A.
+   Layout A, title top left, white ink on a deep cyan sky.
+   One solid subject alone: a red barn with white trim and one dark
+   cypress beside it, on a green rise under a clear sky, low horizon.
+   The sky and the field stay whole. Only the subject is cut, into
+   27 upright rectangles of mixed sizes, most shifted or enlarged so
+   the inside re-crops at nearly every seam, about half the sides
+   opening a narrow gap of sky, the rest butting. Past the outline a
+   fringe of 28 smaller pieces, panes of darker sky and thin slivers
+   thins sideways, fuller on the left, gathered round two heights.
+   Nothing is turned, tilted, shadowed, framed or grained. The type
+   sits apart in the left third and nothing in the picture crosses
+   it: a two-word didone title in capitals, small tracked geometric
+   capitals under it, a short rule, the picture's own nouns, a
+   catalogue column at the top right and two foot lines on the grass.
+   The page below is the same daylight sheet continued: each product
+   picture is cut the same way, the about texts sit on the field,
+   and the stack and writing are catalogue lines. */
+
 const contactLinks = [
   ["GitHub", ABOUT.LINKS.GITHUB],
   ["LinkedIn", ABOUT.LINKS.LINKEDIN],
@@ -37,6 +56,21 @@ function prettyTechName(name: string) {
     androidstudio: "Android Studio",
     mui: "MUI",
     tonejs: "Tone.js",
+    airtable: "Airtable",
+    figma: "Figma",
+    github: "GitHub",
+    yarn: "Yarn",
+    npm: "npm",
+    react: "React",
+    typescript: "TypeScript",
+    javascript: "JavaScript",
+    express: "Express",
+    python: "Python",
+    playwright: "Playwright",
+    bootstrap: "Bootstrap",
+    docker: "Docker",
+    git: "Git",
+    netlify: "Netlify",
   };
   return names[name] || name.replace(/^\w/, (letter) => letter.toUpperCase());
 }
@@ -45,231 +79,284 @@ function pad(n: number) {
   return String(n).padStart(2, "0");
 }
 
-const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+function paragraphs(text: string) {
+  return text
+    .split(/\n\s*\n/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
 
-/*
-  One daylight scene, drawn once, then re-shown through upright
-  rectangular clips. Core slices stay near-aligned so the lighthouse
-  reads whole; slices thin, separate, shift, and enlarge toward the
-  outline until only slivers and glass panes remain in the sky.
-*/
-type Slice = { x: number; w: number; dx: number; dy: number; s: number; pane?: boolean };
-
-const SLICES: Slice[] = (() => {
-  const out: Slice[] = [];
-  const coreDy = [6, -4, 3, -7, 5, 0, -5, 7, -3, 4, -6];
-  for (let i = -5; i <= 5; i += 1) {
-    out.push({
-      x: 760 + i * 38 - 17,
-      w: 34,
-      dx: i % 2 === 0 ? 2 : -3,
-      dy: coreDy[i + 5],
-      s: i % 3 === 0 ? 1.035 : 1,
-    });
-  }
-  // Mid slices: narrower, wider gaps, larger shifts, enlarged crop.
-  out.push(
-    { x: 512, w: 24, dx: -8, dy: 16, s: 1.07 },
-    { x: 984, w: 24, dx: 8, dy: -15, s: 1.07 },
-    { x: 474, w: 19, dx: -14, dy: -22, s: 1.11, pane: true },
-    { x: 1028, w: 19, dx: 14, dy: 21, s: 1.11, pane: true },
+/* The one drawn scene. Sky and field are painted whole behind the
+   pieces; this group is only the subject, so a piece shows the
+   subject's own crop and the gaps between pieces show untouched
+   sky. Sun from the front-left: lit faces left, deep shade right. */
+function BarnSubject() {
+  return (
+    <g id="s25-barn">
+      {/* cypress, the one companion */}
+      <path
+        d="M1332 272 C1306 360 1292 470 1296 600 C1298 700 1304 770 1310 818 L1358 818 C1364 730 1370 610 1366 490 C1362 390 1352 320 1332 272 Z"
+        fill="#2c4634"
+      />
+      <path
+        d="M1332 272 C1314 370 1304 500 1308 640 C1310 720 1314 780 1318 818 L1336 818 C1332 640 1330 440 1332 272 Z"
+        fill="#3c5c42"
+      />
+      <path
+        d="M1348 340 C1360 460 1362 620 1356 818 L1372 818 C1376 640 1368 460 1348 340 Z"
+        fill="#22382a"
+      />
+      {/* shadow thrown back to the right */}
+      <path d="M1180 818 L1420 818 L1330 862 L1080 862 Z" fill="#46603a" opacity="0.55" />
+      {/* stone foundation */}
+      <rect x="838" y="772" width="356" height="46" fill="#8b8d84" />
+      <path d="M838 772 h356 v14 H838 Z" fill="#767a70" />
+      {/* red boards, front face */}
+      <rect x="842" y="498" width="348" height="278" fill="#9c4636" />
+      <rect x="842" y="498" width="120" height="278" fill="#a84f3c" />
+      <rect x="1082" y="498" width="108" height="278" fill="#8a3d2f" />
+      <g stroke="#7e3529" strokeWidth="3" opacity="0.65">
+        <path d="M886 498 v278 M930 498 v278 M974 498 v278 M1018 498 v278 M1062 498 v278 M1106 498 v278 M1150 498 v278" />
+      </g>
+      {/* gambrel roof, dark, lit on the left slope */}
+      <path d="M806 506 L884 392 L1148 392 L1226 506 Z" fill="#3d4145" />
+      <path d="M806 506 L884 392 L968 392 L922 506 Z" fill="#4b5054" />
+      <path d="M1064 392 L1148 392 L1226 506 L1128 506 Z" fill="#31353a" />
+      <path d="M884 392 h264" stroke="#5a6066" strokeWidth="5" />
+      {/* white trim at the eaves and corners */}
+      <path d="M806 506 L884 392 L1148 392 L1226 506" fill="none" stroke="#f0ebdd" strokeWidth="10" />
+      <rect x="842" y="498" width="14" height="278" fill="#f0ebdd" />
+      <rect x="1176" y="498" width="14" height="278" fill="#e6dfcd" />
+      {/* loft door under the gable */}
+      <rect x="972" y="424" width="88" height="76" fill="#8a3d2f" stroke="#f0ebdd" strokeWidth="8" />
+      <path d="M976 428 L1056 496 M1056 428 L976 496" stroke="#f0ebdd" strokeWidth="7" />
+      {/* main doors, the warm dark at the centre */}
+      <rect x="934" y="596" width="164" height="180" fill="#7c3327" stroke="#f0ebdd" strokeWidth="10" />
+      <path d="M1016 596 v180" stroke="#f0ebdd" strokeWidth="8" />
+      <path d="M940 602 L1010 770 M1010 602 L940 770 M1022 602 L1092 770 M1092 602 L1022 770" stroke="#e9e2cf" strokeWidth="7" />
+      {/* windows, one lit warm */}
+      <rect x="872" y="556" width="46" height="62" fill="#e8c877" stroke="#f0ebdd" strokeWidth="7" />
+      <rect x="1114" y="556" width="46" height="62" fill="#24343c" stroke="#f0ebdd" strokeWidth="7" />
+      <path d="M895 556 v62 M872 587 h46 M1137 556 v62 M1114 587 h46" stroke="#f0ebdd" strokeWidth="4" />
+    </g>
   );
-  // Slivers thinning sideways into untouched sky.
-  out.push(
-    { x: 438, w: 12, dx: -22, dy: 34, s: 1.16, pane: true },
-    { x: 1072, w: 12, dx: 22, dy: -33, s: 1.16, pane: true },
-    { x: 410, w: 7, dx: -30, dy: -44, s: 1.22, pane: true },
-    { x: 1104, w: 7, dx: 30, dy: 43, s: 1.22, pane: true },
-    { x: 388, w: 4, dx: -38, dy: 58, s: 1.3, pane: true },
-    { x: 1128, w: 4, dx: 38, dy: -57, s: 1.3, pane: true },
-  );
-  return out;
-})();
+}
 
-/* Detached cloud pieces and glass panes beyond the outline. */
-const PANES = [
-  { x: 300, y: 210, w: 52, h: 120, dy: -30 },
-  { x: 1168, y: 300, w: 40, h: 150, dy: 26 },
-  { x: 244, y: 420, w: 30, h: 86, dy: 40 },
-  { x: 1236, y: 520, w: 24, h: 96, dy: -38 },
+/* Core pieces over the subject: x, y, w, h, crop shift dx, dy, and
+   enlargement. Mixed sizes, no columns or rows, seams crossing the
+   boards and the roof rather than following eaves or sills. Four
+   stay in register; the rest shift 6 to 16 or enlarge. */
+type Piece = [number, number, number, number, number, number, number];
+
+const CORE: Piece[] = [
+  [1248, 272, 72, 118, -9, 7, 1],
+  [1316, 252, 58, 132, 0, 0, 1],
+  [1370, 318, 44, 104, 11, -8, 1.18],
+  [812, 372, 96, 128, 8, -11, 1],
+  [904, 388, 118, 134, -13, 6, 1.22],
+  [1018, 372, 86, 122, 10, 12, 1],
+  [1100, 388, 132, 130, 0, 0, 1],
+  [1228, 388, 74, 116, -8, -13, 1.3],
+  [1298, 398, 88, 126, 12, 9, 1],
+  [788, 518, 84, 112, -11, 8, 1.16],
+  [868, 484, 126, 118, 7, -9, 1],
+  [990, 518, 92, 106, -14, 11, 1.26],
+  [1078, 482, 118, 114, 9, -7, 1],
+  [1192, 516, 96, 104, 0, 0, 1],
+  [1284, 490, 102, 116, -12, 13, 1.2],
+  [826, 592, 110, 124, 13, -10, 1],
+  [932, 618, 88, 130, -8, 12, 1.32],
+  [1016, 602, 136, 118, 11, 8, 1],
+  [1148, 616, 94, 126, -13, -11, 1.18],
+  [1238, 598, 70, 116, 8, 14, 1],
+  [1304, 610, 82, 128, 0, 0, 1],
+  [796, 732, 92, 108, -10, -8, 1.24],
+  [884, 700, 122, 114, 12, 10, 1],
+  [1002, 742, 84, 102, -7, -13, 1.34],
+  [1082, 712, 128, 110, 14, 7, 1],
+  [1206, 746, 88, 100, -9, 11, 1.16],
+  [1290, 706, 96, 112, 10, -9, 1],
 ];
 
-function FragmentedLighthouse() {
+/* Fringe past the outline, mostly left and right, one flank fuller,
+   gathered round the roof height and the door height, fewer and
+   smaller with distance. Each carries a crop of the subject's edge,
+   never the loft door or the main doors whole. */
+const FRINGE: Piece[] = [
+  [706, 408, 62, 96, 150, -12, 1],
+  [728, 540, 44, 118, 132, 14, 1.15],
+  [692, 648, 56, 84, 168, -18, 1],
+  [742, 330, 30, 72, 118, 10, 1.25],
+  [646, 470, 38, 64, 206, 22, 1],
+  [662, 596, 26, 92, 190, -26, 1.2],
+  [716, 756, 48, 44, 140, -8, 1],
+  [602, 396, 24, 52, 252, 30, 1.3],
+  [612, 682, 30, 40, 238, -34, 1],
+  [566, 540, 16, 66, 288, 18, 1.4],
+  [576, 318, 18, 34, 276, 44, 1],
+  [526, 624, 12, 30, 330, -48, 1.5],
+  [540, 452, 10, 44, 318, 52, 1],
+  [496, 560, 8, 22, 362, -60, 1.5],
+  [1426, 452, 54, 104, -128, 12, 1],
+  [1418, 600, 40, 88, -112, -16, 1.18],
+  [1448, 336, 32, 68, -150, -10, 1],
+  [1436, 724, 44, 52, -136, 8, 1.22],
+  [1502, 516, 28, 60, -196, 24, 1],
+  [1492, 392, 20, 44, -184, -28, 1.3],
+  [1512, 656, 22, 38, -208, -20, 1],
+  [1546, 470, 14, 48, -244, 36, 1.4],
+  [1552, 596, 12, 30, -252, -42, 1],
+  [1580, 540, 8, 24, -282, 54, 1.5],
+  [760, 262, 20, 40, 96, 58, 1.2],
+  [1396, 246, 24, 46, -84, 64, 1],
+  [684, 806, 36, 26, 176, -22, 1.1],
+  [1458, 800, 30, 24, -158, -18, 1],
+];
+
+/* Panes of sky from higher up: darker than the sky beside them,
+   edged with a light hairline on two or three sides, never bare
+   and never lighter than the sky. */
+const PANES: Array<[number, number, number, number]> = [
+  [640, 288, 74, 52],
+  [1468, 268, 58, 86],
+  [700, 470, 40, 62],
+  [1476, 706, 66, 44],
+];
+
+/* Slivers: thin slices of the subject, half paled to a light line
+   that still carries it, half dark with a light lip. */
+const SLIVERS: Array<[number, number, number, number, number, boolean]> = [
+  [652, 360, 5, 128, 214, true],
+  [1462, 420, 6, 112, -164, false],
+  [596, 500, 4, 92, 268, false],
+  [1528, 560, 5, 84, -228, true],
+  [560, 660, 3, 64, 304, true],
+  [1564, 380, 4, 58, -266, false],
+  [738, 640, 7, 96, 122, false],
+  [1408, 540, 5, 104, -104, true],
+];
+
+function PieceGroup({ pieces, prefix }: { pieces: Piece[]; prefix: string }) {
+  return (
+    <>
+      {pieces.map(([x, y, w, h, dx, dy, s], i) => (
+        <g key={`${prefix}${i}`}>
+          <clipPath id={`s25-${prefix}-${i}`}>
+            <rect x={x} y={y} width={w} height={h} />
+          </clipPath>
+          <g clipPath={`url(#s25-${prefix}-${i})`}>
+            <use
+              href="#s25-barn"
+              transform={`translate(${dx} ${dy}) translate(${x + w / 2} ${y + h / 2}) scale(${s}) translate(${-(x + w / 2)} ${-(y + h / 2)})`}
+            />
+          </g>
+          {/* a light lip on one side of some pieces, where the cut
+              catches the sun; never a rim round the whole piece */}
+          {i % 3 === 0 ? (
+            <path d={`M${x} ${y} h${w}`} stroke="#f7fbfa" strokeOpacity="0.5" strokeWidth="1.5" />
+          ) : null}
+          {i % 4 === 1 ? (
+            <path d={`M${x} ${y} v${h}`} stroke="#f7fbfa" strokeOpacity="0.4" strokeWidth="1.5" />
+          ) : null}
+        </g>
+      ))}
+    </>
+  );
+}
+
+function HeroPicture() {
   return (
     <svg
       className={styles.heroArt}
-      viewBox="0 0 1320 920"
+      viewBox="0 0 1600 1020"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true">
       <defs>
-        <clipPath id="s25-tower">
-          <path d="M716 330 L804 330 L828 742 L692 742 Z" />
-        </clipPath>
-        {SLICES.map((slice, i) => (
-          <clipPath key={`c${i}`} id={`s25-slice-${i}`}>
-            <rect x={slice.x} y={70} width={slice.w} height={780} />
-          </clipPath>
-        ))}
-        {PANES.map((pane, i) => (
-          <clipPath key={`p${i}`} id={`s25-pane-${i}`}>
-            <rect x={pane.x} y={pane.y} width={pane.w} height={pane.h} />
-          </clipPath>
-        ))}
-
-        {/* The single drawn scene every slice samples from. */}
-        <g id="s25-scene">
-          {/* clouds */}
-          <g fill="#f4f1e8">
-            <ellipse cx="470" cy="240" rx="150" ry="42" />
-            <ellipse cx="560" cy="214" rx="96" ry="38" />
-            <ellipse cx="1050" cy="180" rx="170" ry="46" />
-            <ellipse cx="1150" cy="152" rx="100" ry="36" />
-            <ellipse cx="980" cy="430" rx="110" ry="30" opacity="0.85" />
-            <ellipse cx="520" cy="500" rx="92" ry="26" opacity="0.8" />
-          </g>
-          {/* birds */}
-          <g stroke="#17323a" strokeWidth="4" fill="none" strokeLinecap="round">
-            <path d="M588 150 q14 -12 28 0 q14 -12 28 0" />
-            <path d="M920 110 q11 -10 22 0 q11 -10 22 0" />
-            <path d="M660 96 q9 -8 18 0 q9 -8 18 0" />
-          </g>
-          {/* sea */}
-          <rect x="240" y="756" width="1040" height="164" fill="#5d8b96" />
-          <g stroke="#cfe3e6" strokeWidth="5" strokeLinecap="round" opacity="0.75">
-            <path d="M330 800 h120 M540 832 h150 M880 806 h130 M1020 848 h110 M420 872 h140" />
-          </g>
-          {/* rock */}
-          <path
-            d="M596 812 L660 742 L724 716 L806 720 L872 756 L928 812 L884 846 L646 846 Z"
-            fill="#7d8577"
-          />
-          <path d="M660 742 L724 716 L760 770 L700 812 L646 846 L596 812 Z" fill="#68725f" />
-          <path d="M806 720 L872 756 L928 812 L884 846 L812 800 Z" fill="#8f9784" />
-          {/* tower with muted terracotta bands */}
-          <path d="M716 330 L804 330 L828 742 L692 742 Z" fill="#f2ede2" />
-          <g clipPath="url(#s25-tower)">
-            <rect x="680" y="396" width="170" height="62" fill="#b45a48" />
-            <rect x="680" y="522" width="170" height="66" fill="#b45a48" />
-            <rect x="680" y="652" width="170" height="64" fill="#b45a48" />
-            <rect x="716" y="330" width="26" height="412" fill="#e3dac8" />
-            <rect x="788" y="330" width="22" height="412" fill="#d8cdb4" />
-          </g>
-          {/* windows and door */}
-          <g fill="#17323a">
-            <rect x="748" y="356" width="24" height="34" rx="11" />
-            <rect x="748" y="482" width="24" height="34" rx="11" />
-            <rect x="748" y="610" width="24" height="34" rx="11" />
-            <path d="M742 742 v-52 a18 18 0 0 1 36 0 v52 Z" />
-          </g>
-          {/* gallery, lamp room, roof */}
-          <rect x="700" y="306" width="120" height="16" fill="#3c4a4e" />
-          <g stroke="#3c4a4e" strokeWidth="5">
-            <path d="M708 306 v-26 M736 306 v-26 M764 306 v-26 M792 306 v-26 M812 306 v-26" />
-          </g>
-          <rect x="726" y="232" width="68" height="52" fill="#bcd9de" stroke="#3c4a4e" strokeWidth="6" />
-          <path d="M726 284 L760 232 L794 284" stroke="#eef6f4" strokeWidth="7" fill="none" />
-          <circle cx="760" cy="258" r="13" fill="#e8c877" />
-          <path d="M714 232 L760 176 L806 232 Z" fill="#46565c" />
-          <rect x="754" y="148" width="12" height="30" fill="#3c4a4e" />
-          <circle cx="760" cy="142" r="9" fill="#b45a48" />
-          {/* small keeper cottage at the base */}
-          <g>
-            <rect x="836" y="676" width="104" height="66" fill="#efe8da" />
-            <path d="M826 678 L888 634 L950 678 Z" fill="#8a4f42" />
-            <rect x="858" y="696" width="22" height="28" fill="#17323a" />
-            <rect x="900" y="696" width="22" height="28" fill="#17323a" />
-          </g>
-        </g>
+        <linearGradient id="s25-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#2a617c" />
+          <stop offset="0.5" stopColor="#38748f" />
+          <stop offset="0.68" stopColor="#7fb0c0" />
+          <stop offset="0.86" stopColor="#c2dcd8" />
+          <stop offset="1" stopColor="#cfe0dc" />
+        </linearGradient>
+        <linearGradient id="s25-field" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#7d9a58" />
+          <stop offset="0.45" stopColor="#64824a" />
+          <stop offset="1" stopColor="#47643a" />
+        </linearGradient>
+        <filter id="s25-soft" x="-2%" y="-2%" width="104%" height="104%">
+          <feGaussianBlur stdDeviation="0.55" />
+        </filter>
+        <filter id="s25-noise">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="25" />
+          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0" />
+        </filter>
+        <BarnSubject />
       </defs>
 
-      {SLICES.map((slice, i) => (
-        <g key={`s${i}`}>
-          <g clipPath={`url(#s25-slice-${i})`}>
-            <use
-              href="#s25-scene"
-              transform={`translate(${slice.dx} ${slice.dy}) translate(760 520) scale(${slice.s}) translate(-760 -520)`}
-            />
-            {slice.pane ? (
-              <rect x={slice.x} y={70} width={slice.w} height={780} fill="#ffffff" opacity="0.16" />
-            ) : null}
-          </g>
-          <rect
-            x={slice.x}
-            y={70}
-            width={slice.w}
-            height={780}
-            fill="none"
-            stroke="#17323a"
-            strokeOpacity="0.28"
-            strokeWidth="1.5"
-          />
-        </g>
-      ))}
+      {/* the untouched sky and field */}
+      <rect width="1600" height="818" fill="url(#s25-sky)" />
+      <rect y="818" width="1600" height="202" fill="url(#s25-field)" />
+      <g fill="#87a55e" opacity="0.5">
+        <path d="M0 858 L1600 842 L1600 872 L0 892 Z" />
+        <path d="M0 936 L1600 916 L1600 950 L0 976 Z" />
+      </g>
+      <rect width="1600" height="1020" filter="url(#s25-noise)" opacity="0.5" />
 
-      {PANES.map((pane, i) => (
-        <g key={`pane${i}`}>
-          <g clipPath={`url(#s25-pane-${i})`}>
-            <rect x={pane.x} y={pane.y} width={pane.w} height={pane.h} fill="#dceef0" opacity="0.55" />
-            <use href="#s25-scene" transform={`translate(0 ${pane.dy})`} opacity="0.9" />
-            <path
-              d={`M${pane.x} ${pane.y + pane.h} L${pane.x + pane.w} ${pane.y}`}
-              stroke="#ffffff"
-              strokeWidth="6"
-              opacity="0.55"
-            />
-          </g>
-          <rect
-            x={pane.x}
-            y={pane.y}
-            width={pane.w}
-            height={pane.h}
-            fill="none"
-            stroke="#17323a"
-            strokeOpacity="0.3"
-            strokeWidth="1.5"
-          />
-        </g>
-      ))}
-    </svg>
-  );
-}
-
-/* Small fragment study for plates without a thumbnail. */
-function PlateStudy({ index }: { index: number }) {
-  const bands = ["#b45a48", "#5d8b96", "#8a7a52", "#68725f"];
-  const band = bands[index % bands.length];
-  const slices = [0, 1, 2, 3, 4, 5, 6];
-  return (
-    <svg viewBox="0 0 520 360" className={styles.studySvg} aria-hidden="true">
-      <rect width="520" height="360" fill="#a8cfda" />
-      {slices.map((i) => {
-        const w = i === 0 || i === 6 ? 16 : 44;
-        const x = 108 + i * 48 + (i > 3 ? 14 : 0);
-        const dy = [18, -8, 6, 0, -10, 8, -20][i];
-        return (
-          <g key={i}>
-            <clipPath id={`s25-study-${index}-${i}`}>
-              <rect x={x} y={30} width={w} height={300} />
+      <g filter="url(#s25-soft)">
+        <PieceGroup pieces={CORE} prefix="core" />
+        <PieceGroup pieces={FRINGE} prefix="fringe" />
+        {SLIVERS.map(([x, y, w, h, dx, pale], i) => (
+          <g key={`sliver${i}`}>
+            <clipPath id={`s25-sliver-${i}`}>
+              <rect x={x} y={y} width={w} height={h} />
             </clipPath>
-            <g clipPath={`url(#s25-study-${index}-${i})`}>
-              <g transform={`translate(0 ${dy})`}>
-                <ellipse cx="260" cy="86" rx="150" ry="30" fill="#f4f1e8" />
-                <path d="M232 120 L288 120 L300 306 L220 306 Z" fill="#f2ede2" />
-                <rect x="214" y="166" width="92" height="34" fill={band} />
-                <rect x="214" y="238" width="92" height="36" fill={band} />
-                <path d="M226 120 L260 78 L294 120 Z" fill="#46565c" />
-                <rect x="120" y="306" width="280" height="54" fill="#5d8b96" />
-              </g>
+            <g clipPath={`url(#s25-sliver-${i})`}>
+              <use href="#s25-barn" transform={`translate(${dx} 0)`} />
+              {pale ? (
+                <rect x={x} y={y} width={w} height={h} fill="#eef4f0" opacity="0.42" />
+              ) : (
+                <rect x={x} y={y} width="1.5" height={h} fill="#f7fbfa" opacity="0.65" />
+              )}
             </g>
-            <rect x={x} y={30} width={w} height={300} fill="none" stroke="#17323a" strokeOpacity="0.28" />
           </g>
-        );
-      })}
+        ))}
+        {PANES.map(([x, y, w, h], i) => (
+          <g key={`pane${i}`}>
+            <rect x={x} y={y} width={w} height={h} fill="#4d87a0" opacity="0.5" />
+            <path
+              d={`M${x} ${y} h${w} M${x + w} ${y} v${h}`}
+              stroke="#f7fbfa"
+              strokeOpacity="0.55"
+              strokeWidth="1.5"
+            />
+          </g>
+        ))}
+      </g>
     </svg>
   );
 }
 
-function PlateFigure({
+/* A product picture cut the same way: the thumbnail itself in
+   irregular upright pieces over untouched sky, a few pieces past
+   the outline, gaps where the sky shows through. */
+const THUMB_PIECES: Array<[number, number, number, number, number, number]> = [
+  // x, y, w, h in percent of the picture, then crop shift in px
+  [6, 8, 30, 42, 7, -6],
+  [37, 5, 24, 48, -9, 8],
+  [62, 10, 32, 38, 11, -10],
+  [9, 52, 26, 40, -8, 9],
+  [36, 55, 30, 37, 10, -7],
+  [67, 50, 27, 44, -12, 11],
+  [0, 30, 5, 34, 14, -14],
+  [95, 24, 5, 40, -14, 12],
+  [22, 0, 16, 6, 6, 10],
+  [74, 93, 18, 7, -7, -10],
+  [2, 78, 7, 16, 16, -8],
+  [92, 72, 8, 18, -16, 9],
+];
+
+function ProductPicture({
   product,
   index,
 }: {
@@ -280,37 +367,76 @@ function PlateFigure({
     "THUMBNAIL" in product.LINKS && product.LINKS.THUMBNAIL
       ? product.LINKS.THUMBNAIL
       : null;
+
   if (!thumb) {
+    /* No photograph supplied for this one: the barn again, cut
+       smaller, as a drawn substitute. */
     return (
-      <figure className={styles.plateFigure}>
-        <PlateStudy index={index} />
+      <figure className={styles.picture}>
+        <svg
+          className={styles.miniArt}
+          viewBox="430 180 1040 700"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true">
+          <rect x="430" y="180" width="1040" height="638" fill="#8fb8c4" />
+          <rect x="430" y="818" width="1040" height="62" fill="#64824a" />
+          <g>
+            {[...CORE, ...FRINGE.filter((_, i) => i % 3 === index % 3)].map(
+              ([x, y, w, h, dx, dy, s], i) => (
+                <g key={i}>
+                  <clipPath id={`s25-mini-${index}-${i}`}>
+                    <rect x={x} y={y} width={w} height={h} />
+                  </clipPath>
+                  <g clipPath={`url(#s25-mini-${index}-${i})`}>
+                    <use
+                      href="#s25-barn"
+                      transform={`translate(${dx} ${dy}) translate(${x + w / 2} ${y + h / 2}) scale(${s}) translate(${-(x + w / 2)} ${-(y + h / 2)})`}
+                    />
+                  </g>
+                </g>
+              ),
+            )}
+          </g>
+        </svg>
         <figcaption>
-          Fragment study for Plate {ROMAN[index]}. No photograph supplied.
+          {product.TITLE}. No photograph supplied, so the barn is cut
+          smaller in its place.
         </figcaption>
       </figure>
     );
   }
+
   return (
-    <figure className={styles.plateFigure}>
-      <div className={styles.fragmentedThumb}>
-        <img src={thumb} alt={`${product.TITLE} preview`} loading="lazy" />
-        {[0, 1, 2].map((i) => (
+    <figure className={styles.picture}>
+      <div className={styles.thumbField}>
+        {THUMB_PIECES.map(([x, y, w, h, dx, dy], i) => (
           <span
             key={i}
             aria-hidden="true"
-            className={styles.thumbStrip}
-            style={{
-              backgroundImage: `url(${thumb})`,
-              backgroundPosition: `${72 + i * 12}% center`,
-              transform: `translateY(${[-14, 10, -22][i]}px)`,
-              width: `${[26, 18, 10][i]}px`,
-            }}
-          />
+            className={styles.thumbPiece}
+            style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }}>
+            <img
+              src={thumb}
+              alt=""
+              loading="lazy"
+              style={{
+                width: `${(100 / w) * 100}%`,
+                height: `${(100 / h) * 100}%`,
+                left: `${(-x / w) * 100}%`,
+                top: `${(-y / h) * 100}%`,
+                transform: `translate(${dx}px, ${dy}px)`,
+              }}
+            />
+          </span>
         ))}
+        <img
+          className={styles.thumbWhole}
+          src={thumb}
+          alt={`${product.TITLE} preview, shown cut into upright pieces`}
+          loading="lazy"
+        />
       </div>
-      <figcaption>
-        {product.TITLE}, shown as a fragmented plate.
-      </figcaption>
+      <figcaption>{product.TITLE}, cut into upright pieces.</figcaption>
     </figure>
   );
 }
@@ -325,73 +451,126 @@ export default function Style25() {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:opsz,wdth,wght@6..144,62.5..100,300..600&family=Outfit:wght@400;500;600&display=swap"
           rel="stylesheet"
         />
       </Head>
 
       <main className={styles.page}>
         <header className={styles.hero}>
-          <FragmentedLighthouse />
-          <p className={styles.heroCaption}>
-            Plate 25. Lighthouse in daylight, cut into upright rectangles.
-          </p>
+          <HeroPicture />
 
           <div className={styles.label}>
-            <p className={styles.labelCaps}>
-              {LANDING.ROLE} · Fragmented photography
-            </p>
             <h1 className={styles.name} aria-label={LANDING.NAME}>
-              <span>Adele</span>
-              <span>Beitvashahi</span>
+              <span aria-hidden="true">Adele</span>
+              <span aria-hidden="true">Beitvashahi</span>
             </h1>
-            <p className={styles.intro}>
-              {LANDING.CONTENT} {LANDING.KEYWORDS.join(", ")}.
+            <p className={styles.subtitle}>
+              Software
+              <br />
+              Engineer
+              <br />
+              in daylight
             </p>
-            <nav className={styles.contacts} aria-label="Contact links">
-              {contactLinks.map(([label, href]) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith("http") ? "_blank" : undefined}
-                  rel="noreferrer">
-                  <span>{label}</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              ))}
-            </nav>
+            <span className={styles.rule} aria-hidden="true" />
+            <p className={styles.nouns} aria-hidden="true">
+              Roof
+              <br />
+              Boards
+              <br />
+              Trim
+              <br />
+              Grass
+            </p>
+          </div>
+
+          <div className={styles.catalogue} aria-hidden="true">
+            <p>
+              Daylight
+              <br />
+              study
+            </p>
+            <span className={styles.rule} />
+            <p>
+              One barn
+              <br />
+              held
+              <br />
+              together
+              <br />
+              by pieces
+            </p>
+          </div>
+
+          <div className={styles.footLines} aria-hidden="true">
+            <p>Boards / sky / grass</p>
+            <p>Red barn</p>
           </div>
         </header>
 
-        <section className={styles.wall} aria-labelledby="s25-plates">
-          <div className={styles.wallHead}>
-            <p className={styles.caps}>Gallery one · {PRODUCTS.length} plates</p>
-            <h2 id="s25-plates">The work, hung in fragments</h2>
-            <p>
-              Each plate is one subject cut into upright pieces. Read across
-              the gaps and the whole still stands.
+        <section className={styles.intro} aria-labelledby="s25-intro">
+          <div className={styles.introText}>
+            <p className={styles.caps}>The label, continued</p>
+            <h2 id="s25-intro">What the pieces hold</h2>
+            <p className={styles.introLead}>
+              {LANDING.CONTENT} {LANDING.KEYWORDS.slice(0, 5).join(", ")},
+              and the rest of the list below.
+            </p>
+            <p className={styles.keywords}>
+              {LANDING.KEYWORDS.map((keyword, i) => (
+                <span key={keyword}>
+                  {keyword}
+                  {i < LANDING.KEYWORDS.length - 1 ? (
+                    <span className={styles.slash} aria-hidden="true">
+                      {" / "}
+                    </span>
+                  ) : (
+                    "."
+                  )}
+                </span>
+              ))}
             </p>
           </div>
+          <nav className={styles.contacts} aria-label="Contact links">
+            <p className={styles.caps}>Correspondence</p>
+            {contactLinks.map(([label, href]) => (
+              <a
+                key={label}
+                href={href}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel="noreferrer">
+                <span>{label}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </nav>
+        </section>
 
-          <div className={styles.plates}>
+        <section className={styles.work} aria-labelledby="s25-work">
+          <div className={styles.sectionHead}>
+            <p className={styles.caps}>{PRODUCTS.length} subjects, each cut once</p>
+            <h2 id="s25-work">The work</h2>
+          </div>
+
+          <div className={styles.entries}>
             {PRODUCTS.map((product, index) => (
               <article
-                className={`${styles.plate} ${index % 2 ? styles.plateOffset : ""}`}
+                className={`${styles.entry} ${index % 3 === 1 ? styles.entryShift : ""} ${index % 3 === 2 ? styles.entryShiftFar : ""}`}
                 key={product.TITLE}>
-                <PlateFigure product={product} index={index} />
-                <div className={styles.plateLabel}>
+                <ProductPicture product={product} index={index} />
+                <div className={styles.entryText}>
                   <p className={styles.caps}>
-                    Plate {ROMAN[index]} · Accession 25.{pad(index + 1)}
+                    {pad(index + 1)} / {pad(PRODUCTS.length)}
                   </p>
                   <h3>{product.TITLE}</h3>
                   {product.CONTENT.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
-                  <p className={styles.materials}>
-                    <span>Materials</span>
-                    {product.STACK.map(prettyTechName).join(" · ")}
+                  <p className={styles.stackLine}>
+                    <span className={styles.caps}>Made of</span>
+                    {product.STACK.map(prettyTechName).join(" / ")}
                   </p>
-                  <div className={styles.plateLinks}>
+                  <div className={styles.entryLinks}>
                     {product.LINKS.LINK ? (
                       <a href={product.LINKS.LINK} target="_blank" rel="noreferrer">
                         View live ↗
@@ -414,80 +593,77 @@ export default function Style25() {
           </div>
         </section>
 
-        <section className={styles.wallText} aria-labelledby="s25-about">
-          <p className={styles.caps}>Gallery two · Wall text</p>
-          <h2 id="s25-about">About the maker</h2>
-          <div className={styles.wallColumns}>
+        <section className={styles.about} aria-labelledby="s25-about">
+          <p className={styles.caps}>On the field</p>
+          <h2 id="s25-about">About</h2>
+          <div className={styles.aboutColumns}>
             {[ABOUT.CONTENT1, ABOUT.CONTENT2, ABOUT.CONTENT3].map((passage, i) => (
-              <div className={styles.wallColumn} key={i}>
-                <p className={styles.caps}>Text {ROMAN[i]}</p>
-                {passage
-                  .split(/\n\s*\n/)
-                  .map((paragraph) => paragraph.trim())
-                  .filter(Boolean)
-                  .map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
+              <div
+                className={`${styles.aboutColumn} ${i === 1 ? styles.aboutDrop : ""} ${i === 2 ? styles.aboutDropFar : ""}`}
+                key={i}>
+                {paragraphs(passage).map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </div>
             ))}
           </div>
-          <p className={styles.catalogueNote}>{LANDING.EXTRAS}</p>
-          <aside className={styles.education} aria-label="Education">
-            <p className={styles.caps}>Education</p>
+          <p className={styles.extras}>{LANDING.EXTRAS}</p>
+          <p className={styles.education}>
+            <span className={styles.caps}>Education</span>
             <strong>{EDUCATION.TITLE}</strong>
-            <p>{EDUCATION.DEGREE}</p>
-          </aside>
+            <span>{EDUCATION.DEGREE}</span>
+          </p>
         </section>
 
-        <section className={styles.accession} aria-labelledby="s25-stack">
-          <div className={styles.wallHead}>
-            <p className={styles.caps}>
-              Accession index · {TECHSTACK.ICONS.length} items held
-            </p>
-            <h2 id="s25-stack">Materials in the collection</h2>
+        <section className={styles.stack} aria-labelledby="s25-stack">
+          <div className={styles.sectionHead}>
+            <p className={styles.caps}>{TECHSTACK.ICONS.length} tools in the shed</p>
+            <h2 id="s25-stack">The stack</h2>
           </div>
-          <ol className={styles.indexList}>
+          <ol className={styles.stackList}>
             {TECHSTACK.ICONS.map((tech, index) => (
               <li key={tech}>
-                <span>25.{pad(index + 1)}</span>
+                <span className={styles.stackSliver} aria-hidden="true" />
                 <strong>{prettyTechName(tech)}</strong>
-                <span aria-hidden="true" className={styles.indexSliver} />
+                <span className={styles.stackCount}>{pad(index + 1)}</span>
               </li>
             ))}
           </ol>
         </section>
 
-        <section className={styles.notes} aria-labelledby="s25-notes">
-          <p className={styles.caps}>Exhibition notes</p>
-          <h2 id="s25-notes">Notes from the gallery</h2>
+        <section className={styles.writing} aria-labelledby="s25-writing">
+          <p className={styles.caps}>Notes left in the sky</p>
+          <h2 id="s25-writing">Writing</h2>
           <div className={styles.noteList}>
-            {BLOGPOSTS.map((post, index) => (
+            {BLOGPOSTS.map((post) => (
               <a key={post.LINK} href={post.LINK} target="_blank" rel="noreferrer">
-                <span className={styles.caps}>Note {ROMAN[index]}</span>
                 <strong>{post.TITLE}</strong>
                 <span aria-hidden="true">↗</span>
               </a>
             ))}
           </div>
-          <footer className={styles.colophon}>
-            <p className={styles.caps}>Colophon</p>
-            <p>
-              <strong>{LANDING.NAME}</strong> · {LANDING.ROLE}. One subject,
-              cut into rectangles, still standing in daylight.
-            </p>
-            <nav aria-label="Contact links">
-              {contactLinks.map(([label, href]) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith("http") ? "_blank" : undefined}
-                  rel="noreferrer">
-                  {label} ↗
-                </a>
-              ))}
-            </nav>
-          </footer>
         </section>
+
+        <footer className={styles.colophon}>
+          <p className={styles.caps}>Red barn, held together by pieces</p>
+          <p className={styles.colophonName}>
+            <strong>{LANDING.NAME}</strong> · {LANDING.ROLE}
+          </p>
+          <p>
+            {EDUCATION.TITLE} · {EDUCATION.DEGREE}
+          </p>
+          <nav aria-label="Contact links">
+            {contactLinks.map(([label, href]) => (
+              <a
+                key={label}
+                href={href}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel="noreferrer">
+                {label} ↗
+              </a>
+            ))}
+          </nav>
+        </footer>
       </main>
       <FavoritesFooter />
       <StylePager currentStyle={25} />

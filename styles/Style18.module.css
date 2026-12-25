@@ -1,668 +1,830 @@
-/* Style 18 — Line and spectrum.
-   One hairline weight (1px) for every rule, frame and drawn stroke.
-   Five flat spectrum inks in printed steps; no gradients, no glow.
-   Body text only on solid dark panels. */
+/* Style 18, Line and spectrum (Path A).
+   Near-black printed ground that drifts like ink density, ruled
+   hairlines of one weight, flat spectrum inks in printed steps,
+   light graded off hard edges with a fine spray. Type small:
+   Japanese gothic carries the facts, Latin in condensed capitals,
+   mincho for one subtitle. No mono voice, no photograph. */
 
 .page {
-  --ground: #07090f;
-  --panel: #0c1019;
-  --panel-2: #101623;
-  --ink: #eef1f8;
-  --body: #d7dce8;
-  --muted: #a9b4c8;
-  --hair: #46536e;
-  --hair-faint: #2a3348;
-  --step-0: #ff5fc0; /* magenta */
-  --step-1: #b18cff; /* violet */
-  --step-2: #6ea8ff; /* blue */
-  --step-3: #3fe0cf; /* teal */
-  --step-4: #7ee787; /* green */
-  background: var(--ground);
-  color: var(--body);
-  font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN",
-    "Noto Sans JP", sans-serif;
-  min-height: 100vh;
+  --ground: #141412;
+  --ink: #eeebe5;
+  --ink-soft: #c9c4b8;
+  --ink-faint: #a49e90;
+  --ice: #8db8d8;
+  --rule: rgb(238 235 229 / 0.24);
+  --rule-faint: rgb(238 235 229 / 0.12);
+  --gothic: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  --mincho: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+  --latin: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  background:
+    radial-gradient(120% 70% at 18% 6%, rgb(238 235 229 / 0.035), transparent 55%),
+    radial-gradient(90% 60% at 86% 34%, rgb(32 77 175 / 0.07), transparent 60%),
+    radial-gradient(110% 80% at 40% 92%, rgb(238 235 229 / 0.025), transparent 55%),
+    var(--ground);
+  color: var(--ink);
+  font-family: var(--latin);
+  -webkit-font-smoothing: antialiased;
+  isolation: isolate;
   overflow-x: clip;
-  padding: 0 0 8rem;
 }
 
 .sheet {
-  max-width: 1440px;
+  max-width: 90rem;
   margin: 0 auto;
-  padding: 0 clamp(16px, 4vw, 56px);
-  /* faint ruled grid, hard stops only */
-  background-image:
-    repeating-linear-gradient(
-      to right,
-      rgba(70, 83, 110, 0.14) 0,
-      rgba(70, 83, 110, 0.14) 1px,
-      transparent 1px,
-      transparent 84px
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      rgba(70, 83, 110, 0.1) 0,
-      rgba(70, 83, 110, 0.1) 1px,
-      transparent 1px,
-      transparent 84px
-    );
+  padding-bottom: 10rem;
 }
 
 .page :focus-visible {
-  outline: 2px solid var(--step-3);
+  outline: 3px solid var(--ice);
   outline-offset: 3px;
 }
 
-/* spectrum step chips / segments */
-.step0 { background: var(--step-0); }
-.step1 { background: var(--step-1); }
-.step2 { background: var(--step-2); }
-.step3 { background: var(--step-3); }
-.step4 { background: var(--step-4); }
-.fillStep0 { fill: var(--step-0); }
-.fillStep1 { fill: var(--step-1); }
-.fillStep2 { fill: var(--step-2); }
-.fillStep3 { fill: var(--step-3); }
-.fillStep4 { fill: var(--step-4); }
-
-.hair {
-  fill: none;
-  stroke: var(--hair);
-  stroke-width: 1;
-}
-.hairFaint {
-  fill: none;
-  stroke: var(--hair-faint);
-  stroke-width: 1;
-}
-.star { fill: var(--muted); }
-
-.jp {
-  font-weight: 700;
-  letter-spacing: 0.14em;
+.page a {
+  color: var(--ink);
 }
 
-/* ---------- register bar ---------- */
-.register {
+/* ---------- Hero: construction fills the sheet ---------- */
+
+.hero {
+  position: relative;
+  min-height: min(100svh, 56rem);
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 32px;
+  flex-direction: column;
   justify-content: space-between;
-  border-top: 1px solid var(--hair);
-  border-bottom: 1px solid var(--hair);
-  margin-top: 20px;
-  padding: 12px 2px;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
+  overflow: hidden;
 }
-.register span:first-child { color: var(--ink); }
 
-/* ---------- hero ---------- */
-.hero { padding-top: clamp(20px, 4vw, 44px); }
-
-.sceneWrap {
-  border: 1px solid var(--hair);
-  background: var(--ground);
-}
-.scene {
-  display: block;
+.construction {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: clamp(300px, 46vw, 560px);
-}
-.sceneCaption {
-  border-top: 1px solid var(--hair);
-  margin: 0;
-  padding: 10px 14px;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  background: var(--panel);
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
 }
 
-.heroPanel {
-  background: var(--panel);
-  border: 1px solid var(--hair);
-  border-top: none;
-  padding: clamp(20px, 4vw, 48px);
+.wire {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  fill: none;
 }
+
+.wireIce {
+  stroke: var(--ice);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.wireFaint {
+  stroke: rgb(238 235 229 / 0.42);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.goldWire {
+  stroke: rgb(140 116 82 / 0.5);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.spray {
+  mix-blend-mode: screen;
+  opacity: 0.55;
+}
+
+.heroTop {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2.5rem;
+  padding: clamp(1.4rem, 4vw, 3.2rem) clamp(1.2rem, 4.5vw, 4rem) 0;
+}
+
 .roleLine {
-  margin: 0 0 14px;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.8rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--step-3);
+  margin: 0 0 0.9rem;
+  font-family: var(--gothic);
+  font-weight: 700;
+  font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+  letter-spacing: 0.01em;
 }
+
+.roleLatin {
+  margin-left: 1.1rem;
+  font-family: var(--latin);
+  font-stretch: 68%;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+
+/* Largest type on the sheet stays inside the look's share of the
+   width: a label on the construction, never a headline. */
 .name {
   margin: 0;
-  color: var(--ink);
-  font-weight: 900;
-  text-transform: uppercase;
-  line-height: 0.94;
-  letter-spacing: 0.01em;
-  font-size: clamp(1.95rem, 9.2vw, 8.6rem);
-}
-.name span { display: block; }
-.name span:last-child {
-  /* surname graded off a hard edge: solid ink, stepped rule beneath */
-  border-bottom: 1px solid var(--hair);
-  padding-bottom: 0.12em;
+  font-family: var(--latin);
+  font-stretch: 68%;
+  font-weight: 800;
+  font-size: clamp(2.1rem, 4.6vw, 4.1rem);
+  line-height: 1.02;
+  letter-spacing: 0.015em;
+  text-wrap: balance;
 }
 
-.heroGrid {
+.name span {
+  display: block;
+}
+
+.heroSub {
+  margin: 1rem 0 0;
+  font-family: var(--mincho);
+  font-weight: 500;
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  color: var(--ink-soft);
+}
+
+.heroFacts {
+  margin: 0.3rem 0 0;
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: clamp(20px, 4vw, 56px);
-  margin-top: clamp(20px, 3.5vw, 40px);
-}
-.factBlock p {
-  margin: 0 0 14px;
-  font-size: 1rem;
-  line-height: 1.65;
-  max-width: 62ch;
-}
-.factBlock .intro {
-  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
-  line-height: 1.4;
-  color: var(--ink);
-  font-weight: 700;
-}
-.factHead {
-  margin: 0 0 14px;
-  font-size: 0.82rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-.factList { margin: 0 0 20px; }
-.factList div {
-  display: grid;
-  grid-template-columns: 110px 1fr;
-  gap: 16px;
-  border-top: 1px solid var(--hair-faint);
-  padding: 9px 0;
-}
-.factList dt {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  padding-top: 3px;
-}
-.factList dd {
-  margin: 0;
-  color: var(--ink);
-  line-height: 1.5;
-}
-
-.contactIndex {
-  display: flex;
-  flex-wrap: wrap;
-  border: 1px solid var(--hair);
-}
-.contactIndex a {
-  flex: 1 1 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 48px;
-  padding: 10px 14px;
-  color: var(--ink);
-  text-decoration: none;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  border-right: 1px solid var(--hair-faint);
-}
-.contactIndex a:last-child { border-right: none; }
-.contactIndex a i {
-  width: 10px;
-  height: 10px;
-  flex: none;
-}
-.contactIndex a:hover {
-  background: var(--ink);
-  color: var(--ground);
-}
-
-/* keyword spectrum index */
-.keywordIndex { margin-top: clamp(24px, 4vw, 44px); }
-.indexHead {
-  margin: 0;
-  border-top: 1px solid var(--hair);
-  padding: 12px 2px;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.keywordIndex ol,
-.stackIndex {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--hair-faint);
-  border-left: 1px solid var(--hair-faint);
-}
-.keywordIndex li,
-.stackIndex li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 46px;
-  padding: 8px 12px;
-  border-right: 1px solid var(--hair-faint);
-  border-bottom: 1px solid var(--hair-faint);
-  color: var(--ink);
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-.keywordIndex li i,
-.stackIndex li i {
-  width: 10px;
-  height: 22px;
-  flex: none;
-}
-.indexNo {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-
-/* ---------- sections ---------- */
-.section { margin-top: clamp(44px, 7vw, 84px); }
-.sectionHead {
-  display: flex;
-  align-items: stretch;
-  gap: 18px;
-  border-top: 1px solid var(--hair);
-  border-bottom: 1px solid var(--hair);
-  background: var(--panel);
-  padding: 16px clamp(14px, 3vw, 28px);
-  flex-wrap: wrap;
-}
-.sectionMember {
-  display: flex;
-  align-items: flex-end;
-  gap: 3px;
-}
-.sectionMember i { width: 9px; display: block; }
-.sectionMember i:nth-child(1) { height: 14px; }
-.sectionMember i:nth-child(2) { height: 22px; }
-.sectionMember i:nth-child(3) { height: 30px; }
-.sectionMember i:nth-child(4) { height: 38px; }
-.sectionMember i:nth-child(5) { height: 46px; }
-.sectionNo {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.85rem;
-  color: var(--step-0);
-  align-self: center;
-  letter-spacing: 0.14em;
-}
-.sectionTitle {
-  margin: 0;
-  align-self: center;
-  color: var(--ink);
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-size: clamp(1.7rem, 4.6vw, 3.2rem);
-  line-height: 1;
-}
-.sectionTitle .jp {
-  font-size: 0.42em;
-  color: var(--muted);
-  vertical-align: 0.55em;
-}
-.sectionFact {
-  margin-left: auto;
-  align-self: center;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
+  gap: 0.85rem;
   text-align: right;
 }
 
-/* ---------- projects ---------- */
-.projects {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  background: var(--hair-faint);
-  border: 1px solid var(--hair-faint);
-  border-top: none;
-}
-.project {
-  background: var(--panel);
+.heroFacts div {
   display: flex;
-  flex-direction: column;
-  min-width: 0;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 1rem;
 }
-.projectWide { grid-column: 1 / -1; }
-@media (min-width: 901px) {
-  .projectWide {
-    flex-direction: row;
-  }
-  .projectWide .diagram { flex: 1.15; }
-  .projectWide .projectBody { flex: 1; }
+
+.heroFacts dt {
+  font-family: var(--gothic);
+  font-weight: 700;
+  font-size: 0.95rem;
 }
-.diagram {
+
+.heroFacts dd {
   margin: 0;
-  border-bottom: 1px solid var(--hair-faint);
-  background: var(--ground);
-  display: flex;
-  flex-direction: column;
+  font-stretch: 68%;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  min-width: 8.5rem;
+  text-align: left;
 }
-.diagram img {
-  display: block;
-  width: 100%;
-  flex: 1 1 auto;
-  min-height: 220px;
-  object-fit: cover;
-}
-.diagramSvg {
-  display: block;
-  width: 100%;
-  height: auto;
-  flex: 1;
-}
-.diagram figcaption {
-  border-top: 1px solid var(--hair-faint);
-  padding: 9px 14px;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.74rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  background: var(--panel);
-}
-.projectBody {
-  padding: clamp(18px, 3vw, 30px);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.projectNo {
+
+.verticalLabel {
+  position: absolute;
+  left: clamp(0.7rem, 2vw, 1.6rem);
+  top: 40%;
   margin: 0;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--step-3);
-}
-.projectBody h3 {
-  margin: 0;
-  color: var(--ink);
+  writing-mode: vertical-rl;
+  font-family: var(--gothic);
   font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  font-size: clamp(1.45rem, 3vw, 2.2rem);
-  line-height: 1.05;
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  letter-spacing: 0.32em;
+  color: var(--ink);
+  pointer-events: none;
+  user-select: none;
 }
-.projectBody p {
-  margin: 0;
-  line-height: 1.65;
-  max-width: 64ch;
-}
-.bandRow {
-  display: flex;
-  align-items: flex-end;
-  gap: 16px;
-  border-top: 1px solid var(--hair-faint);
-  border-bottom: 1px solid var(--hair-faint);
-  padding: 10px 0;
-  margin-top: 4px;
-}
-.stepBand {
-  display: flex;
-  align-items: flex-end;
-  gap: 3px;
-}
-.stepSeg {
-  width: 14px;
-  display: block;
-}
-.bandCount {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.stackList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+
+.heroFoot {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2.5rem;
+  padding: 0 clamp(1.2rem, 4.5vw, 4rem) clamp(1.4rem, 3.5vw, 2.6rem);
 }
-.stackList li {
+
+.heroCaption {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.contactRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+}
+
+.contactRow a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: var(--ink);
+  min-height: 44px;
+  font-stretch: 68%;
   font-weight: 700;
   font-size: 0.92rem;
-}
-.stackList li i {
-  width: 9px;
-  height: 9px;
-  flex: none;
-}
-.projectLinks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1px;
-  background: var(--hair-faint);
-  border: 1px solid var(--hair-faint);
-  margin-top: auto;
-}
-.projectLinks a {
-  flex: 1 1 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 10px 16px;
-  background: var(--panel-2);
-  color: var(--ink);
-  text-decoration: none;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  font-size: 0.85rem;
-}
-.projectLinks a:hover {
-  background: var(--step-3);
-  color: var(--ground);
+  text-decoration: underline;
+  text-underline-offset: 0.32em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--rule);
+  transition: color 150ms ease, text-decoration-color 150ms ease;
 }
 
-/* ---------- about ---------- */
-.aboutGrid {
+@media (hover: hover) and (pointer: fine) {
+  .contactRow a:hover,
+  .projectLinks a:hover,
+  .article:hover .articleTitle {
+    color: var(--ice);
+    text-decoration-color: var(--ice);
+  }
+}
+
+.contactRow a:active,
+.projectLinks a:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  padding: clamp(3.2rem, 7vw, 5.5rem) clamp(1.2rem, 4.5vw, 4rem) 0;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+  border-top: 1.5px solid var(--rule);
+  padding-top: 1.1rem;
+  margin-bottom: clamp(1.8rem, 4vw, 3rem);
+}
+
+.sectionStep {
+  flex: none;
+  width: 2.6rem;
+  height: 0.55rem;
+  align-self: center;
+}
+
+.sectionTitle {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+  font-family: var(--gothic);
+  font-weight: 900;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+.sectionLatin {
+  font-family: var(--latin);
+  font-stretch: 68%;
+  font-weight: 700;
+  font-size: 0.58em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.sectionFact {
+  margin-left: auto;
+  text-align: right;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Intro and qualities stair ---------- */
+
+.introGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.introLead {
+  margin: 0 0 1.4rem;
+  font-family: var(--mincho);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.introText p:last-child {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.stairs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  background: var(--hair-faint);
-  border: 1px solid var(--hair-faint);
-  border-top: none;
-}
-.aboutBlock {
-  background: var(--panel);
-  padding: clamp(18px, 3vw, 30px);
-  min-width: 0;
-}
-.aboutBlock p {
-  margin: 0 0 14px;
-  line-height: 1.7;
-  max-width: 62ch;
-}
-.aboutBlock p:last-child { margin-bottom: 0; }
-.aboutNo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.aboutNo i {
-  width: 10px;
-  height: 22px;
-  flex: none;
-}
-.educationTitle {
-  color: var(--ink);
-  font-weight: 900;
-  font-size: clamp(1.3rem, 2.6vw, 1.8rem);
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-.aboutBlock .stepBand { margin-top: 18px; }
-
-/* ---------- stack index ---------- */
-.stackIndex {
-  grid-template-columns: repeat(4, 1fr);
-  background: var(--panel);
-  border: 1px solid var(--hair-faint);
-  border-top: none;
+  gap: 0 clamp(1.5rem, 3.5vw, 3rem);
 }
 
-/* ---------- blog horizon signals ---------- */
-.signals {
-  border: 1px solid var(--hair-faint);
-  border-top: none;
-  background: var(--panel);
+.stair {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.signal {
-  display: grid;
-  grid-template-columns: auto auto 1fr auto;
-  align-items: end;
-  gap: clamp(14px, 3vw, 36px);
-  min-height: 76px;
-  padding: 18px clamp(14px, 3vw, 28px);
-  border-bottom: 1px solid var(--hair);
-  color: var(--ink);
-  text-decoration: none;
-}
-.signal:last-child { border-bottom: none; }
-.signal:hover { background: var(--panel-2); }
-.signalTicks {
+
+.stair li {
   display: flex;
-  align-items: flex-end;
-  gap: 3px;
-  border-bottom: 1px solid var(--hair);
-  padding-bottom: 0;
-}
-.signalTicks i {
-  width: 8px;
-  display: block;
-}
-.signalNo {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--step-0);
-  padding-bottom: 4px;
-}
-.signalTitle {
-  font-weight: 700;
-  font-size: clamp(1.05rem, 2.4vw, 1.5rem);
+  align-items: baseline;
+  gap: 0.7rem;
+  padding: 0.34rem 0;
+  border-bottom: 1px solid var(--rule-faint);
+  font-size: 0.98rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
-/* ---------- colophon ---------- */
-.colophon {
-  margin-top: clamp(44px, 7vw, 84px);
-  border: 1px solid var(--hair);
-  background: var(--panel);
-  padding: clamp(20px, 4vw, 40px);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(20px, 4vw, 48px);
-  align-items: start;
-}
-.colophon p {
-  margin: 0 0 10px;
-  line-height: 1.65;
-  max-width: 56ch;
-}
-.colophonName {
-  color: var(--ink);
-  font-weight: 900;
-  text-transform: uppercase;
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  line-height: 1.1;
+.stair li i {
+  flex: none;
+  width: 1.15rem;
+  height: 0.42rem;
+  align-self: center;
 }
 
-/* ---------- responsive ---------- */
-@media (max-width: 900px) {
-  .heroGrid,
-  .projects,
-  .aboutGrid,
-  .colophon {
+.stairNo {
+  flex: none;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Works ---------- */
+
+.projects {
+  display: grid;
+  gap: clamp(3rem, 6.5vw, 5rem);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(1.6rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.projectFlip .figure {
+  order: 2;
+}
+
+.projectFlip .projectBody {
+  order: 1;
+  margin-left: clamp(0rem, 4vw, 3.5rem);
+}
+
+.figure {
+  margin: 0;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 20 / 13;
+  object-fit: cover;
+  outline: 1px solid rgb(238 235 229 / 0.18);
+  outline-offset: -1px;
+}
+
+.solidSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 20 / 13;
+}
+
+.figure figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+
+.projectNo {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.projectNo span {
+  font-family: var(--gothic);
+  margin-right: 0.6rem;
+  color: var(--ink-soft);
+}
+
+.projectBody h3 {
+  margin: 0;
+  font-stretch: 68%;
+  font-weight: 800;
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.stripRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.9rem 0 1.2rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.stepStrip {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.stepStrip i {
+  width: 1.35rem;
+  height: 0.5rem;
+}
+
+.projectBody > p:not(.projectNo) {
+  margin: 0 0 1rem;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.stackList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.3rem;
+  margin: 1.2rem 0 0;
+  padding: 0.9rem 0 0;
+  border-top: 1px solid var(--rule-faint);
+  list-style: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.stackList li::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.55rem;
+  background: var(--ice);
+  vertical-align: baseline;
+}
+
+.projectLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.8rem;
+  margin-top: 1.1rem;
+}
+
+.projectLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-stretch: 68%;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 0.32em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--rule);
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+/* ---------- About and education ---------- */
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.6rem, 4vw, 3.2rem);
+  align-items: start;
+}
+
+.aboutNo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 0 1.1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.aboutNo i {
+  width: 2rem;
+  height: 0.5rem;
+}
+
+.aboutBlock p:not(.aboutNo) {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.education {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem 2.2rem;
+  margin-top: clamp(2.6rem, 5vw, 4rem);
+  border-top: 1.5px solid var(--rule);
+  border-bottom: 1px solid var(--rule-faint);
+  padding: 1.3rem 0;
+}
+
+.educationLabel {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+
+.educationLabel span {
+  font-family: var(--gothic);
+  margin-right: 0.7rem;
+  color: var(--ink-soft);
+}
+
+.educationTitle {
+  margin: 0;
+  font-family: var(--mincho);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+  line-height: 1.25;
+}
+
+.educationDegree {
+  margin: 0;
+  font-stretch: 68%;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ---------- Stack index ---------- */
+
+.toolIndex {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 clamp(1.4rem, 3vw, 2.6rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toolIndex li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid var(--rule-faint);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  overflow-wrap: anywhere;
+}
+
+.toolIndex li i {
+  flex: none;
+  width: 0.95rem;
+  height: 0.38rem;
+  align-self: center;
+}
+
+.toolNo {
+  flex: none;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Articles ---------- */
+
+.articles {
+  border-top: 1px solid var(--rule-faint);
+}
+
+.article {
+  display: flex;
+  align-items: baseline;
+  gap: 1.3rem;
+  min-height: 44px;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--rule-faint);
+  text-decoration: none;
+}
+
+.articleStep {
+  flex: none;
+  width: 2.6rem;
+  height: 0.55rem;
+  align-self: center;
+}
+
+.articleNo {
+  flex: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.articleTitle {
+  font-stretch: 72%;
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.8vw, 2rem);
+  line-height: 1.25;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--rule);
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Colophon ---------- */
+
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.6rem 3rem;
+  margin: clamp(3.5rem, 7vw, 5.5rem) clamp(1.2rem, 4.5vw, 4rem) 0;
+  border-top: 1.5px solid var(--rule);
+  padding-top: 1.6rem;
+}
+
+.colophonName {
+  margin: 0 0 0.7rem;
+  font-stretch: 68%;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+}
+
+.colophonName span {
+  font-family: var(--gothic);
+  font-weight: 900;
+  margin-right: 1rem;
+}
+
+.colophon p:last-child {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* ---------- Recomposition at smaller sizes ---------- */
+
+@media (max-width: 64rem) {
+  .introGrid {
     grid-template-columns: 1fr;
   }
-  .keywordIndex ol,
-  .stackIndex {
-    grid-template-columns: repeat(3, 1fr);
+
+  .toolIndex {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .sectionFact {
+
+  .aboutGrid {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+  }
+
+  .aboutBlock {
+    margin-top: 0 !important;
+    max-width: 68ch;
+  }
+}
+
+@media (max-width: 48rem) {
+  .hero {
+    min-height: min(92svh, 44rem);
+  }
+
+  .heroTop {
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  .heroFacts {
+    text-align: left;
+  }
+
+  .heroFacts div {
+    justify-content: flex-start;
+  }
+
+  .verticalLabel {
+    display: none;
+  }
+
+  .project,
+  .projectFlip {
+    grid-template-columns: 1fr;
+  }
+
+  .projectFlip .figure {
+    order: 1;
+  }
+
+  .projectFlip .projectBody {
+    order: 2;
     margin-left: 0;
+  }
+
+  .stairs {
+    grid-template-columns: 1fr;
+  }
+
+  .stair li {
+    margin-left: 0 !important;
+  }
+
+  .toolIndex {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sectionHead {
+    flex-wrap: wrap;
+  }
+
+  .sectionFact {
+    margin-left: 3.8rem;
     text-align: left;
     flex-basis: 100%;
   }
 }
-@media (max-width: 560px) {
-  .keywordIndex ol,
-  .stackIndex {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .signal {
-    grid-template-columns: auto 1fr auto;
-  }
-  .signalNo { display: none; }
-  .factList div {
-    grid-template-columns: 92px 1fr;
-    gap: 12px;
-  }
-  .stepSeg { width: 11px; }
-  .signalTicks i { width: 6px; }
-}
-@media (max-width: 380px) {
-  .keywordIndex ol,
-  .stackIndex {
+
+@media (max-width: 26rem) {
+  .toolIndex {
     grid-template-columns: 1fr;
   }
-  .contactIndex a {
-    flex-basis: 100%;
-    border-right: none;
-    border-bottom: 1px solid var(--hair-faint);
+
+  .article {
+    gap: 0.9rem;
   }
-  .contactIndex a:last-child { border-bottom: none; }
-  .register { gap: 6px 18px; }
+
+  .articleStep {
+    width: 1.6rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page *,
-  .page *::before,
-  .page *::after {
-    transition: none !important;
-    animation: none !important;
+  .contactRow a,
+  .projectLinks a,
+  .articleTitle {
+    transition: none;
+  }
+
+  .contactRow a:active,
+  .projectLinks a:active {
+    transform: none;
   }
 }

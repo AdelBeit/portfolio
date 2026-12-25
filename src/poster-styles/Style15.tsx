@@ -11,6 +11,24 @@ import {
 import { FavoritesFooter, StylePager } from "./StylePager";
 import styles from "../../styles/Style15.module.css";
 
+/*
+  Style 15, Duotone anime, Path A.
+  Art direction from charles-create-graphics, duotone anime branch
+  (one-hue-anime.md, layout C, name in a column): one hue at a print's
+  values (violet) with a charcoal on a charcoal grit ground, one drawn
+  face of an original character cropped hard with one eye showing and
+  one hard light, pushed into flat bands (charcoal, hue, tint) with a
+  dot screen in the half-tones, the hair's silhouette breaking into
+  the name, the name in condensed capitals as big as the sheet allows
+  in a face with its own character (Saira Extra Condensed Black, worn),
+  Archivo small type, and one grain through every ink. The poster
+  rules are translated onto the full website content below the hero.
+  No generated picture, no stock, no private photo: the character is
+  drawn in code, original, not a portrait and not any existing
+  character. The only pictures are the two project thumbnails already
+  in the portfolio data, graded into the same violet ink.
+*/
+
 const contactLinks = [
   ["GitHub", ABOUT.LINKS.GITHUB],
   ["LinkedIn", ABOUT.LINKS.LINKEDIN],
@@ -53,232 +71,338 @@ function pad(value: number) {
   return String(value).padStart(2, "0");
 }
 
-/* Original code-drawn builder character. Not a portrait, not an existing
-   character: spiked charcoal hair with a vermilion rim edge, screentone
-   cheek shadow, high-collared jacket with a code-bracket patch, cropped
-   hard by the hero panel trim over radiating speed lines. */
-function BuilderFigure() {
-  const speedLines = Array.from({ length: 28 }, (_, i) => {
-    const angle = (i / 28) * Math.PI * 2;
-    const inner = 215 + (i % 4) * 26;
-    const outer = 560;
-    return {
-      x1: 320 + Math.cos(angle) * inner,
-      y1: 330 + Math.sin(angle) * inner,
-      x2: 320 + Math.cos(angle) * outer,
-      y2: 330 + Math.sin(angle) * outer,
-      wide: i % 5 === 0,
-    };
-  });
-  const hair =
-    "M150 345 L112 175 L202 238 L182 102 L276 188 L298 48 L368 168 L452 58 L458 192 L548 122 L502 262 L572 306 L474 338 L436 292 L398 356 L352 268 L306 362 L262 272 L222 358 L196 282 Z";
+/*
+  The picture. One original character in profile, cropped hard by the
+  top, left and bottom of the hero and by the title column on the
+  right: one eye showing, one hard light from the front so the back
+  of the face is one solid shadow shape with a dot screen along its
+  edge, hair a flat violet mass with charcoal shadow shapes and tint
+  strand lines, three long strands running right across the name and
+  off the sheet. Flat bands only: charcoal, violet, tint, paper.
+  Edges are chewed by a displacement filter, the print's own damage,
+  never a wear layer laid over the sheet.
+*/
+function ProfileFigure() {
+  const facePath =
+    "M452 96 C540 104 592 186 590 286 C589 322 578 348 592 378 " +
+    "C612 420 648 448 652 470 C654 486 622 494 602 492 " +
+    "C614 508 618 522 606 536 C618 550 616 566 600 576 " +
+    "C612 596 622 622 612 646 C598 680 548 706 496 712 " +
+    "C478 760 472 840 476 920 L318 920 C330 800 338 700 344 600 " +
+    "C350 470 356 300 386 190 C402 132 424 92 452 96 Z";
   return (
     <svg
       className={styles.figure}
-      viewBox="0 0 640 760"
+      viewBox="0 0 1200 920"
       role="img"
-      aria-label="Original drawn anime-style builder character with spiked hair and a high-collared jacket, printed in vermilion and charcoal">
+      aria-label="Original drawn anime-style character in profile, one eye showing, printed in violet and charcoal with long hair strands crossing the name"
+      preserveAspectRatio="xMidYMid slice">
       <defs>
-        <pattern id="s15-tone" width="11" height="11" patternUnits="userSpaceOnUse">
-          <circle cx="3" cy="3" r="2.4" className={styles.toneDot} />
+        <pattern
+          id="s15a-screen"
+          width="13"
+          height="13"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(45)">
+          <circle cx="4" cy="4" r="3.1" className={styles.screenDot} />
         </pattern>
-        <pattern id="s15-tone-red" width="13" height="13" patternUnits="userSpaceOnUse">
-          <circle cx="4" cy="4" r="3" className={styles.toneDotRed} />
+        <pattern
+          id="s15a-screen-hue"
+          width="17"
+          height="17"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(45)">
+          <circle cx="5" cy="5" r="3.4" className={styles.screenDotHue} />
         </pattern>
+        <clipPath id="s15a-face-clip">
+          <path d={facePath} />
+        </clipPath>
+        <filter id="s15a-chew" x="-4%" y="-4%" width="108%" height="108%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.016 0.021"
+            numOctaves="2"
+            seed="7"
+            result="noise"
+          />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" />
+        </filter>
       </defs>
 
-      <g aria-hidden="true" className={styles.speedLines}>
-        {speedLines.map((line, i) => (
-          <line
-            key={i}
-            x1={line.x1}
-            y1={line.y1}
-            x2={line.x2}
-            y2={line.y2}
-            strokeWidth={line.wide ? 7 : 3}
-          />
-        ))}
-      </g>
-      <circle cx="320" cy="330" r="238" fill="url(#s15-tone-red)" className={styles.haloTone} aria-hidden="true" />
-      <text x="18" y="150" className={styles.bracketGhost} aria-hidden="true">
-        {"</>"}
-      </text>
-
-      {/* vermilion rim-light copy of the hair silhouette, offset behind */}
-      <path d={hair} transform="translate(14 -10)" className={styles.hairRim} aria-hidden="true" />
-
-      {/* jacket / shoulders, cropped by the panel bottom */}
-      <path
-        d="M96 760 C116 628 202 556 320 550 C438 556 532 628 556 760 Z"
-        className={styles.jacket}
-      />
-      <path d="M252 556 L320 668 L388 556 L352 540 L320 596 L288 540 Z" className={styles.collar} />
-      <path d="M288 548 L320 604 L352 548 L340 760 L300 760 Z" className={styles.shirt} />
-      <line x1="320" y1="604" x2="320" y2="760" className={styles.zipper} />
-      <path d="M118 760 L470 586 L506 640 L196 760 Z" className={styles.strap} aria-hidden="true" />
+      {/* dot-screen wedge and hard diagonal bars behind the head */}
       <g aria-hidden="true">
-        <rect x="150" y="648" width="104" height="58" className={styles.patch} />
-        <text x="202" y="688" textAnchor="middle" className={styles.patchText}>
-          {"</>"}
-        </text>
+        <polygon points="0,0 820,0 0,600" fill="url(#s15a-screen-hue)" className={styles.backScreen} />
+        <polygon points="0,920 560,920 240,640 0,760" className={styles.backBar} />
+        <polygon points="700,920 1200,920 1200,800 880,920" className={styles.backBar} />
       </g>
 
-      {/* neck and face */}
-      <path d="M288 478 L288 556 C288 580 352 580 352 556 L352 478 Z" className={styles.skin} />
-      <path d="M288 478 L352 478 L352 516 C330 532 306 528 288 512 Z" className={styles.neckShadow} />
-      <ellipse cx="196" cy="356" rx="24" ry="40" className={styles.skin} />
-      <ellipse cx="444" cy="356" rx="24" ry="40" className={styles.skin} />
-      <circle cx="452" cy="398" r="8" className={styles.stud} aria-hidden="true" />
-      <path
-        d="M320 168 C402 168 446 232 443 326 C440 420 396 494 320 526 C244 494 200 420 197 326 C194 232 238 168 320 168 Z"
-        className={styles.skin}
-      />
-      <path
-        d="M392 196 C430 240 444 300 440 372 C436 442 404 496 356 518 C398 440 402 300 392 196 Z"
-        fill="url(#s15-tone)"
-        aria-hidden="true"
-      />
-
-      {/* brows, eyes, nose, mouth */}
-      <path d="M226 338 L308 322 L312 340 L234 356 Z" className={styles.brow} />
-      <path d="M414 338 L332 322 L328 340 L406 356 Z" className={styles.brow} />
-      <path d="M232 372 L302 358 L294 392 L246 396 Z" className={styles.eyeWhite} />
-      <path d="M408 372 L338 358 L346 392 L394 396 Z" className={styles.eyeWhite} />
-      <circle cx="270" cy="376" r="15" className={styles.iris} />
-      <circle cx="370" cy="376" r="15" className={styles.iris} />
-      <circle cx="270" cy="376" r="7" className={styles.pupil} />
-      <circle cx="370" cy="376" r="7" className={styles.pupil} />
-      <circle cx="275" cy="370" r="3.4" className={styles.highlight} />
-      <circle cx="375" cy="370" r="3.4" className={styles.highlight} />
-      <path d="M228 374 L306 356" className={styles.lash} />
-      <path d="M412 374 L334 356" className={styles.lash} />
-      <path d="M322 392 L312 434 L330 440" className={styles.nose} />
-      <path d="M282 472 C306 486 340 486 362 468" className={styles.mouth} />
-      <path d="M238 428 L272 436 M402 428 L368 436" className={styles.cheekLine} aria-hidden="true" />
-
-      {/* hair mass over the forehead, strand lines in the one hue */}
-      <path d={hair} className={styles.hair} />
-      <g aria-hidden="true" className={styles.strands}>
-        <path d="M262 272 L300 150" />
-        <path d="M352 268 L372 140" />
-        <path d="M222 358 L238 220" />
-        <path d="M398 356 L430 214" />
-        <path d="M306 362 L322 210" />
+      {/* back strands, behind the face */}
+      <g aria-hidden="true" filter="url(#s15a-chew)">
+        <path
+          d="M470 300 C700 250 950 300 1210 240 L1210 300 C940 370 700 370 478 392 Z"
+          className={styles.strandDeep}
+        />
+        <path
+          d="M450 620 C700 660 960 620 1210 700 L1210 770 C940 720 690 760 462 712 Z"
+          className={styles.strandDeep}
+        />
       </g>
-      <path
-        d="M150 345 L112 175 L202 238 L182 102 L276 188"
-        className={styles.hairEdge}
-        aria-hidden="true"
-      />
+
+      {/* shoulder and collar, cropped by the foot of the hero */}
+      <g aria-hidden="true">
+        <path
+          d="M-20 920 C40 800 210 724 400 730 C500 734 570 800 610 920 Z"
+          className={styles.shoulder}
+        />
+        <path
+          d="M300 742 L470 920 L390 920 L250 770 Z"
+          className={styles.collar}
+        />
+      </g>
+
+      {/* the face: tint lights, one solid shadow, screen at its edge */}
+      <path d={facePath} className={styles.face} />
+      <g clipPath="url(#s15a-face-clip)" aria-hidden="true">
+        <path
+          d="M300 60 L470 920 L300 920 C318 640 330 320 356 120 C366 76 330 52 300 60 Z"
+          className={styles.faceShadow}
+        />
+        <polygon
+          points="356,120 430,920 470,920 396,110"
+          fill="url(#s15a-screen)"
+          className={styles.shadowScreen}
+        />
+        <path
+          d="M430 700 C500 706 566 684 612 646 C590 716 520 760 452 756 C430 740 424 718 430 700 Z"
+          className={styles.jawShadow}
+        />
+        <polygon
+          points="452,756 612,646 640,720 500,820"
+          fill="url(#s15a-screen)"
+          className={styles.shadowScreen}
+        />
+      </g>
+      <path d={facePath} className={styles.faceLine} aria-hidden="true" />
+
+      {/* ear, half under the hair */}
+      <g aria-hidden="true">
+        <ellipse cx="408" cy="462" rx="34" ry="54" className={styles.ear} />
+        <path d="M398 430 C420 446 422 478 402 498" className={styles.earLine} />
+      </g>
+
+      {/* the one eye, brow, nose and mouth lines */}
+      <g aria-hidden="true">
+        <path d="M472 322 C540 292 596 292 626 314" className={styles.brow} />
+        <path
+          d="M484 382 C528 344 578 342 610 374 C574 404 522 406 484 382 Z"
+          className={styles.eyeWhite}
+        />
+        <circle cx="562" cy="374" r="27" className={styles.iris} />
+        <circle cx="562" cy="374" r="12" className={styles.pupil} />
+        <circle cx="572" cy="361" r="6" className={styles.highlight} />
+        <path d="M476 384 C530 334 586 332 618 370" className={styles.lash} />
+        <path d="M592 420 C612 448 634 462 640 474" className={styles.noseLine} />
+        <path d="M588 536 C600 542 610 542 618 536" className={styles.mouthLine} />
+        <path
+          d="M592 552 C604 566 604 576 594 584 C606 580 614 566 606 552 Z"
+          className={styles.lip}
+        />
+      </g>
+
+      {/* hair mass: flat violet, charcoal shadow, tint strand lines.
+          The fringe spikes stop above the brow; the back is cropped
+          by the left and top edges of the sheet. */}
+      <g filter="url(#s15a-chew)" aria-hidden="true">
+        <path
+          d="M-30 -30 L640 -30 L606 120 L628 268 L540 168 L552 312 L472 196 L462 348 L408 232 C396 360 402 470 438 560 L372 520 L392 668 L300 580 L296 740 L196 622 L150 790 L70 640 L-30 720 Z"
+          className={styles.hair}
+        />
+        <path
+          d="M-30 -30 L300 -30 C260 220 250 470 296 740 L196 622 L150 790 L70 640 L-30 720 Z"
+          className={styles.hairShadow}
+        />
+        <polygon
+          points="300,-30 430,-30 360,560 296,740"
+          fill="url(#s15a-screen)"
+          className={styles.hairScreen}
+        />
+        <g className={styles.hairLines}>
+          <path d="M120 40 C180 260 210 470 196 640" />
+          <path d="M250 30 C300 240 330 440 330 600" />
+          <path d="M420 20 C450 160 462 300 458 430" />
+          <path d="M540 30 C560 120 572 200 570 280" />
+        </g>
+      </g>
+
+      {/* front strands: the silhouette breaking into the name and
+          running off the right edge of the sheet */}
+      <g filter="url(#s15a-chew)" aria-hidden="true">
+        <path
+          d="M596 196 C820 138 1020 178 1210 132 L1210 196 C1010 252 800 258 606 282 Z"
+          className={styles.strand}
+        />
+        <path
+          d="M618 330 C850 318 1040 376 1210 352 L1210 424 C1020 458 830 434 620 404 Z"
+          className={styles.strand}
+        />
+        <path
+          d="M618 404 C830 434 1020 458 1210 424 L1210 452 C1010 492 820 466 624 436 Z"
+          className={styles.strandDeep}
+        />
+        <path
+          d="M584 524 C820 566 1010 544 1210 606 L1210 674 C990 628 800 654 590 602 Z"
+          className={styles.strand}
+        />
+        <g className={styles.strandLines}>
+          <path d="M620 228 C840 188 1020 208 1200 172" />
+          <path d="M640 368 C860 366 1030 404 1200 392" />
+          <path d="M612 562 C830 592 1000 584 1200 638" />
+        </g>
+      </g>
     </svg>
   );
 }
 
+/*
+  Flat print compositions for the six projects with no thumbnail in
+  the data: hard shapes in the sheet's inks with a dot screen corner,
+  each one different, none of them a literal icon.
+*/
 const motifShapes: ReactNode[] = [
-  /* Jamroom: equaliser bars and notes */
+  /* Shelter Donation Manager: disc over a roof chevron, lit doorway */
   <g key="m0">
-    {[0, 1, 2, 3, 4, 5].map((i) => (
-      <rect key={i} x={52 + i * 38} y={150 - [70, 112, 52, 128, 84, 104][i]} width="24" height={[70, 112, 52, 128, 84, 104][i]} className={i % 2 ? "motifRed" : "motifInk"} />
-    ))}
-    <circle cx="272" cy="52" r="15" className="motifRed" />
-    <rect x="283" y="14" width="7" height="42" className="motifInk" />
-    <path d="M283 14 L312 26 L312 44 L283 32 Z" className="motifInk" />
+    <circle cx="452" cy="118" r="86" className={styles.motifHue} />
+    <path d="M70 300 L320 150 L570 300 L570 356 L320 216 L70 356 Z" className={styles.motifChar} />
+    <rect x="282" y="286" width="76" height="114" className={styles.motifTint} />
   </g>,
-  /* Shift Calendarizer: calendar grid, one day stamped */
+  /* Scrabble Buddy: a letter grid, one tile turned */
   <g key="m1">
-    <rect x="66" y="34" width="188" height="152" className="motifPaper" />
-    <rect x="66" y="34" width="188" height="34" className="motifRed" />
-    {[0, 1, 2, 3].map((r) =>
-      [0, 1, 2, 3, 4].map((c) => (
-        <rect key={`${r}-${c}`} x={80 + c * 34} y={82 + r * 24} width="22" height="14" className={r === 1 && c === 2 ? "motifRed" : "motifTone"} />
+    {[0, 1, 2].map((row) =>
+      [0, 1, 2, 3, 4].map((col) => (
+        <rect
+          key={`${row}-${col}`}
+          x={86 + col * 96}
+          y={62 + row * 96}
+          width="78"
+          height="78"
+          className={
+            row === 1 && col === 2
+              ? styles.motifHue
+              : (row + col) % 3 === 0
+                ? styles.motifTint
+                : styles.motifDeep
+          }
+          transform={row === 1 && col === 2 ? "rotate(-7 317 197)" : undefined}
+        />
       ))
     )}
-    <path d="M196 118 L210 134 L238 100" className="motifCheck" />
   </g>,
-  /* Shelter Donation Manager: donation box */
+  /* Audiobook Generator: arcs opening over a bar of sound */
   <g key="m2">
-    <path d="M96 96 L224 96 L240 196 L80 196 Z" className="motifInk" />
-    <rect x="86" y="76" width="148" height="22" className="motifRed" />
-    <rect x="132" y="84" width="56" height="7" className="motifPaperPlain" />
-    <circle cx="160" cy="44" r="24" className="motifRed" />
-    <text x="160" y="55" textAnchor="middle" className="motifCoin">$</text>
-    <path d="M160 168 C138 146 124 132 124 118 C124 106 140 102 160 118 C180 102 196 106 196 118 C196 132 182 146 160 168 Z" className="motifPaperPlain" />
-  </g>,
-  /* Scrabble Buddy: letter tiles */
-  <g key="m3">
-    {["S", "C", "R", "A", "B"].map((letter, i) => (
-      <g key={letter + i} transform={`translate(${34 + i * 52} ${i % 2 ? 84 : 62}) rotate(${i % 2 ? 5 : -5} 23 23)`}>
-        <rect width="46" height="46" className={i === 2 ? "motifRed" : "motifPaper"} />
-        <text x="23" y="33" textAnchor="middle" className={i === 2 ? "motifTileLight" : "motifTile"}>{letter}</text>
-      </g>
+    {[150, 112, 74].map((r) => (
+      <path
+        key={r}
+        d={`M ${320 - r} 300 A ${r} ${r} 0 0 1 ${320 + r} 300`}
+        className={styles.motifArc}
+      />
     ))}
-    <rect x="34" y="168" width="252" height="12" className="motifInk" />
-    <rect x="34" y="188" width="176" height="12" className="motifTone" />
-  </g>,
-  /* Audiobook Generator: open book, waveform rising */
-  <g key="m4">
-    <path d="M160 62 C128 42 88 40 52 52 L52 178 C88 166 128 168 160 188 C192 168 232 166 268 178 L268 52 C232 40 192 42 160 62 Z" className="motifPaper" />
-    <line x1="160" y1="62" x2="160" y2="188" className="motifSpine" />
     {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-      <rect key={i} x={76 + i * 24} y={118 - [18, 34, 52, 70, 52, 34, 18][i] / 2} width="11" height={[18, 34, 52, 70, 52, 34, 18][i]} className={i === 3 ? "motifRed" : "motifInk"} />
+      <rect
+        key={i}
+        x={196 + i * 38}
+        y={330 - [26, 48, 70, 92, 70, 48, 26][i]}
+        width="20"
+        height={[26, 48, 70, 92, 70, 48, 26][i]}
+        className={i === 3 ? styles.motifHue : styles.motifTint}
+      />
     ))}
   </g>,
-  /* Smart Autofill: form fields, cursor arrow */
-  <g key="m5">
-    <rect x="62" y="26" width="168" height="168" className="motifPaper" />
-    {[0, 1, 2].map((i) => (
-      <g key={i}>
-        <rect x="82" y={52 + i * 44} width="128" height="26" className="motifField" />
-        <rect x="90" y={61 + i * 44} width={[92, 64, 104][i]} height="8" className={i === 1 ? "motifRed" : "motifInk"} />
-      </g>
-    ))}
-    <path d="M216 128 L216 196 L236 176 L248 204 L264 196 L252 168 L278 168 Z" className="motifRed" />
-  </g>,
-  /* Icon Ether: particles in orbit */
-  <g key="m6">
-    <ellipse cx="160" cy="110" rx="122" ry="58" className="motifOrbit" />
-    <ellipse cx="160" cy="110" rx="122" ry="58" transform="rotate(38 160 110)" className="motifOrbit" />
-    <circle cx="160" cy="110" r="26" className="motifRed" />
-    <text x="160" y="120" textAnchor="middle" className="motifCoin">{"</>"}</text>
-    {[[52, 66], [268, 60], [84, 168], [244, 164], [160, 26], [160, 194]].map(([cx, cy], i) => (
-      <circle key={i} cx={cx} cy={cy} r={i % 2 ? 10 : 14} className={i % 2 ? "motifInk" : "motifPaper"} />
-    ))}
-  </g>,
-  /* Bord: film strip / watchlist screen */
-  <g key="m7">
-    <rect x="52" y="40" width="216" height="140" className="motifInk" />
+  /* Smart Autofill: stacked field bars, one cursor */
+  <g key="m3">
     {[0, 1, 2, 3].map((i) => (
       <g key={i}>
-        <rect x={66 + i * 50} y="52" width="30" height="16" className="motifPaperPlain" />
-        <rect x={66 + i * 50} y="152" width="30" height="16" className="motifPaperPlain" />
+        <rect x="92" y={66 + i * 78} width="380" height="52" className={styles.motifDeep} />
+        <rect
+          x="112"
+          y={84 + i * 78}
+          width={[270, 180, 320, 140][i]}
+          height="16"
+          className={i === 2 ? styles.motifHue : styles.motifTint}
+        />
       </g>
     ))}
-    <path d="M138 84 L138 138 L188 111 Z" className="motifRed" />
-    <rect x="86" y="192" width="148" height="10" className="motifTone" />
+    <path d="M452 238 L452 356 L492 316 L516 372 L548 356 L524 300 L574 300 Z" className={styles.motifHue} />
+  </g>,
+  /* Icon Ether: scattered particles on ruled lines */
+  <g key="m4">
+    <g className={styles.motifRules}>
+      <path d="M70 110 L570 70" />
+      <path d="M70 220 L570 260" />
+      <path d="M70 330 L570 300" />
+    </g>
+    {[
+      [130, 104, 26],
+      [300, 88, 16],
+      [470, 76, 34],
+      [210, 232, 20],
+      [400, 248, 28],
+      [540, 258, 15],
+      [150, 324, 18],
+      [330, 312, 36],
+      [500, 302, 22],
+    ].map(([cx, cy, r], i) => (
+      <circle
+        key={i}
+        cx={cx}
+        cy={cy}
+        r={r}
+        className={i % 3 === 0 ? styles.motifHue : i % 3 === 1 ? styles.motifTint : styles.motifDeep}
+      />
+    ))}
+  </g>,
+  /* Bord: offset slabs, one lit screen */
+  <g key="m5">
+    <rect x="82" y="64" width="430" height="252" className={styles.motifDeep} />
+    <rect x="128" y="96" width="430" height="252" className={styles.motifChar} />
+    <path d="M300 160 L300 290 L410 225 Z" className={styles.motifHue} />
+    {[0, 1, 2, 3].map((i) => (
+      <rect key={i} x={150 + i * 104} y="112" width="52" height="14" className={styles.motifTint} />
+    ))}
   </g>,
 ];
 
-function ChapterMotif({ index, title }: { index: number; title: string }) {
+function ProjectMotif({ index, title }: { index: number; title: string }) {
   return (
     <svg
       className={styles.motif}
-      viewBox="0 0 320 220"
+      viewBox="0 0 640 400"
       role="img"
-      aria-label={`Drawn duotone motif for ${title}`}>
+      aria-label={`Drawn violet print composition for ${title}`}
+      preserveAspectRatio="xMidYMid slice">
       <defs>
-        <pattern id={`s15-motif-tone-${index}`} width="10" height="10" patternUnits="userSpaceOnUse">
-          <circle cx="3" cy="3" r="2.2" className={styles.toneDot} />
+        <pattern
+          id={`s15a-motif-screen-${index}`}
+          width="13"
+          height="13"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(45)">
+          <circle cx="4" cy="4" r="3" className={styles.screenDotHue} />
         </pattern>
       </defs>
-      <rect width="320" height="220" fill={`url(#s15-motif-tone-${index})`} aria-hidden="true" />
-      <g className={styles.motifArt}>{motifShapes[index]}</g>
+      <rect width="640" height="400" className={styles.motifGround} />
+      <polygon
+        points={index % 2 ? "640,0 640,400 360,400" : "0,400 0,0 280,0"}
+        fill={`url(#s15a-motif-screen-${index})`}
+        aria-hidden="true"
+      />
+      {motifShapes[index]}
     </svg>
   );
 }
 
-function ContactStrip({ label }: { label: string }) {
+function ContactLinks({ label }: { label: string }) {
   return (
-    <nav className={styles.contactStrip} aria-label={label}>
+    <nav className={styles.contacts} aria-label={label}>
       {contactLinks.map(([name, href]) => (
         <a key={name} href={href} target="_blank" rel="noreferrer">
           {name}
@@ -295,55 +419,43 @@ export default function Style15() {
   return (
     <>
       <Head>
-        <title>{`${LANDING.NAME} — Poster Style 15: Duotone Anime`}</title>
+        <title>{`${LANDING.NAME}: Style 15, Duotone Anime`}</title>
         <meta name="description" content={LANDING.META_DESCRIPTION} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Saira+Extra+Condensed:wght@700;800;900&display=swap"
           rel="stylesheet"
         />
       </Head>
 
+      {/* worn-edge filter for the display type, defined once */}
+      <svg className={styles.filterDefs} aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="s15a-worn" x="-3%" y="-3%" width="106%" height="106%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.055 0.09"
+              numOctaves="2"
+              seed="11"
+              result="noise"
+            />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" />
+          </filter>
+        </defs>
+      </svg>
+
       <div className={styles.page}>
-        <main className={styles.sheet}>
-          {/* ---------- Hero panel ---------- */}
+        <main>
+          {/* ---------- Hero: layout C, name in a column ---------- */}
           <header className={styles.hero}>
-            <div className={styles.spineBar}>
-              <span>Vol. 15</span>
-              <span className={styles.spineNote}>One-hue manga print · vermilion + charcoal</span>
-              <span>{LANDING.ROLE}</span>
-            </div>
-
-            <div className={styles.heroPanel}>
-              <p className={styles.verticalCaption} aria-hidden="true">
-                Portfolio volume — printed in one hue
+            <div className={styles.heroTop}>
+              <p className={styles.heroLabel}>
+                {LANDING.ROLE}
+                <span className={styles.heroLabelRule} aria-hidden="true" />
+                Style 15 of 34
               </p>
-              <div className={styles.figureWrap}>
-                <BuilderFigure />
-                <p className={styles.figureCaption}>
-                  Original drawn builder character. Not a portrait of {firstName}.
-                </p>
-              </div>
-
-              <div className={styles.heroText}>
-                <p className={styles.kicker}>
-                  {LANDING.ROLE} · {PRODUCTS.length} chapters · {TECHSTACK.ICONS.length} tools
-                </p>
-                <div className={styles.speechBubble}>
-                  <p>
-                    {LANDING.CONTENT}{" "}
-                    <strong>accessible, lightweight, scalable, fast, secure, responsive</strong>{" "}
-                    — the full list is printed below.
-                  </p>
-                </div>
-                <div className={styles.narratorBox}>
-                  <p className={styles.narratorLabel}>Narrator</p>
-                  <p>{LANDING.EXTRAS}</p>
-                </div>
-              </div>
-
               <h1 className={styles.name} aria-label={LANDING.NAME}>
                 <span className={styles.nameFirst} aria-hidden="true">
                   {firstName}
@@ -352,197 +464,202 @@ export default function Style15() {
                   {surname}
                 </span>
               </h1>
-              <p className={styles.volumeNote}>
-                Volume and chapter numbers are design labels. Every other number on this
-                sheet is a true count from the portfolio data.
+              <ProfileFigure />
+              <p className={styles.figureNote}>
+                An original character, drawn in code for this sheet. Not a
+                portrait of {firstName}.
               </p>
             </div>
 
-            <ContactStrip label="Contact links" />
-
-            <div className={styles.keywordWall}>
-              <p className={styles.keywordIntro}>
-                {LANDING.CONTENT} software that is —{" "}
-                <span className={styles.keywordCount}>
-                  all {LANDING.KEYWORDS.length} qualities, verbatim:
-                </span>
-              </p>
-              <ul className={styles.keywords}>
-                {LANDING.KEYWORDS.map((keyword, i) => (
-                  <li key={keyword} className={i % 3 === 0 ? styles.keywordHot : undefined}>
-                    {keyword}
-                  </li>
-                ))}
-              </ul>
+            <div className={styles.heroFoot}>
+              <div className={styles.heroIntro}>
+                <p className={styles.intro}>{LANDING.CONTENT}</p>
+                <ContactLinks label="Contact links" />
+              </div>
+              <div className={styles.heroSynopsis}>
+                <p className={styles.counts}>
+                  {PRODUCTS.length} projects · {TECHSTACK.ICONS.length} tools ·{" "}
+                  {LANDING.KEYWORDS.length} qualities, printed below
+                </p>
+                <p className={styles.synopsis}>{LANDING.EXTRAS}</p>
+              </div>
             </div>
           </header>
 
-          {/* ---------- Chapters ---------- */}
-          <section className={styles.section} aria-labelledby="s15-chapters">
-            <div className={styles.sectionHead}>
-              <p className={styles.sectionKicker}>The story so far</p>
-              <h2 id="s15-chapters" className={styles.sectionTitle}>
-                Chapters <span>01–{pad(PRODUCTS.length)}</span>
+          {/* ---------- Keywords ---------- */}
+          <section className={styles.keywordsSection} aria-labelledby="s15a-keywords">
+            <h2 id="s15a-keywords" className={styles.smallHead}>
+              Software that is
+            </h2>
+            <ul className={styles.keywords}>
+              {LANDING.KEYWORDS.map((keyword, i) => (
+                <li
+                  key={keyword}
+                  className={
+                    i % 5 === 2
+                      ? styles.keywordHue
+                      : i % 5 === 4
+                        ? styles.keywordTint
+                        : undefined
+                  }>
+                  {keyword}
+                  {i < LANDING.KEYWORDS.length - 1 ? (
+                    <span className={styles.keywordSep} aria-hidden="true">
+                      {" /"}
+                    </span>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* ---------- Work ---------- */}
+          <section className={styles.workSection} aria-labelledby="s15a-work">
+            <div className={styles.workHead}>
+              <p className={styles.smallHead}>The work</p>
+              <h2 id="s15a-work" className={styles.bigHead}>
+                Projects
               </h2>
-              <p className={styles.sectionNote}>
-                Eight projects, printed as manga chapters. Thumbnails are duotoned into
-                the same vermilion run; the rest are drawn motifs.
+              <p className={styles.headNote}>
+                {PRODUCTS.length} projects, printed in the same violet ink.
+                Two carry their own screenshots, graded into the hue; the
+                rest are drawn compositions.
               </p>
             </div>
 
-            {PRODUCTS.map((product, index) => {
-              const thumbnail =
-                "THUMBNAIL" in product.LINKS ? product.LINKS.THUMBNAIL : "";
-              return (
-                <article
-                  key={product.TITLE}
-                  className={`${styles.chapter} ${index % 2 ? styles.chapterFlip : ""}`}>
-                  <div className={styles.chapterTab} aria-hidden="true">
-                    Chapter {pad(index + 1)}
-                  </div>
-                  <figure className={styles.chapterFigure}>
-                    {thumbnail ? (
-                      <span className={styles.thumbWrap}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={thumbnail}
-                          alt={`Screenshot thumbnail for ${product.TITLE}`}
-                          loading="lazy"
-                        />
-                      </span>
-                    ) : (
-                      <ChapterMotif index={index} title={product.TITLE} />
-                    )}
-                    <figcaption>
-                      {thumbnail
-                        ? `${product.TITLE}, screenshot printed in one hue.`
-                        : `${product.TITLE}, drawn chapter motif.`}
-                    </figcaption>
-                  </figure>
-                  <div className={styles.chapterBody}>
-                    <h3 className={styles.chapterTitle}>{product.TITLE}</h3>
+            <div className={styles.projects}>
+              {PRODUCTS.map((product, index) => {
+                const thumbnail =
+                  "THUMBNAIL" in product.LINKS ? product.LINKS.THUMBNAIL : "";
+                return (
+                  <article
+                    key={product.TITLE}
+                    className={`${styles.project} ${styles[`project${index + 1}`]}`}>
+                    <figure className={styles.projectFigure}>
+                      {thumbnail ? (
+                        <span className={styles.thumbWrap}>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={thumbnail}
+                            alt={`Screenshot thumbnail for ${product.TITLE}`}
+                            loading="lazy"
+                          />
+                          <span className={styles.thumbInk} aria-hidden="true" />
+                        </span>
+                      ) : (
+                        <ProjectMotif index={index - 2} title={product.TITLE} />
+                      )}
+                      <figcaption>
+                        {thumbnail
+                          ? `${product.TITLE}, screenshot graded into violet.`
+                          : `${product.TITLE}, drawn print composition.`}
+                      </figcaption>
+                    </figure>
+                    <p className={styles.projectIndex} aria-hidden="true">
+                      {pad(index + 1)}
+                    </p>
+                    <h3 className={styles.projectTitle}>{product.TITLE}</h3>
                     {product.CONTENT.map((paragraph) => (
-                      <p key={paragraph} className={styles.captionPanel}>
+                      <p key={paragraph} className={styles.projectBody}>
                         {paragraph}
                       </p>
                     ))}
-                    <p className={styles.stackLabel}>
-                      Equipment used · {product.STACK.length} items
+                    <p className={styles.stackLine}>
+                      <span className={styles.stackLabel}>Stack</span>
+                      {product.STACK.map(prettyTechName).join(" / ")}
                     </p>
-                    <ul className={styles.stackTags}>
-                      {product.STACK.map((tech) => (
-                        <li key={tech}>{prettyTechName(tech)}</li>
-                      ))}
-                    </ul>
-                    <div className={styles.chapterLinks}>
+                    <div className={styles.projectLinks}>
                       {product.LINKS.LINK ? (
                         <a href={product.LINKS.LINK} target="_blank" rel="noreferrer">
-                          Read live ↗
+                          Live site <span aria-hidden="true">↗</span>
                         </a>
                       ) : null}
                       {product.LINKS.CODE ? (
                         <a href={product.LINKS.CODE} target="_blank" rel="noreferrer">
-                          Source code ↗
+                          Source <span aria-hidden="true">↗</span>
                         </a>
                       ) : null}
                       {product.LINKS.VIDEO ? (
                         <a href={product.LINKS.VIDEO} target="_blank" rel="noreferrer">
-                          Watch demo ↗
+                          Demo video <span aria-hidden="true">↗</span>
                         </a>
                       ) : null}
                     </div>
-                  </div>
-                </article>
-              );
-            })}
+                  </article>
+                );
+              })}
+            </div>
           </section>
 
-          {/* ---------- Character file / about ---------- */}
-          <section className={styles.section} aria-labelledby="s15-origin">
-            <div className={styles.sectionHead}>
-              <p className={styles.sectionKicker}>Character file</p>
-              <h2 id="s15-origin" className={styles.sectionTitle}>
-                Origin <span>story</span>
+          {/* ---------- About, on grey stock ---------- */}
+          <section className={styles.aboutSection} aria-labelledby="s15a-about">
+            <div className={styles.aboutHead}>
+              <p className={styles.smallHeadDark}>The person</p>
+              <h2 id="s15a-about" className={styles.bigHeadDark}>
+                {ABOUT.TITLE}
               </h2>
-              <p className={styles.sectionNote}>
-                {ABOUT.TITLE}, in the character&rsquo;s own panels. The drawn figure on
-                the cover is an original character, not a portrait.
-              </p>
             </div>
-
-            <div className={styles.originGrid}>
-              <div className={styles.originBlock}>
-                <h3 className={styles.originLabel}>Speech panels · first person</h3>
+            <div className={styles.aboutGrid}>
+              <div className={`${styles.aboutBlock} ${styles.aboutBlock1}`}>
                 {paragraphs(ABOUT.CONTENT1).map((paragraph) => (
-                  <p key={paragraph} className={styles.speechPanel}>
-                    {paragraph}
-                  </p>
+                  <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
-              <div className={styles.originBlock}>
-                <h3 className={styles.originLabel}>Narrator panels · third person</h3>
+              <div className={`${styles.aboutBlock} ${styles.aboutBlock2}`}>
                 {paragraphs(ABOUT.CONTENT2).map((paragraph) => (
-                  <p key={paragraph} className={styles.narratorPanel}>
-                    {paragraph}
-                  </p>
+                  <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
-              <div className={styles.originBlock}>
-                <h3 className={styles.originLabel}>Diary panels · off duty</h3>
+              <div className={`${styles.aboutBlock} ${styles.aboutBlock3}`}>
                 {paragraphs(ABOUT.CONTENT3).map((paragraph) => (
-                  <p key={paragraph} className={styles.diaryPanel}>
-                    {paragraph}
-                  </p>
+                  <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
             </div>
-
-            <div className={styles.trainingStamp}>
-              <p className={styles.stampLabel}>Training arc</p>
-              <p className={styles.stampSchool}>{EDUCATION.TITLE}</p>
-              <p className={styles.stampDegree}>{EDUCATION.DEGREE}</p>
+            <div className={styles.education}>
+              <p className={styles.smallHeadDark}>Education</p>
+              <p className={styles.educationSchool}>{EDUCATION.TITLE}</p>
+              <p className={styles.educationDegree}>{EDUCATION.DEGREE}</p>
             </div>
           </section>
 
-          {/* ---------- Equipment index / stack ---------- */}
-          <section className={styles.section} aria-labelledby="s15-equipment">
-            <div className={styles.sectionHead}>
-              <p className={styles.sectionKicker}>Character sheet</p>
-              <h2 id="s15-equipment" className={styles.sectionTitle}>
-                Equipment <span>index</span>
+          {/* ---------- Tech stack ---------- */}
+          <section className={styles.stackSection} aria-labelledby="s15a-stack">
+            <div className={styles.stackHead}>
+              <p className={styles.smallHead}>The kit</p>
+              <h2 id="s15a-stack" className={styles.bigHead}>
+                Tech stack
               </h2>
-              <p className={styles.sectionNote}>
-                All {TECHSTACK.ICONS.length} tools in the kit, slot by slot. Slots are an
-                index only, not a proficiency rating.
+              <p className={styles.headNote}>
+                All {TECHSTACK.ICONS.length} tools, numbered as an index
+                only, not a proficiency rating.
               </p>
             </div>
-            <ol className={styles.equipmentGrid}>
+            <ol className={styles.stackGrid}>
               {TECHSTACK.ICONS.map((tech, index) => (
-                <li key={tech} className={index % 5 === 0 ? styles.slotHot : undefined}>
-                  <span className={styles.slotNumber} aria-hidden="true">
+                <li key={tech}>
+                  <span className={styles.stackNumber} aria-hidden="true">
                     {pad(index + 1)}
                   </span>
-                  <span className={styles.slotName}>{prettyTechName(tech)}</span>
+                  <span className={styles.stackName}>{prettyTechName(tech)}</span>
                 </li>
               ))}
             </ol>
           </section>
 
-          {/* ---------- Bonus chapters / blog ---------- */}
-          <section className={styles.section} aria-labelledby="s15-bonus">
-            <div className={styles.sectionHead}>
-              <p className={styles.sectionKicker}>After the main story</p>
-              <h2 id="s15-bonus" className={styles.sectionTitle}>
-                Bonus <span>chapters</span>
-              </h2>
-            </div>
-            <div className={styles.bonusGrid}>
-              {BLOGPOSTS.map((post, index) => (
-                <article key={post.LINK} className={styles.bonusPanel}>
-                  <p className={styles.bonusTab} aria-hidden="true">
-                    Bonus {pad(index + 1)}
+          {/* ---------- Writing ---------- */}
+          <section className={styles.blogSection} aria-labelledby="s15a-writing">
+            <p className={styles.smallHead}>After the work</p>
+            <h2 id="s15a-writing" className={styles.bigHead}>
+              Writing
+            </h2>
+            <div className={styles.posts}>
+              {BLOGPOSTS.map((post) => (
+                <article key={post.LINK} className={styles.post}>
+                  <p className={styles.postMeta}>
+                    {post.LINK.includes("dev.to") ? "dev.to" : "GitHub"}
                   </p>
-                  <h3 className={styles.bonusTitle}>
+                  <h3 className={styles.postTitle}>
                     <a href={post.LINK} target="_blank" rel="noreferrer">
                       {post.TITLE} <span aria-hidden="true">↗</span>
                     </a>
@@ -556,11 +673,15 @@ export default function Style15() {
             <p className={styles.colophonName}>
               {LANDING.NAME} · {LANDING.ROLE}
             </p>
-            <p>
-              Vol. 15, one-hue print: vermilion and charcoal on grey stock, grain through
-              every ink. Character drawn in code for this sheet.
+            <p className={styles.colophonNote}>
+              Style 15 of 34, duotone anime: one violet ink and a charcoal
+              on charcoal grit, one grain through every ink. The character
+              and the print compositions are drawn in code; no photograph
+              was generated or borrowed, and no existing character is
+              copied. The only pictures are the two project screenshots
+              above, graded into the hue.
             </p>
-            <ContactStrip label="Contact links, colophon" />
+            <ContactLinks label="Contact links, colophon" />
           </footer>
         </main>
         <FavoritesFooter />

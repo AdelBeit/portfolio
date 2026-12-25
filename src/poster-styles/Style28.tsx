@@ -10,6 +10,19 @@ import {
 import { FavoritesFooter, StylePager } from "./StylePager";
 import styles from "../../styles/Style28.module.css";
 
+/*
+  Style 28, Bauhaus / De Stijl, Path A.
+  There is no create-graphics catalogue reference for this look, so the
+  art direction is built from first principles: the portfolio drawn as
+  the floor plan of a small house for the work. Everything is
+  orthogonal. Black lines are walls and they overshoot their junctions
+  the way De Stijl planes slide past one another; red, blue and yellow
+  are flat rectangular planes, never decoration pasted on top. There
+  are no circles, no triangles and no diagonals anywhere on the sheet.
+  Colour never carries meaning alone: every coloured plane also has a
+  number, a label or a word on it.
+*/
+
 const contactLinks = [
   ["GitHub", ABOUT.LINKS.GITHUB],
   ["LinkedIn", ABOUT.LINKS.LINKEDIN],
@@ -42,22 +55,49 @@ function prettyTechName(name: string) {
   return names[name] || name.replace(/^\w/, (letter) => letter.toUpperCase());
 }
 
-const shapeClasses = [styles.shapeCircle, styles.shapeSquare, styles.shapeTriangle, styles.shapeBar];
-const colourClasses = [styles.colourRed, styles.colourBlue, styles.colourBlack, styles.colourYellow];
-
-function ShapeMark({ index }: { index: number }) {
+/* The plan of the house, drawn once in the hero. Walls overshoot,
+   planes slide past the walls, doorways are gaps in the black. */
+function HeroPlan() {
   return (
-    <span
+    <svg
+      viewBox="0 0 560 480"
+      className={styles.planSvg}
       aria-hidden="true"
-      className={`${styles.shapeMark} ${shapeClasses[index % 4]} ${colourClasses[index % 4]}`}
-    />
+      focusable="false">
+      {/* sliding planes, behind and past the walls */}
+      <rect x="352" y="0" width="150" height="196" fill="#c8102e" />
+      <rect x="0" y="330" width="212" height="150" fill="#1e3fae" />
+      <rect x="428" y="300" width="132" height="110" fill="#f2c200" />
+      <rect x="96" y="52" width="150" height="96" fill="#e9edf8" />
+      {/* outer walls, with a doorway gap low on the right */}
+      <rect x="64" y="64" width="400" height="14" fill="#141414" />
+      <rect x="64" y="64" width="14" height="340" fill="#141414" />
+      <rect x="64" y="390" width="400" height="14" fill="#141414" />
+      <rect x="450" y="64" width="14" height="196" fill="#141414" />
+      <rect x="450" y="318" width="14" height="86" fill="#141414" />
+      {/* partitions, overshooting their junctions */}
+      <rect x="262" y="40" width="12" height="240" fill="#141414" />
+      <rect x="40" y="252" width="300" height="12" fill="#141414" />
+      <rect x="356" y="252" width="12" height="176" fill="#141414" />
+      {/* furniture as plain rectangles: table, bench, shelf */}
+      <rect x="104" y="292" width="118" height="58" fill="none" stroke="#141414" strokeWidth="8" />
+      <rect x="300" y="104" width="104" height="26" fill="#141414" />
+      <rect x="104" y="176" width="26" height="52" fill="#c8102e" />
+      <rect x="392" y="292" width="40" height="40" fill="#141414" />
+      {/* dimension line under the plan */}
+      <rect x="64" y="448" width="400" height="4" fill="#141414" />
+      <rect x="64" y="436" width="4" height="28" fill="#141414" />
+      <rect x="260" y="436" width="4" height="28" fill="#141414" />
+      <rect x="460" y="436" width="4" height="28" fill="#141414" />
+    </svg>
   );
 }
 
-/* One individually drawn geometric motif per project study. */
-function ProjectMotif({ index }: { index: number }) {
+/* One rectangular motif per room, drawn in the plan language.
+   No circles, no diagonals: each product reduced to its plan. */
+function RoomMotif({ index }: { index: number }) {
   const common = {
-    viewBox: "0 0 320 220",
+    viewBox: "0 0 640 300",
     className: styles.motifSvg,
     "aria-hidden": true,
     focusable: false,
@@ -65,129 +105,132 @@ function ProjectMotif({ index }: { index: number }) {
 
   switch (index) {
     case 0:
-      /* Jamroom: concentric sound circles struck by instrument bars. */
+      /* Jamroom: concentric rectangular rooms, instrument bars right. */
       return (
         <svg {...common}>
-          <circle cx="118" cy="110" r="86" fill="none" stroke="#141414" strokeWidth="10" />
-          <circle cx="118" cy="110" r="58" fill="none" stroke="#c8102e" strokeWidth="10" />
-          <circle cx="118" cy="110" r="30" fill="#1e3fae" />
-          <rect x="228" y="30" width="18" height="160" fill="#141414" />
-          <rect x="256" y="62" width="18" height="128" fill="#f2c200" />
-          <rect x="284" y="94" width="18" height="96" fill="#c8102e" />
-          <path d="M20 196 L300 24" stroke="#141414" strokeWidth="6" />
+          <rect x="70" y="30" width="300" height="240" fill="none" stroke="#141414" strokeWidth="12" />
+          <rect x="120" y="70" width="200" height="160" fill="none" stroke="#c8102e" strokeWidth="12" />
+          <rect x="170" y="110" width="100" height="80" fill="#1e3fae" />
+          <rect x="440" y="30" width="26" height="240" fill="#141414" />
+          <rect x="492" y="80" width="26" height="190" fill="#f2c200" />
+          <rect x="544" y="130" width="26" height="140" fill="#c8102e" />
         </svg>
       );
     case 1:
-      /* Shift Calendarizer: calendar squares cut by one diagonal. */
+      /* Shift Calendarizer: a calendar of square rooms, three filled. */
       return (
         <svg {...common}>
-          {[0, 1, 2, 3].map((col) =>
+          {[0, 1, 2, 3, 4, 5].map((col) =>
             [0, 1, 2].map((row) => (
               <rect
                 key={`${col}-${row}`}
-                x={28 + col * 68}
-                y={26 + row * 58}
-                width="52"
-                height="42"
+                x={56 + col * 92}
+                y={36 + row * 80}
+                width="72"
+                height="60"
                 fill={
-                  (col + row) % 5 === 0
+                  col === 1 && row === 0
                     ? "#c8102e"
-                    : (col * 3 + row) % 4 === 0
+                    : col === 4 && row === 1
                       ? "#f2c200"
-                      : "none"
+                      : col === 2 && row === 2
+                        ? "#1e3fae"
+                        : "#ffffff"
                 }
                 stroke="#141414"
-                strokeWidth="6"
+                strokeWidth="7"
               />
             ))
           )}
-          <path d="M8 208 L312 12" stroke="#1e3fae" strokeWidth="12" />
-          <circle cx="292" cy="188" r="20" fill="#141414" />
         </svg>
       );
     case 2:
-      /* Shelter Donation Manager: house of triangle roof, semicircle door. */
+      /* Shelter Donation Manager: a house built of stepped rectangles. */
       return (
         <svg {...common}>
-          <path d="M160 18 L300 118 L20 118 Z" fill="#c8102e" />
-          <rect x="58" y="118" width="204" height="84" fill="none" stroke="#141414" strokeWidth="10" />
-          <path d="M124 202 L124 158 A36 36 0 0 1 196 158 L196 202 Z" fill="#1e3fae" />
-          <circle cx="92" cy="146" r="13" fill="#f2c200" />
-          <rect x="216" y="134" width="26" height="26" fill="#141414" />
-          <rect x="0" y="202" width="320" height="10" fill="#141414" />
+          <rect x="260" y="24" width="120" height="34" fill="#c8102e" />
+          <rect x="196" y="58" width="248" height="34" fill="#c8102e" />
+          <rect x="132" y="92" width="376" height="34" fill="#141414" />
+          <rect x="164" y="126" width="312" height="140" fill="#ffffff" stroke="#141414" strokeWidth="10" />
+          <rect x="282" y="176" width="76" height="90" fill="#1e3fae" />
+          <rect x="196" y="156" width="44" height="44" fill="#f2c200" stroke="#141414" strokeWidth="6" />
+          <rect x="404" y="156" width="44" height="44" fill="#141414" />
+          <rect x="96" y="266" width="448" height="10" fill="#141414" />
         </svg>
       );
     case 3:
-      /* Scrabble Buddy: letter-tile squares on a diagonal. */
+      /* Scrabble Buddy: letter tiles climbing in orthogonal steps. */
       return (
         <svg {...common}>
-          <rect x="26" y="128" width="64" height="64" fill="#f2c200" stroke="#141414" strokeWidth="6" />
-          <rect x="102" y="96" width="64" height="64" fill="#ffffff" stroke="#141414" strokeWidth="6" />
-          <rect x="178" y="64" width="64" height="64" fill="#c8102e" stroke="#141414" strokeWidth="6" />
-          <rect x="254" y="32" width="52" height="52" fill="#1e3fae" stroke="#141414" strokeWidth="6" />
-          <circle cx="58" cy="160" r="12" fill="#141414" />
-          <path d="M118 144 L150 112 M134 144 L134 112" stroke="#141414" strokeWidth="7" />
-          <circle cx="210" cy="96" r="13" fill="#ffffff" />
-          <path d="M266 70 L294 42" stroke="#ffffff" strokeWidth="7" />
-          <rect x="26" y="204" width="280" height="8" fill="#141414" />
+          <rect x="56" y="196" width="84" height="84" fill="#f2c200" stroke="#141414" strokeWidth="7" />
+          <rect x="168" y="150" width="84" height="84" fill="#ffffff" stroke="#141414" strokeWidth="7" />
+          <rect x="280" y="104" width="84" height="84" fill="#c8102e" stroke="#141414" strokeWidth="7" />
+          <rect x="392" y="58" width="84" height="84" fill="#1e3fae" stroke="#141414" strokeWidth="7" />
+          <rect x="504" y="24" width="62" height="62" fill="#141414" />
+          <rect x="86" y="226" width="24" height="24" fill="#141414" />
+          <rect x="310" y="134" width="24" height="24" fill="#ffffff" />
+          <rect x="56" y="288" width="528" height="8" fill="#141414" />
         </svg>
       );
     case 4:
-      /* Audiobook Generator: waveform bars under a semicircle. */
+      /* Audiobook Generator: a shelf bar over waveform columns. */
       return (
         <svg {...common}>
-          <path d="M60 92 A100 100 0 0 1 260 92 Z" fill="#1e3fae" />
-          <circle cx="160" cy="92" r="22" fill="#f2c200" />
-          {[44, 84, 124, 164, 204, 244].map((x, i) => (
+          <rect x="70" y="40" width="500" height="30" fill="#1e3fae" />
+          <rect x="292" y="40" width="56" height="56" fill="#f2c200" stroke="#141414" strokeWidth="6" />
+          {[70, 140, 210, 280, 350, 420, 490].map((x, i) => (
             <rect
               key={x}
               x={x}
-              y={118 + (i % 3) * 14}
-              width="20"
-              height={76 - (i % 3) * 28}
+              y={270 - [90, 150, 70, 170, 100, 140, 80][i]}
+              width="40"
+              height={[90, 150, 70, 170, 100, 140, 80][i]}
               fill={i % 3 === 0 ? "#c8102e" : i % 3 === 1 ? "#141414" : "#f2c200"}
             />
           ))}
-          <rect x="20" y="202" width="280" height="8" fill="#141414" />
+          <rect x="40" y="270" width="560" height="10" fill="#141414" />
         </svg>
       );
     case 5:
-      /* Smart Autofill: form rectangles filled by a diagonal arrow. */
+      /* Smart Autofill: form fields filled one after another. */
       return (
         <svg {...common}>
-          <rect x="34" y="26" width="190" height="168" fill="#ffffff" stroke="#141414" strokeWidth="8" />
-          <rect x="56" y="50" width="146" height="26" fill="#f2c200" stroke="#141414" strokeWidth="5" />
-          <rect x="56" y="94" width="146" height="26" fill="#1e3fae" />
-          <rect x="56" y="138" width="96" height="26" fill="#c8102e" />
-          <path d="M236 196 L306 62" stroke="#141414" strokeWidth="12" />
-          <path d="M306 62 L268 66 L300 96 Z" fill="#141414" />
-          <circle cx="262" cy="172" r="18" fill="#f2c200" stroke="#141414" strokeWidth="6" />
+          <rect x="90" y="26" width="340" height="248" fill="#ffffff" stroke="#141414" strokeWidth="10" />
+          <rect x="122" y="56" width="276" height="42" fill="#f2c200" stroke="#141414" strokeWidth="6" />
+          <rect x="122" y="122" width="276" height="42" fill="#1e3fae" />
+          <rect x="122" y="188" width="180" height="42" fill="#c8102e" />
+          <rect x="470" y="122" width="96" height="26" fill="#141414" />
+          <rect x="540" y="96" width="26" height="78" fill="#141414" />
+          <rect x="470" y="206" width="52" height="52" fill="#f2c200" stroke="#141414" strokeWidth="6" />
         </svg>
       );
     case 6:
-      /* Icon Ether: scattered primary shapes in motion. */
+      /* Icon Ether: rectangles of many sizes adrift in one room. */
       return (
         <svg {...common}>
-          <circle cx="66" cy="58" r="34" fill="#c8102e" />
-          <rect x="140" y="26" width="52" height="52" fill="#1e3fae" />
-          <path d="M262 22 L308 92 L216 92 Z" fill="#f2c200" stroke="#141414" strokeWidth="5" />
-          <path d="M36 196 A44 44 0 0 1 124 196 Z" fill="#141414" />
-          <rect x="158" y="126" width="76" height="18" fill="#c8102e" transform="rotate(-24 196 135)" />
-          <circle cx="272" cy="160" r="26" fill="none" stroke="#141414" strokeWidth="9" />
-          <rect x="120" y="182" width="34" height="34" fill="#f2c200" stroke="#141414" strokeWidth="5" />
+          <rect x="40" y="24" width="560" height="252" fill="none" stroke="#141414" strokeWidth="10" />
+          <rect x="84" y="64" width="72" height="72" fill="#c8102e" />
+          <rect x="212" y="44" width="48" height="48" fill="#1e3fae" />
+          <rect x="320" y="84" width="96" height="40" fill="#f2c200" stroke="#141414" strokeWidth="6" />
+          <rect x="484" y="52" width="58" height="58" fill="#141414" />
+          <rect x="120" y="190" width="110" height="34" fill="#1e3fae" />
+          <rect x="292" y="168" width="54" height="54" fill="#ffffff" stroke="#141414" strokeWidth="7" />
+          <rect x="420" y="176" width="84" height="84" fill="#c8102e" />
+          <rect x="540" y="196" width="34" height="34" fill="#f2c200" stroke="#141414" strokeWidth="5" />
         </svg>
       );
     default:
-      /* Bord: film-frame rectangles with a screening circle. */
+      /* Bord: a row of film frames, one of them lit. */
       return (
         <svg {...common}>
-          <rect x="24" y="34" width="272" height="152" fill="#141414" />
-          <rect x="44" y="54" width="72" height="112" fill="#f5f0e6" />
-          <rect x="132" y="54" width="72" height="112" fill="#c8102e" />
-          <rect x="220" y="54" width="56" height="112" fill="#1e3fae" />
-          <circle cx="80" cy="110" r="24" fill="#f2c200" />
-          <path d="M150 84 L188 110 L150 136 Z" fill="#ffffff" />
-          <rect x="236" y="78" width="24" height="64" fill="#f5f0e6" />
+          <rect x="48" y="48" width="544" height="204" fill="#141414" />
+          <rect x="80" y="80" width="112" height="140" fill="#fafaf7" />
+          <rect x="224" y="80" width="112" height="140" fill="#c8102e" />
+          <rect x="368" y="80" width="112" height="140" fill="#1e3fae" />
+          <rect x="512" y="80" width="48" height="140" fill="#f2c200" />
+          <rect x="112" y="118" width="48" height="64" fill="#f2c200" stroke="#141414" strokeWidth="6" />
+          <rect x="256" y="118" width="48" height="64" fill="#ffffff" />
+          <rect x="400" y="118" width="48" height="64" fill="#fafaf7" />
         </svg>
       );
   }
@@ -195,31 +238,42 @@ function ProjectMotif({ index }: { index: number }) {
 
 function ProductLinks({ product }: { product: (typeof PRODUCTS)[number] }) {
   return (
-    <div className={styles.studyLinks}>
+    <div className={styles.roomLinks}>
       {product.LINKS.LINK ? (
-        <a className={styles.linkBlue} href={product.LINKS.LINK} target="_blank" rel="noreferrer">
-          Live site <span aria-hidden="true">↗</span>
+        <a className={styles.linkLive} href={product.LINKS.LINK} target="_blank" rel="noreferrer">
+          Live site <span aria-hidden="true">→</span>
         </a>
       ) : null}
       {product.LINKS.CODE ? (
-        <a className={styles.linkBlack} href={product.LINKS.CODE} target="_blank" rel="noreferrer">
-          Code <span aria-hidden="true">↗</span>
+        <a className={styles.linkCode} href={product.LINKS.CODE} target="_blank" rel="noreferrer">
+          Code <span aria-hidden="true">→</span>
         </a>
       ) : null}
       {product.LINKS.VIDEO ? (
-        <a className={styles.linkRed} href={product.LINKS.VIDEO} target="_blank" rel="noreferrer">
-          Video <span aria-hidden="true">↗</span>
+        <a className={styles.linkVideo} href={product.LINKS.VIDEO} target="_blank" rel="noreferrer">
+          Video <span aria-hidden="true">→</span>
         </a>
       ) : null}
     </div>
   );
 }
 
-const aboutColumns = [
-  { shape: "circle", voice: "First person", text: ABOUT.CONTENT1 },
-  { shape: "square", voice: "Third person", text: ABOUT.CONTENT2 },
-  { shape: "triangle", voice: "First person, continued", text: ABOUT.CONTENT3 },
+const aboutRooms = [
+  { label: "room a", voice: "in my words", text: ABOUT.CONTENT1 },
+  { label: "room b", voice: "in their words", text: ABOUT.CONTENT2 },
+  { label: "room c", voice: "in my words, continued", text: ABOUT.CONTENT3 },
 ] as const;
+
+/* Curated filled cells in the schedule, so the primaries land
+   asymmetrically instead of on a mechanical every-nth rhythm. */
+const keywordFills: Record<number, string> = {
+  0: styles.fillRed,
+  5: styles.fillBlue,
+  11: styles.fillYellow,
+  17: styles.fillBlack,
+  19: styles.fillRed,
+  24: styles.fillBlue,
+};
 
 export function Style28() {
   return (
@@ -231,219 +285,224 @@ export function Style28() {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Josefin+Sans:wght@500;600;700&display=swap"
           rel="stylesheet"
         />
       </Head>
 
       <main className={styles.page}>
         <div className={styles.sheet}>
-          <div className={styles.topBar}>
-            <span>Style 28</span>
-            <span>Workshop poster · primary geometry</span>
-            <span>
-              {PRODUCTS.length} studies · {LANDING.KEYWORDS.length} qualities ·{" "}
-              {TECHSTACK.ICONS.length} tools
-            </span>
-          </div>
-
+          {/* ---------- the title block ---------- */}
           <header className={styles.hero}>
-            <div className={styles.heroArt} aria-hidden="true">
-              <span className={styles.heroDiagonal} />
-              <span className={styles.heroCircle} />
-              <span className={styles.heroSemicircle} />
-              <span className={styles.heroQuarter} />
-              <span className={styles.heroBarRed} />
-              <span className={styles.heroBarBlack} />
-              <span className={styles.heroTriangle} />
+            <div className={styles.heroName}>
+              <p className={styles.kicker}>
+                <span className={styles.kickerSquare} aria-hidden="true" />
+                style 28 · a house for the work, drawn to measure
+              </p>
+              <h1 className={styles.name} aria-label={LANDING.NAME}>
+                <span>adele</span>
+                <span>
+                  beitvashahi<span className={styles.nameStop} aria-hidden="true" />
+                </span>
+              </h1>
+              <p className={styles.role}>{LANDING.ROLE.toLowerCase()}</p>
+              <p className={styles.dimension} aria-hidden="true">
+                <span>{PRODUCTS.length} rooms</span>
+                <span>{LANDING.KEYWORDS.length} qualities</span>
+                <span>{TECHSTACK.ICONS.length} materials</span>
+              </p>
             </div>
-            <p className={styles.heroMargin} aria-hidden="true">
-              form · colour · construction
-            </p>
-            <p className={styles.heroKicker}>
-              <ShapeMark index={0} /> portfolio as composition
-            </p>
-            <h1 className={styles.name} aria-label={LANDING.NAME}>
-              <span className={styles.nameFirst}>adele</span>
-              <span className={styles.nameSecond}>
-                beitvashahi<span className={styles.nameDot} aria-hidden="true" />
-              </span>
-            </h1>
-            <div className={styles.heroLower}>
-              <p className={styles.roleBlock}>{LANDING.ROLE}</p>
-              <div className={styles.heroCopy}>
-                <p className={styles.intro}>
-                  {LANDING.CONTENT}{" "}
-                  <strong>accessible, fast, secure,</strong> and thoughtfully
-                  written.
-                </p>
-                <p className={styles.extras}>{LANDING.EXTRAS}</p>
-                <p className={styles.heroEducation}>
-                  <ShapeMark index={1} />
-                  {EDUCATION.TITLE} · {EDUCATION.DEGREE}
-                </p>
-              </div>
+
+            <div className={styles.heroPlan}>
+              <HeroPlan />
+              <p className={styles.planCaption}>
+                fig. 1 — plan of the portfolio. walls in black, planes in
+                red, blue and yellow. every room below is built work.
+              </p>
             </div>
-            <nav className={styles.contactBlocks} aria-label="Contact links">
+
+            <div className={styles.heroIntro}>
+              <p className={styles.intro}>
+                {LANDING.CONTENT}{" "}
+                <strong>accessible, fast, secure,</strong> and thoughtfully
+                written.
+              </p>
+              <p className={styles.extras}>{LANDING.EXTRAS}</p>
+            </div>
+
+            <div className={styles.titleBlock}>
+              <dl>
+                <div>
+                  <dt>drawn by</dt>
+                  <dd>{LANDING.NAME.toLowerCase()}</dd>
+                </div>
+                <div>
+                  <dt>trade</dt>
+                  <dd>{LANDING.ROLE.toLowerCase()}</dd>
+                </div>
+                <div>
+                  <dt>trained at</dt>
+                  <dd>
+                    {EDUCATION.TITLE.toLowerCase()} ·{" "}
+                    {EDUCATION.DEGREE.toLowerCase()}
+                  </dd>
+                </div>
+                <div>
+                  <dt>sheet</dt>
+                  <dd>28 of 34 · scale 1:1 · all walls load-bearing</dd>
+                </div>
+              </dl>
+            </div>
+
+            <nav className={styles.contacts} aria-label="Contact links">
               {contactLinks.map(([label, href], index) => (
                 <a
                   key={label}
                   href={href}
-                  className={`${styles.contactBlock} ${styles[`contact${index}`]}`}
+                  className={`${styles.contact} ${styles[`contact${index}`]}`}
                   target={href.startsWith("http") ? "_blank" : undefined}
                   rel="noreferrer">
-                  {label} <span aria-hidden="true">↗</span>
+                  <span>{label}</span>
+                  <span aria-hidden="true" className={styles.contactArrow}>
+                    →
+                  </span>
                 </a>
               ))}
             </nav>
           </header>
 
-          <section className={styles.keywords} aria-labelledby="s28-qualities">
+          {/* ---------- schedule of qualities ---------- */}
+          <section aria-labelledby="s28-qualities">
             <div className={styles.sectionHead}>
-              <span className={styles.sectionMarkRed} aria-hidden="true" />
-              <h2 id="s28-qualities">qualities, indexed by shape</h2>
-              <span className={styles.sectionCount}>
-                {LANDING.KEYWORDS.length} entries
-              </span>
+              <h2 id="s28-qualities">schedule of qualities</h2>
+              <span>{LANDING.KEYWORDS.length} entries, specified</span>
             </div>
-            <ol className={styles.keywordGrid}>
+            <ol className={styles.schedule}>
               {LANDING.KEYWORDS.map((keyword, index) => (
-                <li key={keyword} className={index % 2 === 1 ? styles.keywordOffset : undefined}>
-                  <ShapeMark index={index} />
-                  <span className={styles.keywordNumber}>
+                <li key={keyword} className={keywordFills[index]}>
+                  <span className={styles.cellNumber}>
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span>{keyword}</span>
+                  <span className={styles.cellText}>{keyword}</span>
                 </li>
               ))}
             </ol>
           </section>
 
-          <section className={styles.studies} aria-labelledby="s28-studies">
+          {/* ---------- the rooms: eight products ---------- */}
+          <section aria-labelledby="s28-rooms">
             <div className={styles.sectionHead}>
-              <span className={styles.sectionMarkBlue} aria-hidden="true" />
-              <h2 id="s28-studies">composition studies</h2>
-              <span className={styles.sectionCount}>{PRODUCTS.length} works</span>
+              <h2 id="s28-rooms">the rooms</h2>
+              <span>{PRODUCTS.length} built works, sharing walls</span>
             </div>
-            <p className={styles.studiesIntro}>
-              Eight products, each set as a study in circle, bar, and diagonal.
-              The geometry is the hanging system; the work itself is real and
-              linked.
+            <p className={styles.sectionNote}>
+              Eight products set as rooms in one plan. The black between
+              them is wall, not margin: each room is sized by the work it
+              holds, and every door is a link out to the real thing.
             </p>
-            {PRODUCTS.map((product, index) => {
-              const thumbnail =
-                "THUMBNAIL" in product.LINKS ? product.LINKS.THUMBNAIL : undefined;
-              return (
-                <article
-                  key={product.TITLE}
-                  className={`${styles.study} ${index % 2 === 1 ? styles.studyReverse : ""}`}>
-                  <div className={`${styles.studyNumber} ${styles[`number${index % 4}`]}`}>
-                    <span>{String(index + 1).padStart(2, "0")}</span>
-                    <small>study</small>
-                  </div>
-                  <figure className={styles.studyFigure}>
-                    {thumbnail ? (
-                      <>
-                        <span className={styles.cornerRed} aria-hidden="true" />
-                        <span className={styles.cornerYellow} aria-hidden="true" />
+            <div className={styles.rooms}>
+              {PRODUCTS.map((product, index) => {
+                const thumbnail =
+                  "THUMBNAIL" in product.LINKS ? product.LINKS.THUMBNAIL : undefined;
+                return (
+                  <article
+                    key={product.TITLE}
+                    className={`${styles.room} ${styles[`roomSpan${index % 4}`]} ${styles[`roomTint${index % 4}`]}`}>
+                    <div className={styles.roomHead}>
+                      <span className={styles.roomNumber}>
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <h3>{product.TITLE.toLowerCase()}</h3>
+                      <span className={styles.roomTag} aria-hidden="true">
+                        room {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <figure className={styles.roomFigure}>
+                      {thumbnail ? (
                         <img
                           src={thumbnail}
                           alt={`${product.TITLE} preview`}
                           loading="lazy"
                         />
-                        <span className={styles.studyMark} aria-hidden="true">
-                          <ProjectMotif index={index} />
+                      ) : (
+                        <span className={styles.motifPanel} aria-hidden="true">
+                          <RoomMotif index={index} />
                         </span>
-                      </>
-                    ) : (
-                      <span className={styles.motifPanel} aria-hidden="true">
-                        <ProjectMotif index={index} />
-                      </span>
-                    )}
-                    <figcaption>
-                      {thumbnail
-                        ? `Study ${String(index + 1).padStart(2, "0")} · screenshot in black frame`
-                        : `Study ${String(index + 1).padStart(2, "0")} · drawn composition, no screenshot on file`}
-                    </figcaption>
-                  </figure>
-                  <div className={styles.studyCopy}>
-                    <h3>{product.TITLE.toLowerCase()}</h3>
+                      )}
+                      <figcaption>
+                        {thumbnail
+                          ? `room ${String(index + 1).padStart(2, "0")} · elevation, from the built work`
+                          : `room ${String(index + 1).padStart(2, "0")} · plan drawing, no elevation on file`}
+                      </figcaption>
+                    </figure>
                     {product.CONTENT.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
+                      <p key={paragraph} className={styles.roomText}>
+                        {paragraph}
+                      </p>
                     ))}
+                    <p className={styles.materialsLabel}>
+                      materials — {product.TITLE.toLowerCase()}
+                    </p>
                     <ul
-                      className={styles.studyStack}
+                      className={styles.materials}
                       aria-label={`${product.TITLE} technology stack`}>
-                      {product.STACK.map((tech, techIndex) => (
-                        <li key={tech}>
-                          <ShapeMark index={techIndex + index} />
-                          {prettyTechName(tech)}
-                        </li>
+                      {product.STACK.map((tech) => (
+                        <li key={tech}>{prettyTechName(tech)}</li>
                       ))}
                     </ul>
                     <ProductLinks product={product} />
-                  </div>
-                </article>
-              );
-            })}
+                  </article>
+                );
+              })}
+            </div>
           </section>
 
-          <section className={styles.manifesto} aria-labelledby="s28-manifesto">
+          {/* ---------- about, three rooms and a foundation ---------- */}
+          <section aria-labelledby="s28-about">
             <div className={styles.sectionHead}>
-              <span className={styles.sectionMarkYellow} aria-hidden="true" />
-              <h2 id="s28-manifesto">workshop manifesto</h2>
-              <span className={styles.sectionCount}>three columns</span>
+              <h2 id="s28-about">about the builder</h2>
+              <span>three rooms, one foundation</span>
             </div>
-            <div className={styles.manifestoGrid}>
-              {aboutColumns.map((column, index) => (
-                <article key={column.voice} className={styles.manifestoColumn}>
-                  <p className={styles.manifestoHead}>
-                    <span
-                      aria-hidden="true"
-                      className={`${styles.manifestoShape} ${styles[`manifestoShape${index}`]}`}
-                    />
-                    <span>
-                      {String(index + 1).padStart(2, "0")} · {column.shape} ·{" "}
-                      {column.voice}
-                    </span>
+            <div className={styles.aboutRooms}>
+              {aboutRooms.map((room, index) => (
+                <article
+                  key={room.label}
+                  className={`${styles.aboutRoom} ${styles[`aboutSpan${index}`]}`}>
+                  <p className={styles.aboutHead}>
+                    <span aria-hidden="true" className={styles.aboutSquare} />
+                    {room.label} · {room.voice}
                   </p>
-                  {column.text.split("\n\n").map((paragraph) => (
+                  {room.text.split("\n\n").map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </article>
               ))}
             </div>
-            <div className={styles.educationBlock}>
-              <span className={styles.educationShape} aria-hidden="true" />
-              <div>
-                <p className={styles.educationLabel}>education</p>
-                <p className={styles.educationTitle}>{EDUCATION.TITLE}</p>
-                <p>{EDUCATION.DEGREE}</p>
-              </div>
+            <div className={styles.foundation}>
+              <p className={styles.foundationLabel}>foundation</p>
+              <p className={styles.foundationTitle}>
+                {EDUCATION.TITLE.toLowerCase()}
+              </p>
+              <p className={styles.foundationDegree}>
+                {EDUCATION.DEGREE.toLowerCase()}
+              </p>
             </div>
           </section>
 
-          <section className={styles.stack} aria-labelledby="s28-stack">
+          {/* ---------- materials index: full tech stack ---------- */}
+          <section aria-labelledby="s28-materials">
             <div className={styles.sectionHead}>
-              <span className={styles.sectionMarkBlack} aria-hidden="true" />
-              <h2 id="s28-stack">colour and shape index</h2>
-              <span className={styles.sectionCount}>
-                {TECHSTACK.ICONS.length} tools
-              </span>
+              <h2 id="s28-materials">materials index</h2>
+              <span>{TECHSTACK.ICONS.length} tools on site</span>
             </div>
-            <ol className={styles.stackGrid}>
+            <ol className={styles.materialsIndex}>
               {TECHSTACK.ICONS.map((tech, index) => (
-                <li
-                  key={tech}
-                  className={
-                    index % 9 === 4
-                      ? styles.stackYellow
-                      : index % 9 === 7
-                        ? styles.stackBlue
-                        : undefined
-                  }>
-                  <ShapeMark index={index} />
-                  <span className={styles.stackNumber}>
+                <li key={tech}>
+                  <span
+                    aria-hidden="true"
+                    className={`${styles.materialSquare} ${styles[`square${index % 4}`]}`}
+                  />
+                  <span className={styles.cellNumber}>
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span>{prettyTechName(tech)}</span>
@@ -452,44 +511,50 @@ export function Style28() {
             </ol>
           </section>
 
-          <section className={styles.notes} aria-labelledby="s28-notes">
+          {/* ---------- notices: blog ---------- */}
+          <section aria-labelledby="s28-notes">
             <div className={styles.sectionHead}>
-              <span className={styles.sectionMarkRed} aria-hidden="true" />
-              <h2 id="s28-notes">exhibition notes</h2>
-              <span className={styles.sectionCount}>{BLOGPOSTS.length} notes</span>
+              <h2 id="s28-notes">notices on the wall</h2>
+              <span>{BLOGPOSTS.length} pinned up</span>
             </div>
-            {BLOGPOSTS.map((post, index) => (
-              <a
-                key={post.LINK}
-                className={styles.noteRow}
-                href={post.LINK}
-                target="_blank"
-                rel="noreferrer">
-                <span
-                  aria-hidden="true"
-                  className={index === 0 ? styles.noteSemicircle : styles.noteDiagonal}
-                />
-                <span className={styles.noteNumber}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className={styles.noteTitle}>{post.TITLE}</span>
-                <span aria-hidden="true" className={styles.noteArrow}>
-                  ↗
-                </span>
-              </a>
-            ))}
+            <div className={styles.notices}>
+              {BLOGPOSTS.map((post, index) => (
+                <a
+                  key={post.LINK}
+                  className={styles.notice}
+                  href={post.LINK}
+                  target="_blank"
+                  rel="noreferrer">
+                  <span className={styles.noticeNumber}>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className={styles.noticeTitle}>{post.TITLE}</span>
+                  <span aria-hidden="true" className={styles.noticeArrow}>
+                    →
+                  </span>
+                </a>
+              ))}
+            </div>
           </section>
 
+          {/* ---------- colophon title block ---------- */}
           <footer className={styles.colophon}>
-            <div className={styles.colophonShapes} aria-hidden="true">
-              <span className={styles.colophonCircle} />
-              <span className={styles.colophonSquare} />
-              <span className={styles.colophonTriangle} />
+            <div className={styles.colophonMain}>
+              <p className={styles.colophonName}>
+                {LANDING.NAME.toLowerCase()}
+                <span className={styles.nameStop} aria-hidden="true" />
+              </p>
+              <p className={styles.colophonLine}>
+                {LANDING.ROLE.toLowerCase()} · {EDUCATION.TITLE.toLowerCase()}{" "}
+                · {EDUCATION.DEGREE.toLowerCase()}
+              </p>
+              <p className={styles.colophonNote}>
+                A contemporary portfolio drawn as a plan in primary planes.
+                No historical school, workshop or movement affiliation is
+                claimed; the walls are the hanging system and the work is
+                the house.
+              </p>
             </div>
-            <p className={styles.colophonName}>{LANDING.NAME.toLowerCase()}</p>
-            <p className={styles.colophonRole}>
-              {LANDING.ROLE} · {EDUCATION.TITLE} · {EDUCATION.DEGREE}
-            </p>
             <nav className={styles.colophonLinks} aria-label="Contact links, repeated">
               {contactLinks.map(([label, href]) => (
                 <a
@@ -497,15 +562,10 @@ export function Style28() {
                   href={href}
                   target={href.startsWith("http") ? "_blank" : undefined}
                   rel="noreferrer">
-                  {label} <span aria-hidden="true">↗</span>
+                  {label} <span aria-hidden="true">→</span>
                 </a>
               ))}
             </nav>
-            <p className={styles.colophonNote}>
-              A contemporary portfolio set in primary geometry. No historical
-              school, workshop, or exhibition affiliation is claimed; the
-              shapes are the hanging system, the work is the exhibit.
-            </p>
           </footer>
         </div>
       </main>

@@ -1,5 +1,4 @@
 import Head from "next/head";
-import type { CSSProperties } from "react";
 import {
   ABOUT,
   BLOGPOSTS,
@@ -11,24 +10,23 @@ import {
 import { FavoritesFooter, StylePager } from "./StylePager";
 import styles from "../../styles/Style23.module.css";
 
+/* Style 23, Spectrum gradient, Path A.
+   Layout A, Horizon, on warm paper. The light is a dawn: first light
+   for work that turns ideas into reality. One spectrum sunrise lies
+   flat along a crisp edge across the whole width, hottest at its
+   source just left of centre, dimmer and cooler toward the sides,
+   its near-white core a lens at the source and never a band. Below
+   the edge a short dark band carries the dense block of facts. A
+   second sunrise, as bright and fading farther, stands whole inside
+   the sheet at the foot. Archivo light and regular only, capitals
+   for the name, no mono, no bold, type never in the core. */
+
 const contactLinks = [
   ["GitHub", ABOUT.LINKS.GITHUB],
   ["LinkedIn", ABOUT.LINKS.LINKEDIN],
   ["Resume", ABOUT.LINKS.RESUME],
   ["Email", ABOUT.LINKS.EMAIL],
   ["dev.to", ABOUT.LINKS.DEVDOTTO],
-] as const;
-
-/* The eight project bands sample the column in spectrum order, red to violet. */
-const BANDS = [
-  { name: "Red", from: "#ff2418", to: "#ff6a00" },
-  { name: "Orange", from: "#ff6a00", to: "#ffb300" },
-  { name: "Yellow", from: "#ffb300", to: "#f5e663" },
-  { name: "Green", from: "#8fe63a", to: "#1fd67c" },
-  { name: "Cyan", from: "#1fd67c", to: "#00c2e8" },
-  { name: "Blue", from: "#00a8e8", to: "#2456ff" },
-  { name: "Indigo", from: "#2456ff", to: "#5a2bff" },
-  { name: "Violet", from: "#5a2bff", to: "#a02bff" },
 ] as const;
 
 function prettyTechName(name: string) {
@@ -50,6 +48,21 @@ function prettyTechName(name: string) {
     androidstudio: "Android Studio",
     mui: "MUI",
     tonejs: "Tone.js",
+    airtable: "Airtable",
+    figma: "Figma",
+    github: "GitHub",
+    yarn: "Yarn",
+    npm: "npm",
+    react: "React",
+    typescript: "TypeScript",
+    javascript: "JavaScript",
+    express: "Express",
+    python: "Python",
+    playwright: "Playwright",
+    bootstrap: "Bootstrap",
+    docker: "Docker",
+    git: "Git",
+    netlify: "Netlify",
   };
   return names[name] || name.replace(/^\w/, (letter) => letter.toUpperCase());
 }
@@ -65,504 +78,427 @@ function pad(n: number) {
   return String(n).padStart(2, "0");
 }
 
-/* Fine radial rays around the eclipse disc, drawn once in code. */
-function CoronaRays() {
-  const rays = Array.from({ length: 48 }, (_, i) => {
-    const angle = (i / 48) * Math.PI * 2;
-    const inner = 118;
-    const outer = i % 4 === 0 ? 196 : i % 2 === 0 ? 168 : 146;
-    return {
-      x1: 200 + Math.cos(angle) * inner,
-      y1: 200 + Math.sin(angle) * inner,
-      x2: 200 + Math.cos(angle) * outer,
-      y2: 200 + Math.sin(angle) * outer,
-      opacity: i % 4 === 0 ? 0.5 : 0.26,
-    };
-  });
+function ContactList({ label, dark }: { label: string; dark?: boolean }) {
   return (
-    <svg
-      className={styles.coronaRays}
-      viewBox="0 0 400 400"
-      aria-hidden="true"
-      focusable="false"
+    <nav
+      className={dark ? styles.contactDark : styles.contactRow}
+      aria-label={label}
     >
-      {rays.map((ray, i) => (
-        <line
-          key={i}
-          x1={ray.x1}
-          y1={ray.y1}
-          x2={ray.x2}
-          y2={ray.y2}
-          stroke="#f4ead2"
-          strokeWidth="1"
-          opacity={ray.opacity}
-        />
+      {contactLinks.map(([name, href]) => (
+        <a key={name} href={href} target="_blank" rel="noreferrer">
+          {name}
+        </a>
       ))}
-    </svg>
+    </nav>
   );
 }
 
-/* Individually drawn beam motifs for the plates without a thumbnail.
-   Each uses only its own band of the spectrum. */
-function BeamMotif({ index }: { index: number }) {
+/* Drawn figures for the products without a thumbnail. Ink line only,
+   one small warm mark each; the spectrum stays in the two sunrises
+   and is never spent as a colour code for the work. */
+function ProductFigure({ index, title }: { index: number; title: string }) {
+  const thumbnail = (
+    PRODUCTS[index].LINKS as { THUMBNAIL?: string }
+  ).THUMBNAIL;
+  if (thumbnail) {
+    return (
+      <figure className={styles.figure}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className={styles.thumb}
+          src={thumbnail}
+          alt={`${title} demo thumbnail`}
+          loading="lazy"
+        />
+        <figcaption className={styles.caption}>
+          {title}, demo thumbnail
+        </figcaption>
+      </figure>
+    );
+  }
+
   const common = {
-    viewBox: "0 0 400 250",
+    viewBox: "0 0 400 260",
     className: styles.motif,
     "aria-hidden": true,
     focusable: false,
   } as const;
-  const ink = "#e8e2d4";
-  const faint = "rgba(232,226,212,0.34)";
+  const accent = "#c94a33";
 
-  switch (index) {
-    case 2: /* Shelter Donation Manager: form fields under a prism */
-      return (
-        <svg {...common}>
-          <polygon points="200,28 244,104 156,104" fill="none" stroke={ink} strokeWidth="1.5" />
-          <line x1="60" y1="66" x2="178" y2="66" stroke="currentColor" strokeWidth="3" />
-          <line x1="222" y1="78" x2="348" y2="52" stroke="currentColor" strokeWidth="2" opacity="0.85" />
-          <line x1="222" y1="88" x2="348" y2="86" stroke="currentColor" strokeWidth="2" opacity="0.55" />
-          <line x1="222" y1="98" x2="348" y2="120" stroke="currentColor" strokeWidth="2" opacity="0.3" />
-          <rect x="96" y="132" width="208" height="92" fill="none" stroke={faint} />
-          <rect x="114" y="148" width="172" height="14" fill="none" stroke={faint} />
-          <rect x="114" y="172" width="110" height="14" fill="none" stroke={faint} />
-          <rect x="114" y="196" width="64" height="16" fill="currentColor" opacity="0.9" />
-          <path d="M322 196c-6-9-22-4-22 6 0 9 12 14 22 22 10-8 22-13 22-22 0-10-16-15-22-6z" fill="none" stroke={ink} strokeWidth="1.5" />
-        </svg>
-      );
-    case 3: /* Scrabble Buddy: letter tiles caught in a beam */
-      return (
-        <svg {...common}>
-          <polygon points="40,30 360,96 360,154 40,220" fill="currentColor" opacity="0.13" />
-          {[
-            [86, 84, "S"], [138, 84, "C"], [190, 84, "R"], [242, 84, "A"],
-            [112, 140, "B"], [164, 140, "B"], [216, 140, "L"], [268, 140, "E"],
-          ].map(([x, y, letter]) => (
-            <g key={`${x}-${y}`}>
-              <rect x={x as number} y={y as number} width="44" height="44" fill="#0b0c0f" stroke={ink} strokeWidth="1.25" />
-              <text x={(x as number) + 22} y={(y as number) + 30} textAnchor="middle" fill={ink} fontSize="22" fontFamily="Jost, sans-serif">
-                {letter}
-              </text>
-            </g>
-          ))}
-          <line x1="40" y1="30" x2="360" y2="96" stroke="currentColor" strokeWidth="2" />
-          <line x1="40" y1="220" x2="360" y2="154" stroke="currentColor" strokeWidth="2" opacity="0.6" />
-        </svg>
-      );
-    case 4: /* Audiobook Generator: waveform dispersing into a beam */
-      return (
-        <svg {...common}>
-          <polygon points="196,125 368,44 368,206" fill="currentColor" opacity="0.12" />
-          {Array.from({ length: 15 }, (_, i) => {
-            const h = 26 + Math.abs(Math.sin(i * 1.35)) * 118;
-            return (
-              <rect
-                key={i}
-                x={44 + i * 11}
-                y={125 - h / 2}
-                width="5"
-                height={h}
-                fill={i > 10 ? "currentColor" : ink}
-                opacity={0.45 + i * 0.035}
-              />
-            );
-          })}
-          <circle cx="322" cy="125" r="34" fill="none" stroke={ink} strokeWidth="1.5" />
-          <polygon points="312,108 312,142 342,125" fill="currentColor" />
-          <line x1="196" y1="125" x2="368" y2="44" stroke="currentColor" strokeWidth="2" />
-          <line x1="196" y1="125" x2="368" y2="206" stroke="currentColor" strokeWidth="2" opacity="0.6" />
-        </svg>
-      );
-    case 5: /* Smart Autofill: a beam scanning form fields, cursor at work */
-      return (
-        <svg {...common}>
-          <rect x="70" y="36" width="260" height="178" fill="none" stroke={faint} />
-          <line x1="70" y1="66" x2="330" y2="66" stroke={faint} />
-          <circle cx="88" cy="51" r="4" fill="none" stroke={faint} />
-          <circle cx="106" cy="51" r="4" fill="none" stroke={faint} />
-          {[88, 122, 156].map((y, i) => (
-            <g key={y}>
-              <rect x="92" y={y} width={i === 1 ? 150 : 216} height="20" fill="none" stroke={faint} />
-              <rect x="98" y={y + 6} width={70 + i * 34} height="8" fill="currentColor" opacity={0.85 - i * 0.2} />
-            </g>
-          ))}
-          <polygon points="70,36 330,36 330,92 70,150" fill="currentColor" opacity="0.1" />
-          <line x1="70" y1="150" x2="330" y2="92" stroke="currentColor" strokeWidth="2" />
-          <polygon points="252,168 252,214 266,200 276,222 286,217 276,196 296,196" fill={ink} />
-        </svg>
-      );
-    case 6: /* Icon Ether: scattered shapes refracting */
-      return (
-        <svg {...common}>
-          <line x1="30" y1="125" x2="196" y2="125" stroke="currentColor" strokeWidth="3" />
-          <polygon points="196,66 196,184 262,125" fill="none" stroke={ink} strokeWidth="1.5" />
-          <line x1="238" y1="104" x2="372" y2="52" stroke="currentColor" strokeWidth="2" opacity="0.9" />
-          <line x1="246" y1="125" x2="372" y2="125" stroke="currentColor" strokeWidth="2" opacity="0.55" />
-          <line x1="238" y1="146" x2="372" y2="198" stroke="currentColor" strokeWidth="2" opacity="0.3" />
-          <circle cx="86" cy="58" r="13" fill="none" stroke={ink} strokeWidth="1.5" />
-          <rect x="128" y="176" width="24" height="24" fill="none" stroke={ink} strokeWidth="1.5" transform="rotate(18 140 188)" />
-          <polygon points="312,66 330,96 294,96" fill="none" stroke={ink} strokeWidth="1.5" />
-          <circle cx="330" cy="176" r="9" fill="currentColor" opacity="0.85" />
-          <path d="M70 196l10-18 10 18-10 18z" fill="none" stroke={ink} strokeWidth="1.5" />
-          <circle cx="150" cy="70" r="5" fill={ink} />
-          <circle cx="292" cy="150" r="4" fill={ink} opacity="0.7" />
-        </svg>
-      );
-    default: /* Bord: film frames in a beam */
-      return (
-        <svg {...common}>
-          <polygon points="30,44 370,96 370,154 30,206" fill="currentColor" opacity="0.12" />
-          {[0, 1, 2].map((i) => (
-            <g key={i}>
-              <rect x={56 + i * 104} y="66" width="88" height="118" fill="#0b0c0f" stroke={ink} strokeWidth="1.25" />
-              <rect x={66 + i * 104} y="82" width="68" height="72" fill="none" stroke={faint} />
-              {i === 0 ? <circle cx="100" cy="118" r="17" fill="none" stroke="currentColor" strokeWidth="2" /> : null}
-              {i === 1 ? <polygon points="186,96 186,140 224,118" fill="currentColor" /> : null}
-              {i === 2 ? (
-                <g stroke="currentColor" strokeWidth="2">
-                  <line x1="282" y1="98" x2="318" y2="138" />
-                  <line x1="318" y1="98" x2="282" y2="138" />
-                </g>
-              ) : null}
-              {[76, 96, 116, 136, 156].map((y) => (
-                <rect key={y} x={60 + i * 104} y={y} width="5" height="9" fill={faint} />
-              ))}
-            </g>
-          ))}
-          <line x1="30" y1="44" x2="370" y2="96" stroke="currentColor" strokeWidth="2" />
-          <line x1="30" y1="206" x2="370" y2="154" stroke="currentColor" strokeWidth="2" opacity="0.6" />
-        </svg>
-      );
+  let drawing = null;
+  if (index === 2) {
+    /* Shelter Donation Manager: a roof over a form, one heart. */
+    drawing = (
+      <svg {...common}>
+        <polyline
+          points="70,108 200,34 330,108"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        />
+        <rect x="104" y="108" width="192" height="118" fill="none" stroke="currentColor" />
+        <line x1="128" y1="140" x2="272" y2="140" stroke="currentColor" opacity="0.55" />
+        <line x1="128" y1="168" x2="232" y2="168" stroke="currentColor" opacity="0.55" />
+        <line x1="128" y1="196" x2="196" y2="196" stroke="currentColor" opacity="0.55" />
+        <path
+          d="M200 92c-6-12-28-12-28 3 0 12 16 19 28 29 12-10 28-17 28-29 0-15-22-15-28-3z"
+          fill={accent}
+        />
+      </svg>
+    );
+  } else if (index === 3) {
+    /* Scrabble Buddy: tiles waiting for a word, one tile placed. */
+    const tiles = [];
+    for (let row = 0; row < 4; row += 1) {
+      for (let col = 0; col < 7; col += 1) {
+        tiles.push(
+          <rect
+            key={`${row}-${col}`}
+            x={52 + col * 44}
+            y={42 + row * 46}
+            width="36"
+            height="38"
+            fill={row === 1 && col === 4 ? accent : "none"}
+            stroke="currentColor"
+            opacity={row === 1 && col === 4 ? 1 : 0.6}
+          />
+        );
+      }
+    }
+    drawing = <svg {...common}>{tiles}</svg>;
+  } else if (index === 4) {
+    /* Audiobook Generator: a voice as uneven bars. */
+    const heights = [34, 62, 96, 140, 108, 168, 124, 186, 142, 92, 158, 116, 74, 128, 88, 52, 36];
+    drawing = (
+      <svg {...common}>
+        {heights.map((height, i) => (
+          <line
+            key={i}
+            x1={44 + i * 20}
+            y1={130 - height / 2}
+            x2={44 + i * 20}
+            y2={130 + height / 2}
+            stroke={i === 7 ? accent : "currentColor"}
+            strokeWidth={i === 7 ? 5 : 3}
+            opacity={i === 7 ? 1 : 0.7}
+          />
+        ))}
+      </svg>
+    );
+  } else if (index === 5) {
+    /* Smart Autofill: fields, and the cursor that fills them. */
+    drawing = (
+      <svg {...common}>
+        <rect x="72" y="36" width="256" height="188" fill="none" stroke="currentColor" />
+        <rect x="96" y="62" width="208" height="30" fill="none" stroke="currentColor" opacity="0.6" />
+        <rect x="96" y="108" width="208" height="30" fill="none" stroke="currentColor" opacity="0.6" />
+        <rect x="96" y="154" width="128" height="30" fill="none" stroke="currentColor" opacity="0.6" />
+        <line x1="108" y1="77" x2="238" y2="77" stroke="currentColor" opacity="0.8" />
+        <line x1="108" y1="123" x2="196" y2="123" stroke="currentColor" opacity="0.8" />
+        <polygon points="252,168 252,216 266,202 276,224 286,220 276,198 294,198" fill={accent} />
+      </svg>
+    );
+  } else if (index === 6) {
+    /* Icon Ether: shapes adrift, none of them touching. */
+    drawing = (
+      <svg {...common}>
+        <circle cx="86" cy="70" r="22" fill="none" stroke="currentColor" />
+        <rect x="168" y="42" width="38" height="38" fill="none" stroke="currentColor" opacity="0.7" />
+        <polygon points="292,36 322,88 262,88" fill="none" stroke="currentColor" opacity="0.7" />
+        <circle cx="132" cy="168" r="13" fill={accent} />
+        <polygon points="226,140 252,172 226,204 200,172" fill="none" stroke="currentColor" />
+        <rect x="306" y="150" width="30" height="30" fill="none" stroke="currentColor" opacity="0.7" transform="rotate(18 321 165)" />
+        <circle cx="64" cy="214" r="9" fill="none" stroke="currentColor" opacity="0.7" />
+        <line x1="330" y1="216" x2="362" y2="216" stroke="currentColor" opacity="0.7" />
+        <line x1="346" y1="200" x2="346" y2="232" stroke="currentColor" opacity="0.7" />
+      </svg>
+    );
+  } else {
+    /* Bord: frames on a list, one marked to watch. */
+    drawing = (
+      <svg {...common}>
+        {[0, 1, 2].map((row) => (
+          <g key={row}>
+            <rect x="64" y={38 + row * 70} width="104" height="54" fill="none" stroke="currentColor" opacity="0.75" />
+            <line x1="192" y1={56 + row * 70} x2="336" y2={56 + row * 70} stroke="currentColor" opacity="0.6" />
+            <line x1="192" y1={78 + row * 70} x2="288" y2={78 + row * 70} stroke="currentColor" opacity="0.6" />
+          </g>
+        ))}
+        <polygon points="104,52 104,78 128,65" fill={accent} />
+      </svg>
+    );
   }
-}
-
-function ProductPlate({
-  product,
-  index,
-}: {
-  product: (typeof PRODUCTS)[number];
-  index: number;
-}) {
-  const band = BANDS[index % BANDS.length];
-  const thumbnail = (product.LINKS as { THUMBNAIL?: string }).THUMBNAIL;
-  const mirrored = index % 2 === 1;
-  const plateStyle = {
-    "--band-from": band.from,
-    "--band-to": band.to,
-    color: band.from,
-  } as CSSProperties;
 
   return (
-    <article
-      className={`${styles.plate} ${mirrored ? styles.plateMirrored : ""}`}
-      style={plateStyle}
-    >
-      <div className={styles.bandSlice} aria-hidden="true" />
-      <figure className={styles.plateFigure}>
-        {thumbnail ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            className={styles.plateImage}
-            src={thumbnail}
-            alt={`Screenshot of ${product.TITLE}`}
-            loading="lazy"
-          />
-        ) : (
-          <BeamMotif index={index} />
-        )}
-        <figcaption className={styles.plateCaption}>
-          {thumbnail
-            ? `Band ${pad(index + 1)} · ${band.name} · project screenshot`
-            : `Band ${pad(index + 1)} · ${band.name} · drawn plate, no screenshot on file`}
-        </figcaption>
-      </figure>
-      <div className={styles.plateBody}>
-        <p className={styles.bandLabel}>
-          Band {pad(index + 1)} / {pad(PRODUCTS.length)} — {band.name}
-        </p>
-        <h3 className={styles.plateTitle}>{product.TITLE}</h3>
-        {product.CONTENT.map((paragraph) => (
-          <p key={paragraph} className={styles.plateText}>
-            {paragraph}
-          </p>
-        ))}
-        <table className={styles.factTable}>
-          <caption className={styles.srOnly}>
-            {product.TITLE} stack and links
-          </caption>
-          <tbody>
-            <tr>
-              <th scope="row">Stack · {product.STACK.length}</th>
-              <td>{product.STACK.map(prettyTechName).join(" · ")}</td>
-            </tr>
-            {product.LINKS.LINK ? (
-              <tr>
-                <th scope="row">Live</th>
-                <td>
-                  <a href={product.LINKS.LINK} target="_blank" rel="noreferrer">
-                    {product.LINKS.LINK.replace(/^https?:\/\//, "")} ↗
-                  </a>
-                </td>
-              </tr>
-            ) : null}
-            {product.LINKS.CODE ? (
-              <tr>
-                <th scope="row">Code</th>
-                <td>
-                  <a href={product.LINKS.CODE} target="_blank" rel="noreferrer">
-                    {product.LINKS.CODE.replace(/^https?:\/\//, "")} ↗
-                  </a>
-                </td>
-              </tr>
-            ) : null}
-            {product.LINKS.VIDEO ? (
-              <tr>
-                <th scope="row">Video</th>
-                <td>
-                  <a href={product.LINKS.VIDEO} target="_blank" rel="noreferrer">
-                    Watch the demo ↗
-                  </a>
-                </td>
-              </tr>
-            ) : null}
-          </tbody>
-        </table>
-      </div>
-    </article>
+    <figure className={styles.figure}>
+      {drawing}
+      <figcaption className={styles.caption}>{title}, drawn</figcaption>
+    </figure>
   );
 }
 
-export function Style23() {
-  const [firstName, ...restName] = LANDING.NAME.split(" ");
-  const surname = restName.join(" ");
-  const introKeywords = LANDING.KEYWORDS.slice(0, 3).join(", ");
-  const stack = TECHSTACK.ICONS;
+const aboutNotes = [
+  { label: "In his words", text: ABOUT.CONTENT1 },
+  { label: "Working with others", text: ABOUT.CONTENT2 },
+  { label: "Outside the work", text: ABOUT.CONTENT3 },
+];
 
+export default function Style23() {
+  const [firstName, ...restName] = LANDING.NAME.split(" ");
   return (
     <div className={styles.page}>
       <Head>
-        <title>{`${LANDING.NAME} — Poster Style 23: Spectrum Gradient`}</title>
+        <title>{`${LANDING.NAME} — Poster Style 23: Spectrum gradient`}</title>
         <meta name="description" content={LANDING.META_DESCRIPTION} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap"
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400&display=swap"
           rel="stylesheet"
         />
       </Head>
 
       <main className={styles.main}>
-        {/* ---------- Hero: one light on the centre line ---------- */}
+        {/* First light. The name stands in the outer fade; the core
+            stays below it, at the source, untouched by type. */}
         <header className={styles.hero}>
-          <div className={styles.lightField} aria-hidden="true">
-            <div className={styles.halo} />
-            <div className={styles.columnGlow} />
-            <div className={styles.column} />
-            <div className={styles.eclipse}>
-              <CoronaRays />
-              <div className={styles.corona} />
-              <div className={styles.disc} />
-            </div>
+          <div className={styles.heroField}>
+          <div className={styles.sunrise} aria-hidden="true">
+            <div className={styles.grain} />
+          </div>
+          <div className={styles.heroTop}>
+            <p className={styles.role}>{LANDING.ROLE}</p>
+            <nav className={styles.indexNav} aria-label="On this page">
+              <a href="#s23-work">Work</a>
+              <a href="#s23-about">About</a>
+              <a href="#s23-stack">Stack</a>
+              <a href="#s23-writing">Writing</a>
+            </nav>
           </div>
 
-          <div className={styles.recordStrip}>
-            <span>Style 23</span>
-            <span>Spectrum gradient</span>
-            <span>{PRODUCTS.length} bands</span>
-            <span>{LANDING.KEYWORDS.length} keywords</span>
-            <span>{stack.length} stack entries</span>
+          <p className={styles.intro}>
+            {LANDING.CONTENT}{" "}
+            <span className={styles.keywords}>
+              {LANDING.KEYWORDS.join(" · ")}.
+            </span>
+          </p>
+
+          <h1 className={styles.name} aria-label={LANDING.NAME}>
+            <span className={styles.nameFirst} aria-hidden="true">
+              {firstName}
+            </span>
+            <span className={styles.nameRest} aria-hidden="true">
+              {restName.join(" ")}
+            </span>
+          </h1>
+
+          <div className={styles.horizon} aria-hidden="true" />
           </div>
 
-          <div className={styles.heroGrid}>
-            <div className={styles.heroName}>
-              <p className={styles.role}>{LANDING.ROLE}</p>
-              <h1 className={styles.name}>
-                <span>{firstName}</span>
-                <span>{surname}</span>
-              </h1>
-              <p className={styles.intro}>
-                {LANDING.CONTENT} {introKeywords}.
+          {/* Below the edge: the dense block, on near-black. */}
+          <div className={styles.darkBand}>
+            <p className={styles.extras}>{LANDING.EXTRAS}</p>
+            <div className={styles.factColumn}>
+              <p className={styles.factLine}>
+                {PRODUCTS.length} products · {TECHSTACK.ICONS.length} tools
+                · {LANDING.KEYWORDS.length} words for the work
               </p>
-              <nav className={styles.contactRow} aria-label="Contact links">
-                {contactLinks.map(([label, href]) => (
-                  <a key={label} href={href} target="_blank" rel="noreferrer">
-                    {label} ↗
-                  </a>
-                ))}
-              </nav>
+              <p className={styles.factLine}>
+                {EDUCATION.TITLE}
+                <br />
+                {EDUCATION.DEGREE}
+              </p>
+              <ContactList label="Contact links" dark />
             </div>
-
-            <div className={styles.heroFacts}>
-              <p className={styles.factLabel}>Subject summary</p>
-              <p className={styles.extras}>{LANDING.EXTRAS}</p>
-              <dl className={styles.factList}>
-                <div>
-                  <dt>Role</dt>
-                  <dd>{LANDING.ROLE}</dd>
-                </div>
-                <div>
-                  <dt>Education</dt>
-                  <dd>
-                    {EDUCATION.TITLE} — {EDUCATION.DEGREE}
-                  </dd>
-                </div>
-                <div>
-                  <dt>On file</dt>
-                  <dd>
-                    {PRODUCTS.length} projects · {stack.length} stack entries ·{" "}
-                    {BLOGPOSTS.length} notes
-                  </dd>
-                </div>
-              </dl>
-            </div>
-            <div className={styles.plinth} aria-hidden="true" />
-          </div>
-
-          <div className={styles.keywordBlock}>
-            <p className={styles.factLabel}>
-              Keyword index · {LANDING.KEYWORDS.length} entries
-            </p>
-            <ol className={styles.keywordList}>
-              {LANDING.KEYWORDS.map((keyword, i) => (
-                <li key={keyword}>
-                  <span className={styles.keywordNumber}>{pad(i + 1)}</span>
-                  {keyword}
-                </li>
-              ))}
-            </ol>
           </div>
         </header>
 
-        {/* ---------- Projects: spectral band plates ---------- */}
-        <section className={styles.section} aria-labelledby="style23-work">
+        <section
+          id="s23-work"
+          className={styles.section}
+          aria-labelledby="s23-work-title"
+        >
           <div className={styles.sectionHead}>
-            <p className={styles.sectionKicker}>Sampled from the column, red to violet</p>
-            <h2 id="style23-work" className={styles.sectionTitle}>
+            <p className={styles.sectionLabel}>Selected work</p>
+            <h2 id="s23-work-title" className={styles.sectionTitle}>
               Work
             </h2>
             <p className={styles.sectionCount}>
-              {PRODUCTS.length} bands · spectrum order
+              {PRODUCTS.length} products, in the order they are kept
             </p>
           </div>
-          <div className={styles.plates}>
-            {PRODUCTS.map((product, i) => (
-              <ProductPlate key={product.TITLE} product={product} index={i} />
+
+          <div className={styles.products}>
+            {PRODUCTS.map((product, index) => (
+              <article
+                key={product.TITLE}
+                className={`${styles.product} ${
+                  index % 2 === 1 ? styles.productFlipped : ""
+                }`}
+              >
+                <div className={styles.productText}>
+                  <p className={styles.productNumber} aria-hidden="true">
+                    {pad(index + 1)}
+                  </p>
+                  <h3 className={styles.productTitle}>{product.TITLE}</h3>
+                  {product.CONTENT.map((paragraph) => (
+                    <p key={paragraph} className={styles.body}>
+                      {paragraph}
+                    </p>
+                  ))}
+                  <p className={styles.stackLine}>
+                    <span className={styles.stackLabel}>Built with </span>
+                    {product.STACK.map(prettyTechName).join(" · ")}
+                  </p>
+                  <p className={styles.productLinks}>
+                    {product.LINKS.LINK ? (
+                      <a
+                        href={product.LINKS.LINK}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Live site
+                        <span aria-hidden="true"> ↗</span>
+                      </a>
+                    ) : null}
+                    {product.LINKS.CODE ? (
+                      <a
+                        href={product.LINKS.CODE}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Code
+                        <span aria-hidden="true"> ↗</span>
+                      </a>
+                    ) : null}
+                    {product.LINKS.VIDEO ? (
+                      <a
+                        href={product.LINKS.VIDEO}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Demo video
+                        <span aria-hidden="true"> ↗</span>
+                      </a>
+                    ) : null}
+                  </p>
+                </div>
+                <ProductFigure index={index} title={product.TITLE} />
+              </article>
             ))}
           </div>
         </section>
 
-        {/* ---------- About: one dense factual block ---------- */}
-        <section className={styles.section} aria-labelledby="style23-about">
-          <div className={styles.sectionHead}>
-            <p className={styles.sectionKicker}>Dense factual block</p>
-            <h2 id="style23-about" className={styles.sectionTitle}>
+        <section
+          id="s23-about"
+          className={styles.section}
+          aria-labelledby="s23-about-title"
+        >
+          <div className={`${styles.sectionHead} ${styles.headOffset}`}>
+            <p className={styles.sectionLabel}>{ABOUT.TITLE}</p>
+            <h2 id="s23-about-title" className={styles.sectionTitle}>
               About
             </h2>
             <p className={styles.sectionCount}>Three notes, printed in full</p>
           </div>
-          <div className={styles.aboutBlock}>
-            {[
-              { label: "Note 01 · first person", text: ABOUT.CONTENT1 },
-              { label: "Note 02 · third person", text: ABOUT.CONTENT2 },
-              { label: "Note 03 · first person", text: ABOUT.CONTENT3 },
-            ].map((note) => (
+
+          <div className={styles.aboutColumns}>
+            {aboutNotes.map((note) => (
               <div key={note.label} className={styles.aboutColumn}>
                 <h3 className={styles.aboutLabel}>{note.label}</h3>
                 {paragraphs(note.text).map((paragraph) => (
-                  <p key={paragraph} className={styles.aboutText}>
+                  <p key={paragraph} className={styles.body}>
                     {paragraph}
                   </p>
                 ))}
               </div>
             ))}
-            <div className={styles.educationRow}>
-              <span className={styles.factLabel}>Education</span>
-              <p>
-                {EDUCATION.TITLE} — {EDUCATION.DEGREE}
-              </p>
-            </div>
           </div>
+
+          <p className={styles.educationLine}>
+            <span className={styles.stackLabel}>Education </span>
+            {EDUCATION.TITLE} — {EDUCATION.DEGREE}
+          </p>
         </section>
 
-        {/* ---------- Stack: wavelength index ---------- */}
-        <section className={styles.section} aria-labelledby="style23-stack">
+        <section
+          id="s23-stack"
+          className={styles.section}
+          aria-labelledby="s23-stack-title"
+        >
           <div className={styles.sectionHead}>
-            <p className={styles.sectionKicker}>Wavelength index</p>
-            <h2 id="style23-stack" className={styles.sectionTitle}>
+            <p className={styles.sectionLabel}>The full stack</p>
+            <h2 id="s23-stack-title" className={styles.sectionTitle}>
               Stack
             </h2>
             <p className={styles.sectionCount}>
-              {stack.length} entries · 700–380 nm design index scale
+              {TECHSTACK.ICONS.length} tools, named once each
             </p>
           </div>
-          <div className={styles.scaleBar} aria-hidden="true">
-            <span>700 nm · red</span>
-            <span>green</span>
-            <span>violet · 380 nm</span>
-          </div>
-          <ol className={styles.stackIndex}>
-            {stack.map((tech, i) => {
-              const hue = Math.round((i / Math.max(stack.length - 1, 1)) * 272);
-              const nm = Math.round(700 - (i / Math.max(stack.length - 1, 1)) * 320);
-              return (
-                <li key={tech}>
-                  <span
-                    className={styles.stackTick}
-                    style={{ background: `hsl(${hue} 92% 58%)` }}
-                    aria-hidden="true"
-                  />
-                  <span className={styles.stackNumber}>{pad(i + 1)}</span>
-                  <span className={styles.stackName}>{prettyTechName(tech)}</span>
-                  <span className={styles.stackNm}>{nm} nm</span>
-                </li>
-              );
-            })}
-          </ol>
+          <p className={styles.stackAll}>
+            {TECHSTACK.ICONS.map((tech, index) => (
+              <span key={tech}>
+                {index > 0 ? (
+                  <span className={styles.stackSep} aria-hidden="true">
+                    {" · "}
+                  </span>
+                ) : null}
+                {prettyTechName(tech)}
+              </span>
+            ))}
+          </p>
         </section>
 
-        {/* ---------- Blog: afterglow notes ---------- */}
-        <section className={styles.section} aria-labelledby="style23-notes">
-          <div className={styles.sectionHead}>
-            <p className={styles.sectionKicker}>Afterglow</p>
-            <h2 id="style23-notes" className={styles.sectionTitle}>
-              Notes
+        <section
+          id="s23-writing"
+          className={styles.section}
+          aria-labelledby="s23-writing-title"
+        >
+          <div className={`${styles.sectionHead} ${styles.headOffset}`}>
+            <p className={styles.sectionLabel}>Published notes</p>
+            <h2 id="s23-writing-title" className={styles.sectionTitle}>
+              Writing
             </h2>
-            <p className={styles.sectionCount}>{BLOGPOSTS.length} published notes</p>
+            <p className={styles.sectionCount}>{BLOGPOSTS.length} pieces</p>
           </div>
-          <ol className={styles.afterglowList}>
-            {BLOGPOSTS.map((post, i) => (
-              <li key={post.LINK} className={styles.afterglowItem}>
-                <span className={styles.afterglowNumber}>
-                  Note {pad(i + 1)}
-                </span>
-                <a
-                  className={styles.afterglowLink}
-                  href={post.LINK}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {post.TITLE} ↗
+          <ol className={styles.blogList}>
+            {BLOGPOSTS.map((post) => (
+              <li key={post.LINK}>
+                <a href={post.LINK} target="_blank" rel="noreferrer">
+                  {post.TITLE}
+                  <span aria-hidden="true"> ↗</span>
                 </a>
               </li>
             ))}
           </ol>
         </section>
 
-        {/* ---------- Colophon ---------- */}
-        <footer className={styles.colophon}>
-          <div className={styles.colophonLight} aria-hidden="true" />
-          <p className={styles.colophonName}>{LANDING.NAME}</p>
-          <p className={styles.colophonRole}>
-            {LANDING.ROLE} · Style 23 · Spectrum gradient
-          </p>
-          <nav className={styles.contactRow} aria-label="Contact links">
-            {contactLinks.map(([label, href]) => (
-              <a key={label} href={href} target="_blank" rel="noreferrer">
-                {label} ↗
-              </a>
-            ))}
-          </nav>
+        {/* The second sunrise: as bright as the first, fading
+            farther, whole inside the sheet. */}
+        <footer className={styles.foot}>
+          <div className={styles.footField}>
+          <div className={styles.sunriseSecond} aria-hidden="true">
+            <div className={styles.grain} />
+          </div>
+          <div className={styles.footText}>
+            <p className={styles.footName}>{LANDING.NAME}</p>
+            <p className={styles.footRole}>
+              {LANDING.ROLE} — {EDUCATION.TITLE}, {EDUCATION.DEGREE}
+            </p>
+            <ContactList label="Contact links, again" />
+          </div>
+          <div className={styles.horizon} aria-hidden="true" />
+          </div>
+          <div className={styles.footBand}>
+            <p className={styles.credit}>
+              {LANDING.NAME} · {LANDING.ROLE} · Spectrum gradient, style 23
+            </p>
+          </div>
         </footer>
       </main>
 

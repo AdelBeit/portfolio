@@ -1,0 +1,1176 @@
+/* Style 31 — Transit timetable.
+   Enamel station signage on a tiled wall: navy terminus sign, black
+   departure board, eight line colours, route-diagram stops, passenger
+   information notices, a printed station index, yellow service notices. */
+
+.page {
+  --ink: #0b1f35;
+  --ink-soft: #24384f;
+  --enamel: #fbfaf6;
+  --enamel-dim: #f1eee3;
+  --wall: #d9d5c7;
+  --grout: #b9b3a0;
+  --signal: #ffcf00;
+  --board: #101114;
+  --amber: #ffb000;
+  --focus: #b0006d;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  background:
+    linear-gradient(var(--grout) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, var(--grout) 1.5px, transparent 1.5px),
+    linear-gradient(180deg, #e6e2d4, var(--wall));
+  background-size: 72px 36px, 72px 36px, 100% 100%;
+  overflow-x: clip;
+  padding: clamp(12px, 3vw, 36px) clamp(10px, 3vw, 36px) 132px;
+  box-sizing: border-box;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+.page a {
+  color: inherit;
+}
+
+.page a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.main {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 3.5vw, 34px);
+}
+
+/* Shared enamel panel treatment */
+.infoPanel,
+.qualities,
+.departures,
+.lines,
+.information,
+.stationIndex,
+.serviceNotices {
+  background: var(--enamel);
+  border: 2px solid var(--ink);
+  box-shadow: 7px 7px 0 rgba(11, 31, 53, 0.85);
+  padding: clamp(18px, 3.5vw, 38px);
+  position: relative;
+}
+
+.infoPanel::before,
+.qualities::before,
+.departures::before,
+.lines::before,
+.information::before,
+.stationIndex::before,
+.serviceNotices::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(11, 31, 53, 0.16);
+  pointer-events: none;
+}
+
+/* ---------- Wayfinding bar ---------- */
+
+.wayfindingBar {
+  background: var(--ink);
+  color: #ffffff;
+  border: 2px solid var(--ink);
+  box-shadow: 7px 7px 0 rgba(11, 31, 53, 0.45);
+  padding: 14px clamp(16px, 3vw, 28px) 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 28px;
+}
+
+.networkLabel {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.networkCounts {
+  margin: 0;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--signal);
+}
+
+.wayfindingNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  padding-top: 6px;
+}
+
+.wayfindingNav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 0.98rem;
+  text-decoration: none;
+}
+
+.wayfindingNav a:hover {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.wayfindingNav a:focus-visible {
+  outline-color: var(--signal);
+}
+
+.arrow {
+  display: inline-block;
+  font-weight: 800;
+  transition: transform 160ms ease;
+}
+
+a:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* ---------- Terminus sign ---------- */
+
+.terminusSign {
+  background: var(--ink);
+  color: #ffffff;
+  border: 2px solid var(--ink);
+  box-shadow: 9px 9px 0 rgba(11, 31, 53, 0.45);
+  overflow: hidden;
+}
+
+.lineStripes {
+  display: flex;
+  height: 14px;
+}
+
+.lineStripes span {
+  flex: 1 1 0;
+}
+
+.signBody {
+  padding: clamp(26px, 5vw, 58px) clamp(20px, 5vw, 56px) clamp(22px, 4vw, 42px);
+  border-left: 14px solid var(--signal);
+}
+
+.signKicker {
+  margin: 0 0 10px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.stationName {
+  margin: 0;
+  font-size: clamp(2.55rem, 9.2vw, 6.4rem);
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+}
+
+.signRole {
+  margin: 16px 0 0;
+  font-size: clamp(1.15rem, 2.6vw, 1.6rem);
+  font-weight: 600;
+}
+
+.tactileEdge {
+  height: 22px;
+  background:
+    radial-gradient(circle at 11px 11px, var(--ink) 4.5px, transparent 5.5px),
+    var(--signal);
+  background-size: 26px 22px, 100% 100%;
+  border-top: 2px solid var(--ink);
+}
+
+/* ---------- Passenger information + connections ---------- */
+
+.infoPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(240px, 1fr);
+  gap: clamp(22px, 4vw, 48px);
+}
+
+.infoText,
+.lineText {
+  min-width: 0;
+}
+
+.panelHeading {
+  margin: 0 0 16px;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.infoRoundel {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #0057a8;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.introLine {
+  margin: 0 0 14px;
+  font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+  line-height: 1.3;
+  font-weight: 600;
+  max-width: 34ch;
+}
+
+.extrasText {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+.educationLine {
+  margin: 20px 0 0;
+  padding-top: 14px;
+  border-top: 3px solid var(--ink);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.educationLabel {
+  display: block;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.connectionsBoard {
+  background: var(--ink);
+  color: #ffffff;
+  padding: 20px 20px 14px;
+  align-self: start;
+}
+
+.connectionsBoard .panelHeading {
+  color: var(--signal);
+  margin-bottom: 8px;
+}
+
+.connectionList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.connectionList li {
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.connectionList a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 4px;
+  font-size: 1.12rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.connectionList a:hover {
+  color: var(--signal);
+}
+
+.connectionList a:focus-visible {
+  outline-color: var(--signal);
+}
+
+.connectionsNote {
+  margin: 12px 0 2px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #d7e2ee;
+}
+
+/* ---------- Section signs ---------- */
+
+.sectionSign {
+  border-bottom: 4px solid var(--ink);
+  padding-bottom: 14px;
+  margin-bottom: clamp(18px, 3vw, 28px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 28px;
+}
+
+.sectionSign h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4.4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.sectionSign p {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ---------- Service qualities index ---------- */
+
+.qualityList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0 28px;
+}
+
+.qualityList li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 2px;
+  border-bottom: 1px solid rgba(11, 31, 53, 0.28);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.qualityCode {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--ink);
+  color: var(--signal);
+  padding: 2px 6px;
+  flex: 0 0 auto;
+}
+
+/* ---------- Departure board ---------- */
+
+.board {
+  background: var(--board);
+  color: #ffffff;
+  border: 3px solid var(--board);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.14);
+  padding: clamp(10px, 2.5vw, 22px);
+}
+
+.boardTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.boardCaption {
+  text-align: left;
+  font-family: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber);
+  padding: 2px 6px 14px;
+}
+
+.boardTable th,
+.boardTable td {
+  padding: 11px 10px;
+  text-align: left;
+  vertical-align: middle;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.boardTable thead th {
+  border-top: none;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber);
+  padding-bottom: 8px;
+}
+
+.boardTable tbody tr:hover {
+  background: rgba(255, 176, 0, 0.09);
+}
+
+.lineChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  min-height: 30px;
+  padding: 3px 8px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.destinationCell {
+  font-family: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+  font-weight: 700;
+}
+
+.destinationCell a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.destinationCell a:hover {
+  color: var(--amber);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.destinationCell a:focus-visible {
+  outline-color: var(--amber);
+}
+
+.destinationCode {
+  display: block;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #b9c6d4;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.boardConnections {
+  color: var(--amber);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* ---------- Network diagram ---------- */
+
+.networkFigure {
+  margin: clamp(20px, 3.5vw, 34px) 0 0;
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  padding: clamp(12px, 2.5vw, 24px);
+}
+
+.networkSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.networkLabel {
+  font-family: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.networkTerminus {
+  font-family: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  fill: var(--ink);
+}
+
+.networkFigure figcaption {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(11, 31, 53, 0.3);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ---------- Line guides ---------- */
+
+.lineGuide {
+  border: 2px solid var(--ink);
+  background: #ffffff;
+  margin-bottom: clamp(20px, 3.5vw, 34px);
+  scroll-margin-top: 18px;
+}
+
+.lineGuide:last-child {
+  margin-bottom: 0;
+}
+
+.lineBand {
+  background: var(--line);
+  color: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 14px clamp(16px, 3vw, 26px);
+}
+
+.lineBandCode {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 1.05rem;
+  background: #ffffff;
+  color: var(--ink);
+  padding: 4px 10px;
+}
+
+.lineBandTitle {
+  margin: 0;
+  font-size: clamp(1.55rem, 4vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.lineBandMeta {
+  margin-left: auto;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lineBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(230px, 1fr);
+  gap: clamp(20px, 4vw, 42px);
+  padding: clamp(18px, 3vw, 30px);
+}
+
+.lineText p {
+  margin: 0 0 14px;
+  font-size: 1.07rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+.lineConnections {
+  margin-top: 20px;
+  border-top: 3px solid var(--line);
+  padding-top: 12px;
+}
+
+.lineConnectionsLabel {
+  display: block;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.lineConnections ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lineConnections a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 8px 16px;
+  background: var(--ink);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.02rem;
+  text-decoration: none;
+}
+
+.lineConnections a:hover {
+  background: var(--line);
+}
+
+.posterFigure {
+  margin: 0;
+  align-self: start;
+  border: 2px solid var(--ink);
+  background: var(--enamel-dim);
+}
+
+.posterFigure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.motifSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  background:
+    linear-gradient(rgba(11, 31, 53, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 31, 53, 0.07) 1px, transparent 1px),
+    #ffffff;
+  background-size: 26px 26px;
+}
+
+.motifLetter {
+  font-family: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.posterFigure figcaption {
+  background: var(--line);
+  color: #ffffff;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.45;
+  padding: 9px 12px;
+}
+
+/* Route diagram: stops on the coloured line, wrapping to further rows */
+.routeDiagram {
+  border-top: 1px solid rgba(11, 31, 53, 0.3);
+  padding: 16px clamp(16px, 3vw, 30px) 20px;
+  background: var(--enamel);
+}
+
+.routeLabel {
+  margin: 0 0 14px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.stopList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  row-gap: 18px;
+}
+
+.stop,
+.stopFirst,
+.stopLast {
+  position: relative;
+  text-align: center;
+  padding: 30px 6px 0;
+}
+
+.stop::before,
+.stopFirst::before,
+.stopLast::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: var(--line);
+}
+
+.stopFirst::before {
+  left: 50%;
+}
+
+.stopLast::before {
+  right: 50%;
+}
+
+.stopDot {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 5px solid var(--line);
+  z-index: 1;
+}
+
+.stopFirst .stopDot,
+.stopLast .stopDot {
+  width: 25px;
+  height: 25px;
+  top: 0;
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 3px var(--line);
+}
+
+.stopName {
+  display: block;
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.stopNumber {
+  display: block;
+  margin-top: 3px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+/* ---------- Information notices ---------- */
+
+.noticeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 26px);
+}
+
+.infoNotice,
+.educationPanel {
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  border-top: 10px solid #0057a8;
+  padding: clamp(18px, 3vw, 28px);
+}
+
+.educationPanel {
+  border-top-color: var(--signal);
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.infoNotice h3,
+.educationPanel h3 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.25;
+}
+
+.infoNotice p {
+  margin: 0 0 14px;
+  font-size: 1.04rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+.infoNotice p:last-child {
+  margin-bottom: 0;
+}
+
+.educationSchool {
+  margin: 0 0 6px;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.educationPanel p {
+  margin: 0 0 12px;
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+.educationNote {
+  color: var(--signal);
+  font-weight: 600;
+}
+
+/* ---------- Station index ---------- */
+
+.indexPanel {
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  padding: clamp(8px, 2vw, 18px) clamp(12px, 2.5vw, 24px);
+}
+
+.indexTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.indexCaption {
+  text-align: left;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 6px 12px;
+}
+
+.indexTable th,
+.indexTable td {
+  padding: 7px 8px;
+  text-align: left;
+  vertical-align: middle;
+  border-top: 1px solid rgba(11, 31, 53, 0.24);
+}
+
+.indexTable thead th {
+  border-top: none;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding-bottom: 6px;
+}
+
+.indexTable tbody th {
+  font-size: 1.04rem;
+  font-weight: 700;
+}
+
+.indexTable tbody tr:hover {
+  background: var(--enamel-dim);
+}
+
+.indexCode {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  width: 64px;
+}
+
+.servingChips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.servingChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 26px;
+  padding: 2px 7px;
+  color: #ffffff;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.indexOnly {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* ---------- Service notices ---------- */
+
+.noticeBoards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 26px);
+}
+
+.serviceNotice {
+  background: var(--signal);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 rgba(11, 31, 53, 0.85);
+  padding: clamp(18px, 3vw, 28px);
+  position: relative;
+}
+
+.serviceNotice::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--ink) 0 14px,
+    var(--signal) 14px 28px
+  );
+}
+
+.serviceNoticeLabel {
+  margin: 10px 0 12px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.serviceNotice h3 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.8vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.serviceNotice a {
+  display: inline-block;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+.serviceNotice a:hover {
+  background: var(--ink);
+  color: var(--signal);
+}
+
+/* ---------- Way out ---------- */
+
+.wayOut {
+  background: var(--ink);
+  color: #ffffff;
+  border: 2px solid var(--ink);
+  box-shadow: 9px 9px 0 rgba(11, 31, 53, 0.45);
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.wayOutLabel {
+  margin: 0;
+  padding: clamp(22px, 4vw, 36px) clamp(20px, 5vw, 56px) 0;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800;
+  color: var(--signal);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.wayOutName {
+  margin: 8px 0 0;
+  padding: 0 clamp(20px, 5vw, 56px);
+  font-size: clamp(1.5rem, 4.4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.wayOutMeta {
+  margin: 12px 0 0;
+  padding: 0 clamp(20px, 5vw, 56px);
+  max-width: 62ch;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #d7e2ee;
+}
+
+.wayOutLinks {
+  list-style: none;
+  margin: 20px 0 26px;
+  padding: 0 clamp(20px, 5vw, 56px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wayOutLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 8px 16px;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.wayOutLinks a:hover {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--ink);
+}
+
+.wayOutLinks a:focus-visible {
+  outline-color: var(--signal);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .infoPanel,
+  .lineBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .posterFigure {
+    max-width: 520px;
+  }
+
+  .noticeGrid,
+  .noticeBoards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-bottom: 150px;
+  }
+
+  .boardTable th,
+  .boardTable td {
+    padding: 9px 5px;
+  }
+
+  .boardTable thead th {
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* Platform numbers repeat in every line-guide band, so the column
+     drops on narrow screens instead of forcing the board to overflow. */
+  .boardTable th:nth-child(3),
+  .boardTable td:nth-child(3) {
+    display: none;
+  }
+
+  .lineChip {
+    min-width: 36px;
+    padding: 3px 5px;
+    font-size: 0.86rem;
+  }
+
+  .destinationCell {
+    font-size: 1.02rem;
+  }
+
+  .boardConnections {
+    font-size: 0.8rem;
+  }
+
+  .tabular {
+    font-size: 0.95rem;
+  }
+
+  .networkLabel {
+    font-size: 21px;
+  }
+
+  .networkTerminus {
+    font-size: 22px;
+  }
+
+  .qualityList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lineBandMeta {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .stopList {
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  }
+
+  .indexCode {
+    width: 48px;
+  }
+}
+
+@media (max-width: 380px) {
+  .stationName {
+    font-size: 2.35rem;
+  }
+
+  .signBody {
+    border-left-width: 9px;
+  }
+
+  .board {
+    padding: 8px 6px;
+  }
+
+  .boardTable th,
+  .boardTable td {
+    padding: 8px 3px;
+  }
+
+  .destinationCode {
+    letter-spacing: 0.1em;
+  }
+
+  .indexTable th,
+  .indexTable td {
+    padding: 7px 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
+
+  a:hover .arrow {
+    transform: none;
+  }
+}
