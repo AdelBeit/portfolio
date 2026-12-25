@@ -219,9 +219,9 @@
 .uName {
   margin: 0;
   font-family: "Archivo", Arial, sans-serif;
-  font-size: clamp(4.8rem, 14.5vw, 15.5rem);
+  font-size: clamp(4.8rem, 12.2vw, 13.5rem);
   font-weight: 900;
-  letter-spacing: -0.075em;
+  letter-spacing: -0.085em;
   line-height: 0.78;
   text-transform: uppercase;
 }
@@ -231,7 +231,7 @@
 }
 
 .uName span:last-child {
-  margin-left: clamp(0rem, 9vw, 10rem);
+  margin-left: clamp(0rem, 5vw, 6rem);
   color: transparent;
   -webkit-text-stroke: clamp(2px, 0.35vw, 5px) var(--ink);
 }
@@ -242,6 +242,7 @@
   gap: clamp(1.25rem, 4vw, 4rem);
   align-items: stretch;
   margin-top: clamp(2.5rem, 6vw, 5rem);
+  margin-bottom: 5.5rem;
   border-top: 2px solid var(--ink);
   border-bottom: 2px solid var(--ink);
 }
@@ -1163,7 +1164,7 @@
   margin: 0.5rem auto 2.5rem;
   font-family: "Fraunces", Georgia, serif;
   font-size: clamp(4rem, 11vw, 11rem);
-  letter-spacing: -0.07em;
+  letter-spacing: -0.045em;
   line-height: 0.82;
 }
 
