@@ -2,7 +2,7 @@
 
 Date: 2026-12-31
 
-Origin: rung 2 of the Fuzzy UI Samples page. It did not read as the long-pile fur it was aiming for, but the effect itself is interesting for other designs, so it is recorded here as a recipe. No sample code is stored, this description is enough to rebuild it.
+Origin: rung 2 of the Fuzzy UI Samples page. It did not read as the long-pile fur it was aiming for and was disqualified as fur, but the effect itself is interesting for other designs, so it is recorded here as a recipe. The sample was removed from the samples page. No sample code is stored, this description is enough to rebuild it.
 
 ## What it looks like
 
@@ -45,4 +45,4 @@ Two layers. A background layer carries the color and grain and gets the SVG filt
 
 ## Limits
 
-It cannot produce individual long strands or a strand fringe. That is canvas strands or shell texturing, see [fuzzy-ui.md](fuzzy-ui.md). It also weakens the component boundary, so keep a solid core shape and clear focus ring for accessibility.
+It cannot produce individual long strands or a strand fringe. That is canvas strands, the chosen technique in [fuzzy-ui.md](fuzzy-ui.md). It also weakens the component boundary, so keep a solid core shape and clear focus ring for accessibility.
