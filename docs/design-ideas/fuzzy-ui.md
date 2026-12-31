@@ -96,4 +96,13 @@ Tactile maximalism is a named 2026 trend: intense textures, pressable buttons, r
 
 ## Samples
 
-A comparison page with the same button, toggle, and card at all eight rungs, global pile, density, frizz, and comb sliders, and the four colorways was built 2026-12-31 as a Muse space, Fuzzy UI Samples. Desktop only. Next step is picking a rung from playing with it.
+A comparison page with the same button, toggle, and card at all eight rungs, global pile, density, frizz, and comb sliders, and the four colorways was built 2026-12-31 as a Muse space, Fuzzy UI Samples. Desktop only.
+
+Verdict after playing with it, 2026-12-31:
+
+- Rung 4, pre-rendered canvas strands, and rung 5, live spring combing, are good and pretty much the wanted look.
+- Chosen architecture: static pre-rendered fur on page load, a component wakes into live combing on hover, settles back to static and sleeps on leave. Only the hovered component animates. Performance to be tested on a real project later.
+- WebGL rungs were fast but fell short on look, neither fur nor fabric. Removed from the samples.
+- Rung 2, SVG frayed edge, was not the wanted fur but is interesting for other designs. Recorded separately in [svg-frayed-edge.md](svg-frayed-edge.md).
+- Houdini rung removed, only showed its fallback.
+- Full background fabric texture wanted, modeled on the [Made Good Designs velvet generator](https://madegooddesigns.com/tools/velvet-texture-generator/): sixteen velvets including plain, plush, brushed, crushed, panne, draped, curtain, tufted, quilted, corduroy, with folds, shine, wear, size, light direction, and color controls, seeded, seamless tile output, free commercial use. First generated background attempt fell short of that look.
