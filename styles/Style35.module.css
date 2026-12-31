@@ -1,0 +1,510 @@
+/* Style 35, plush portfolio. One warm temperature, one radius family,
+   glass is blur plus saturate, text never sits on fur. */
+
+.page {
+  --glass-alpha: 0.72;
+  min-height: 100vh;
+  background-repeat: repeat;
+  background-size: 640px 640px;
+  font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding: 88px 28px 120px;
+  box-sizing: border-box;
+}
+
+.glassDark {
+  --glass-bg: rgb(16 12 18 / var(--glass-alpha));
+  --glass-border: rgb(255 255 255 / 0.16);
+  --ink: #fdf6ee;
+  --ink-soft: #e8dccf;
+  --chip-bg: rgb(255 255 255 / 0.1);
+}
+
+.glassLight {
+  --glass-bg: rgb(255 250 242 / var(--glass-alpha));
+  --glass-border: rgb(40 24 16 / 0.14);
+  --ink: #2a1a12;
+  --ink-soft: #4d382a;
+  --chip-bg: rgb(40 24 16 / 0.08);
+}
+
+.glassPanel,
+.glassChip,
+.glassLink {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--ink);
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.18),
+    0 12px 32px rgb(0 0 0 / 0.28);
+}
+
+.glassPanel {
+  border-radius: 28px;
+  padding: 32px;
+}
+
+.topbar {
+  max-width: 1180px;
+  margin: 0 auto 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.glassChip {
+  border-radius: 999px;
+  padding: 10px 20px;
+  display: inline-flex;
+  gap: 12px;
+  align-items: baseline;
+  font-size: 15px;
+}
+
+.glassChip span {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.topLinks {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.glassLink {
+  border-radius: 999px;
+  padding: 10px 18px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 150ms ease, background 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glassLink:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.glassLink:active {
+  transform: scale(0.97);
+}
+
+.main {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.heroText h1 {
+  font-size: clamp(44px, 6vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  margin: 8px 0;
+  text-wrap: balance;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.role {
+  font-size: 24px;
+  font-weight: 650;
+  margin: 0 0 16px;
+}
+
+.lede {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+
+.heroActions {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+  align-items: center;
+}
+
+.furFrame {
+  position: relative;
+}
+
+.furCanvas {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.furContent {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+}
+
+.furButton {
+  border-radius: 999px;
+}
+
+.furButtonLabel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 12px 30px;
+  margin: 14px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--ink);
+  backdrop-filter: blur(14px) saturate(1.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+  transition: transform 150ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.furButtonLabel:active {
+  transform: scale(0.97);
+}
+
+.heroPelt {
+  min-height: 420px;
+  border-radius: 180px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 36px;
+  box-sizing: border-box;
+}
+
+.sectionHead {
+  max-width: 640px;
+  margin-bottom: 48px;
+}
+
+.sectionHead h2,
+.prose h2,
+.cta h2 {
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+
+.sectionHead p,
+.prose p,
+.cta p {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 56px 48px;
+}
+
+.cardFur {
+  border-radius: 36px;
+}
+
+.card {
+  margin: 18px;
+  height: calc(100% - 36px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.card h3 {
+  font-size: 24px;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+
+.card p {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 16px 0;
+}
+
+.chip {
+  background: var(--chip-bg);
+  color: var(--ink);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cardLinks {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 32px;
+}
+
+.education {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.subhead {
+  margin-top: 28px;
+}
+
+.textLink {
+  color: var(--ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.ctaFur {
+  border-radius: 44px;
+}
+
+.cta {
+  margin: 22px;
+  text-align: left;
+}
+
+.cta .heroActions {
+  gap: 12px;
+}
+
+/* Config panel, this style only. Solid enough to read over any ground. */
+.configPanel {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+  width: 264px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: rgb(20 14 20 / 0.88);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 24px;
+  color: #fdf6ee;
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: 0 24px 48px rgb(0 0 0 / 0.4);
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.configClosed {
+  width: auto;
+  overflow: visible;
+}
+
+.configToggle {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  background: rgb(255 255 255 / 0.1);
+  color: #fdf6ee;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.configBody h2 {
+  font-size: 18px;
+  margin: 16px 0 4px;
+}
+
+.configBody fieldset {
+  border: 0;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+.configBody legend {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #e8dccf;
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.optionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.option,
+.optionActive {
+  min-height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  background: rgb(255 255 255 / 0.06);
+  color: #fdf6ee;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.optionActive {
+  background: #fdf6ee;
+  color: #2a1a12;
+}
+
+.furDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.4);
+}
+
+.swatchRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  border: 2px solid rgb(255 255 255 / 0.25);
+  cursor: pointer;
+  padding: 0;
+}
+
+.swatch[aria-pressed="true"] {
+  border-color: #fdf6ee;
+}
+
+.swatchRow input[type="color"] {
+  width: 44px;
+  height: 36px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.sliderRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sliderRow input[type="range"] {
+  width: 128px;
+  accent-color: #e56b9a;
+}
+
+.sliderRow input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: #e56b9a;
+}
+
+.configBody > .option {
+  margin-top: 18px;
+  width: 100%;
+  justify-content: center;
+}
+
+.page :focus-visible {
+  outline: 2px solid #fdf6ee;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding: 84px 18px 110px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .heroPelt {
+    min-height: 300px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .configPanel {
+    top: auto;
+    bottom: 84px;
+    transform: none;
+    right: 12px;
+    width: min(264px, calc(100vw - 24px));
+    max-height: 60vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glassLink,
+  .furButtonLabel {
+    transition: none;
+  }
+}

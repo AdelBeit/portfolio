@@ -1,4 +1,4 @@
-export const TOTAL_STYLES = 34;
+export const TOTAL_STYLES = 35;
 
 /* Styles rebuilt in Path A that keep a viewable Path B archive version at
    /style/N/archive. Favorites 1, 2, 10, 13, 14, 17, 26, 27, 30 are
