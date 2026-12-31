@@ -6,6 +6,7 @@ A place to store design research, resources, and interaction ideas for adelbeit.
 
 - [Fuzzy textile UI](fuzzy-ui.md): long-pile faux fur texture on web UI components, techniques ranked fastest to heaviest, generator tools, prior art, collectors.
 - [Mix and match builder](mix-and-match.md): pick a few options per category, shape, face, pose, colors, and watch the result update live. Idea for a portfolio section where visitors assemble something from parts.
+- [SVG frayed edge texture](svg-frayed-edge.md): feTurbulence plus feDisplacementMap recipe for felt, torn paper, and hand-cut edges. Came out of the fuzzy samples, useful well beyond fur.
 
 ## Resource troves worth returning to
 
