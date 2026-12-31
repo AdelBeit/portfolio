@@ -70,7 +70,7 @@ Minmax architecture: rung 3 as the default component skin, rung 5 for the one or
 | [FreeAlphas coarse matted long hair](https://freealphas.com/a/coarse-matted-long-hair/) | Best true fur structure. Seamless, CC0, full PBR maps, density, length, clumping, flow |
 | [365Lab Fur](https://bg.365lab.top/en/generators/fur), [Plush](https://bg.365lab.top/en/generators/plush), [Felt](https://bg.365lab.top/en/generators/felt), [Fabric](https://bg.365lab.top/en/generators/fabric) | Fast colored tiles. Color, scale, shine, fuzz, seed. PNG, WebP, SVG |
 | [NormalMap.ai Fur and Feathers](https://normalmap.ai/procedural-texture/animal-fur-feathers/) | Long shaggy coat preset, seamless PBR ZIP to 4K |
-| [Moduly Fabric Weave](https://www.moduly.art/en/generators/fabric-texture-generator) | Plush fur, velvet, corduroy, knits. Free PNG to 1024px |
+| [Moduly Fabric Weave](https://www.moduly.art/en/generators/fabric-texture-generator) | Plush fur, velvet, corduroy, knits. Skip it: paid and hard to use, checked 2026-12-31 |
 | [Made Good Velvet](https://madegooddesigns.com/tools/velvet-texture/) | Seamless velvet and plush with copyable CSS. Beige short pile |
 | [fffuel nnnoise](https://fffuel.co/nnnoise/) | SVG noise with light elevation and specularity. Material grain |
 | [fffuel ssstitch](https://fffuel.co/ssstitch/) | Embroidery generator. Pairs with stitch tier |
