@@ -12,11 +12,12 @@ import {
 import { FavoritesFooter, StylePager } from "./StylePager";
 import styles from "../../styles/Style35.module.css";
 
-/* Style 35 v7. User verdict on v6: looks better, but nothing is
-   interactive on hover except the big pelt ball top right.
-   V9: three reusable fur components (FurPane, FurPill, FurChip)
-   reused at different sizes, plus the hero pelt. V8 hover scaled by component size. Small elements part gently
-   and stay readable; large panes comb on the fringe only.
+/* Style 35 v10. Three reusable fur components (FurPane, FurPill,
+   FurChip) reused at different sizes, plus the hero pelt.
+   Live hover strands are fringe-only: roots on the component edge,
+   direction outward or tangential, clipped outside the glass rect,
+   so fibers part around the label and never cross the face.
+   Press compresses the fringe outward, face gets cleaner.
    - Shared baked fur sprites with alpha fringe (pane, pill, strip),
      generated once per colorway. Fur layer is larger than the
      component (negative inset), overflow visible, pointer-events
@@ -235,6 +236,8 @@ type Strand = {
   dx: number; dy: number;
   len: number; curl: number; width: number; tone: number;
   ox: number; oy: number; vx: number; vy: number;
+  /* outward edge normal, set on live fringe strands only */
+  nx?: number; ny?: number;
 };
 
 function blobRadius(angle: number, seed: number) {
@@ -373,6 +376,83 @@ function buildFrameStrands(
       width: 0.75 + rand() * 0.95,
       tone: clamp01(c.tone + (rand() - 0.5) * 0.35),
       ox: 0, oy: 0, vx: 0, vy: 0,
+    });
+  }
+  strands.sort((a, b) => a.tone - b.tone);
+  return strands;
+}
+
+
+/* Live hover strands: fringe only. Roots sit on the component edge
+   (the rounded rect inset by `margin` in a w x h overlay), direction
+   is the outward edge normal with tangential jitter, tips point away
+   from the face. Nothing is sampled inside the glass rect, so hover
+   can never draw strands over the label. Perimeter sampling keeps
+   density even on pills and large panes alike. */
+function buildFringeStrands(
+  w: number, h: number, radius: number, margin: number,
+  count: number, pile: number, seed: number, lenScale: number
+): Strand[] {
+  const rand = mulberry(seed);
+  const strands: Strand[] = [];
+  const x0 = margin, y0 = margin, x1 = w - margin, y1 = h - margin;
+  const r = Math.max(4, Math.min(radius, (x1 - x0) / 2, (y1 - y0) / 2));
+  const lx = Math.max(0, (x1 - x0) - 2 * r);
+  const ly = Math.max(0, (y1 - y0) - 2 * r);
+  const arc = (Math.PI * r) / 2;
+  const per = 2 * lx + 2 * ly + 4 * arc;
+  if (per <= 0) return strands;
+  /* clump tones along the perimeter so fringe reads in tufts */
+  const clumpTones: number[] = [];
+  const clumpCount = Math.max(16, Math.floor(per / 26));
+  for (let i = 0; i < clumpCount; i++) clumpTones.push(rand());
+  const pointAt = (t: number) => {
+    let d = t * per;
+    if (d < lx) return { x: x0 + r + d, y: y0, nx: 0, ny: -1 };
+    d -= lx;
+    if (d < arc) { const a = -Math.PI / 2 + d / r; return { x: x1 - r + Math.cos(a) * r, y: y0 + r + Math.sin(a) * r, nx: Math.cos(a), ny: Math.sin(a) }; }
+    d -= arc;
+    if (d < ly) return { x: x1, y: y0 + r + d, nx: 1, ny: 0 };
+    d -= ly;
+    if (d < arc) { const a = d / r; return { x: x1 - r + Math.cos(a) * r, y: y1 - r + Math.sin(a) * r, nx: Math.cos(a), ny: Math.sin(a) }; }
+    d -= arc;
+    if (d < lx) return { x: x1 - r - d, y: y1, nx: 0, ny: 1 };
+    d -= lx;
+    if (d < arc) { const a = Math.PI / 2 + d / r; return { x: x0 + r + Math.cos(a) * r, y: y1 - r + Math.sin(a) * r, nx: Math.cos(a), ny: Math.sin(a) }; }
+    d -= arc;
+    if (d < ly) return { x: x0, y: y1 - r - d, nx: -1, ny: 0 };
+    d -= ly;
+    const a = Math.PI + d / r;
+    return { x: x0 + r + Math.cos(a) * r, y: y0 + r + Math.sin(a) * r, nx: Math.cos(a), ny: Math.sin(a) };
+  };
+  for (let i = 0; i < count; i++) {
+    const t = rand();
+    const pt = pointAt(t);
+    /* root just outside the glass edge */
+    const rootOut = 0.5 + rand() * 3;
+    const x = pt.x + pt.nx * rootOut;
+    const y = pt.y + pt.ny * rootOut;
+    /* direction: outward normal rotated by tangential jitter only,
+       dot with normal stays positive, never inward */
+    const jitter = (rand() - 0.5) * 0.7;
+    const cos = Math.cos(jitter), sin = Math.sin(jitter);
+    const dx = pt.nx * cos - pt.ny * sin;
+    const dy = pt.nx * sin + pt.ny * cos;
+    let len = 13 * pile * lenScale * (0.55 + rand() * 0.85);
+    const maxLen = Math.min(
+      dx > 0.01 ? (w - 3 - x) / dx : dx < -0.01 ? (3 - x) / dx : len,
+      dy > 0.01 ? (h - 3 - y) / dy : dy < -0.01 ? (3 - y) / dy : len
+    );
+    len = Math.max(3, Math.min(len, maxLen));
+    const tone = clamp01(
+      clumpTones[Math.floor(t * clumpCount) % clumpCount] + (rand() - 0.5) * 0.3
+    );
+    strands.push({
+      x, y, dx, dy, len,
+      curl: (rand() - 0.5) * 0.5,
+      width: 0.75 + rand() * 0.9,
+      tone, ox: 0, oy: 0, vx: 0, vy: 0,
+      nx: pt.nx, ny: pt.ny,
     });
   }
   strands.sort((a, b) => a.tone - b.tone);
@@ -677,10 +757,11 @@ function HeroPelt(props: {
 
 /* ---------- hover overlay: one live canvas for every component ----------
    Static baked sprites at rest. On hover, this single fixed canvas
-   positions over the hovered button or pane and draws live strands
-   along its edge band, crossing inward over the glass and outward
-   past the silhouette. Pointer combs them, press flattens, leave
-   springs back and fades out. Loop sleeps when settled. */
+   positions over the hovered button or pane and draws live fringe
+   strands outside the glass rect only: roots on the edge, tips
+   outward, clipped out of the label area. Pointer parts the fringe
+   tangentially, press compresses it outward, leave springs back
+   and fades out. Loop sleeps when settled. */
 
 /* margin is per size tier, see tierFor */
 
@@ -688,18 +769,23 @@ function drawStrandFast(
   ctx: CanvasRenderingContext2D, s: Strand, palette: Palette,
   alpha: number, flatten: number
 ) {
-  const len = s.len * (1 - flatten * 0.58);
-  const ex = s.x + s.dx * len + s.ox * (1 - flatten * 0.6);
-  const ey = s.y + s.dy * len + s.oy * (1 - flatten * 0.6);
+  /* press: fringe compresses and shifts outward, width and alpha
+     drop, so the face gets cleaner while pressed, never covered */
+  const len = s.len * (1 - flatten * 0.45);
+  const outX = (s.nx ?? s.dx) * flatten * 2.5;
+  const outY = (s.ny ?? s.dy) * flatten * 2.5;
+  const rx = s.x + outX, ry = s.y + outY;
+  const ex = rx + s.dx * len + s.ox * (1 - flatten * 0.6);
+  const ey = ry + s.dy * len + s.oy * (1 - flatten * 0.6);
   const px = -s.dy, py = s.dx;
-  const mx = s.x + s.dx * len * 0.5 + px * s.curl * len * 0.22 + s.ox * 0.45;
-  const my = s.y + s.dy * len * 0.5 + py * s.curl * len * 0.22 + s.oy * 0.45;
+  const mx = rx + s.dx * len * 0.5 + px * s.curl * len * 0.22 + s.ox * 0.45;
+  const my = ry + s.dy * len * 0.5 + py * s.curl * len * 0.22 + s.oy * 0.45;
   ctx.strokeStyle = palette[Math.min(23, Math.floor(s.tone * 24))];
-  ctx.globalAlpha = alpha * 0.92;
-  ctx.lineWidth = s.width * (1 + flatten * 0.55);
+  ctx.globalAlpha = alpha * (0.92 - flatten * 0.25);
+  ctx.lineWidth = s.width * (1 - flatten * 0.2);
   ctx.lineCap = "round";
   ctx.beginPath();
-  ctx.moveTo(s.x, s.y);
+  ctx.moveTo(rx, ry);
   ctx.quadraticCurveTo(mx, my, ex, ey);
   ctx.stroke();
   ctx.globalAlpha = 1;
@@ -717,6 +803,7 @@ type HoverState = {
   h: number;
   margin: number;
   radius: number;
+  coreRadius: number;
   maxDisp: number;
   force: number;
   sweep: number;
@@ -732,7 +819,7 @@ function FurHoverOverlay(props: {
   const stateRef = useRef<HoverState>({
     target: null, strands: [], raf: 0, pointer: null,
     pressed: false, flatten: 0, alpha: 0, w: 0, h: 0,
-    margin: 24, radius: 48, maxDisp: 9, force: 0.5, sweep: 0.14,
+    margin: 24, radius: 48, coreRadius: 30, maxDisp: 9, force: 0.5, sweep: 0.14,
   });
   /* Hover strand sets shared by size class: key is tier plus
      size bucket plus fur config. Every pill, chip or card in the
@@ -782,7 +869,7 @@ function FurHoverOverlay(props: {
     const tierFor = (rect: DOMRect) => {
       if (rect.height < 40) return { margin: 16, radius: 32, maxDisp: 5, force: 0.32, sweep: 0.08, band: 10, lenScale: 0.5 };
       if (rect.height < 90) return { margin: 22, radius: 46, maxDisp: 8, force: 0.45, sweep: 0.12, band: 13, lenScale: 0.65 };
-      return { margin: 38, radius: 112, maxDisp: 20, force: 1.15, sweep: 0.34, band: 26, lenScale: 1 };
+      return { margin: 38, radius: 112, maxDisp: 20, force: 1.35, sweep: 0.4, band: 26, lenScale: 1 };
     };
 
     const buildFor = (el: Element) => {
@@ -794,22 +881,24 @@ function FurHoverOverlay(props: {
       const w = Math.ceil(rect.width) + tier.margin * 2;
       const h = Math.ceil(rect.height) + tier.margin * 2;
       const bucket = (n: number) => Math.round(n / 16) * 16;
-      const key = `v9|${bucket(w)}x${bucket(h)}|${colors.root}|${pile.toFixed(2)}|${density.toFixed(2)}`;
+      const key = `v10|${bucket(w)}x${bucket(h)}|${colors.root}|${pile.toFixed(2)}|${density.toFixed(2)}`;
       const hit = cacheRef.current.get(key);
       if (hit) {
+        st.coreRadius = rect.height < 90 ? Math.max(14, rect.height / 2) : 30;
         for (const s of hit) { s.ox = 0; s.oy = 0; s.vx = 0; s.vy = 0; }
         return hit;
       }
       const isPill = rect.height < 90;
       const radius = isPill ? Math.max(14, rect.height / 2) : 30;
+      st.coreRadius = radius;
       const perimeter = 2 * (rect.width + rect.height);
       const count = Math.floor(
         Math.min(2400, Math.max(300, perimeter * (isPill ? 2.6 : 1.9))) * density
       );
-      const strands = buildFrameStrands(
-        w, h, radius, Math.max(6, tier.margin - 8), count, pile,
-        9100 + Math.floor(rect.width) * 7 + Math.floor(rect.height),
-        { band: tier.band, lenScale: tier.lenScale }
+      const strands = buildFringeStrands(
+        w, h, radius, tier.margin, count, pile,
+        10100 + Math.floor(rect.width) * 7 + Math.floor(rect.height),
+        tier.lenScale
       );
       cacheRef.current.set(key, strands);
       return strands;
@@ -834,11 +923,21 @@ function FurHoverOverlay(props: {
           const radius = st.radius;
           if (d2 < radius * radius) {
             const fall = Math.exp(-d2 / (radius * radius * 0.42));
-            s.vx += p.vx * fall * st.sweep * comb;
-            s.vy += p.vy * fall * st.sweep * comb;
+            const nx = s.nx ?? s.dx, ny = s.ny ?? s.dy;
+            /* sweep: tangential component only, fringe parts along
+               the edge instead of being pushed over the face */
+            const pvN = p.vx * nx + p.vy * ny;
+            s.vx += (p.vx - pvN * nx) * fall * st.sweep * comb;
+            s.vy += (p.vy - pvN * ny) * fall * st.sweep * comb;
+            /* parting: radial away from pointer, inward component
+               removed so strands only move outward or sideways */
             const d = Math.sqrt(d2) || 1;
-            s.vx += (dx / d) * fall * st.force * comb;
-            s.vy += (dy / d) * fall * st.force * comb;
+            let fx = (dx / d) * fall * st.force * comb;
+            let fy = (dy / d) * fall * st.force * comb;
+            const fN = fx * nx + fy * ny;
+            if (fN < 0) { fx -= fN * nx; fy -= fN * ny; }
+            s.vx += fx;
+            s.vy += fy;
           }
         }
         s.vx += -s.ox * 0.045; s.vy += -s.oy * 0.045;
@@ -846,11 +945,29 @@ function FurHoverOverlay(props: {
         s.ox += s.vx; s.oy += s.vy;
         const od = Math.hypot(s.ox, s.oy);
         if (od > st.maxDisp) { s.ox *= st.maxDisp / od; s.oy *= st.maxDisp / od; }
+        /* never displaced inward over the glass */
+        const inN = s.ox * (s.nx ?? s.dx) + s.oy * (s.ny ?? s.dy);
+        if (inN < -0.5) {
+          s.ox -= (inN + 0.5) * (s.nx ?? s.dx);
+          s.oy -= (inN + 0.5) * (s.ny ?? s.dy);
+        }
         energy += Math.abs(s.ox) + Math.abs(s.oy) + Math.abs(s.vx) + Math.abs(s.vy);
       }
       if (st.alpha > 0.02 && alive) {
         const palette = makePalette(colors, 1.02);
+        /* clip live strands out of the glass rect entirely: fringe
+           band only, label face stays clean at every size */
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, st.w, st.h);
+        ctx.roundRect(
+          st.margin + 1, st.margin + 1,
+          st.w - st.margin * 2 - 2, st.h - st.margin * 2 - 2,
+          st.coreRadius
+        );
+        ctx.clip("evenodd");
         for (const s of st.strands) drawStrandFast(ctx, s, palette, st.alpha, st.flatten);
+        ctx.restore();
       }
       const settled = !st.target && st.alpha <= 0.02 && energy < 4;
       if (settled) {
