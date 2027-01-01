@@ -368,24 +368,27 @@ function FurCanvas(props: {
   seed: number;
   className?: string;
   ariaLabel?: string;
+  live?: boolean;
 }) {
   const baseRef = useRef<HTMLCanvasElement>(null);
   const liveRef = useRef<HTMLCanvasElement>(null);
   const stateRef = useRef<{ strands: Strand[]; raf: number; pointer: { x: number; y: number; vx: number; vy: number } | null }>({
     strands: [], raf: 0, pointer: null,
   });
-  const { shape, width, height, colors, pile, density, comb, seed } = props;
+  const { shape, width, height, colors, pile, density, comb, seed, live } = props;
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const visibleRef = useRef(true);
 
   const count = useMemo(() => {
     const area = width * height;
-    const base = shape === "blob" ? area / 17 : area / 14;
+    const base = shape === "blob" ? area / 24 : area / 20;
     return Math.floor(base * density);
   }, [width, height, shape, density]);
 
   useEffect(() => {
     const base = baseRef.current;
     if (!base) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     for (const c of [baseRef.current, liveRef.current]) {
       if (c) { c.width = width * dpr; c.height = height * dpr; }
     }
@@ -443,7 +446,7 @@ function FurCanvas(props: {
     if (!live) return;
     const ctx = live.getContext("2d");
     if (!ctx) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
     let energy = 0;
@@ -467,7 +470,7 @@ function FurCanvas(props: {
       s.ox += s.vx; s.oy += s.vy;
       energy += Math.abs(s.ox) + Math.abs(s.oy) + Math.abs(s.vx) + Math.abs(s.vy);
     }
-    const top = st.strands.filter((_, i) => i % 3 !== 0);
+    const top = st.strands.filter((_, i) => i % 4 === 0);
     for (const s of top) drawStrand(ctx, s, colors, 0.96, 1);
     if (energy > 6 || p) {
       st.raf = requestAnimationFrame(animate);
@@ -477,7 +480,19 @@ function FurCanvas(props: {
     }
   }, [width, height, shape, colors, comb]);
 
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el || !live) return;
+    const io = new IntersectionObserver(
+      (entries) => { visibleRef.current = entries[0].isIntersecting; },
+      { rootMargin: "80px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [live]);
+
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!live || !visibleRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * width;
@@ -501,6 +516,7 @@ function FurCanvas(props: {
 
   return (
     <div
+      ref={wrapRef}
       className={props.className}
       style={{ position: "relative", width, height, maxWidth: "100%" }}
       onPointerMove={onPointerMove}
@@ -509,10 +525,36 @@ function FurCanvas(props: {
       aria-label={props.ariaLabel}
     >
       <canvas ref={baseRef} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
-      <canvas ref={liveRef} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }} />
+      {live ? <canvas ref={liveRef} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }} /> : null}
     </div>
   );
 }
+
+
+/* One baked fur tile, reused as the material for frames, badges and
+   strips across the page. Coverage up, live cost flat. */
+const furTileCache = new Map<string, string>();
+function generateFurTile(colors: FurColors, pile: number, density: number): string {
+  const key = `${colors.root}|${colors.mid}|${colors.tip}|${pile.toFixed(2)}|${density.toFixed(2)}`;
+  const hit = furTileCache.get(key);
+  if (hit) return hit;
+  const S = 256;
+  const canvas = document.createElement("canvas");
+  canvas.width = S; canvas.height = S;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return "";
+  ctx.fillStyle = colors.root;
+  ctx.fillRect(0, 0, S, S);
+  const strands = buildStrands(S, S, "strip", Math.floor(3400 * density), pile, 4242);
+  const under = buildStrands(S, S, "strip", Math.floor(2600 * density), pile * 0.5, 4283);
+  for (const s of under) drawStrand(ctx, s, colors, 0.9, 0.74);
+  for (const s of strands) drawStrand(ctx, s, colors, 0.96, 1);
+  const url = canvas.toDataURL("image/png");
+  furTileCache.set(key, url);
+  return url;
+}
+
+const bgCache = new Map<string, string>();
 
 /* ---------- page ---------- */
 
@@ -544,15 +586,32 @@ export function StyleThirtyFive() {
   }, []);
 
   useEffect(() => {
-    const t = window.setTimeout(() => setBgUrl(generateBackground(cfg)), 60);
+    const key = `${cfg.bg}|${cfg.bgColor}|${cfg.shine.toFixed(2)}|${cfg.scale.toFixed(2)}`;
+    const hit = bgCache.get(key);
+    if (hit) { setBgUrl(hit); return; }
+    const t = window.setTimeout(() => {
+      const url = generateBackground(cfg);
+      bgCache.set(key, url);
+      setBgUrl(url);
+    }, 180);
     return () => window.clearTimeout(t);
   }, [cfg.bg, cfg.bgColor, cfg.shine, cfg.scale]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const [furTile, setFurTile] = useState("");
+  useEffect(() => {
+    const t = window.setTimeout(
+      () => setFurTile(generateFurTile(FUR_COLORWAYS[cfg.fur].colors, cfg.pile, cfg.density)),
+      120
+    );
+    return () => window.clearTimeout(t);
+  }, [cfg.fur, cfg.pile, cfg.density]);
 
   const fur = FUR_COLORWAYS[cfg.fur].colors;
   const pageStyle = {
     backgroundColor: cfg.bgColor,
     backgroundImage: bgUrl ? `url(${bgUrl})` : undefined,
     ["--glass-alpha" as string]: cfg.glass,
+    ["--fur-tile" as string]: furTile ? `url(${furTile})` : undefined,
   } as CSSProperties;
   const glassClass = cfg.glassDark ? styles.glassDark : styles.glassLight;
   const aboutFirst = ABOUT.CONTENT1.split("\n\n")[0];
@@ -566,9 +625,9 @@ export function StyleThirtyFive() {
       <StylePager currentStyle={35} />
 
       <header className={styles.topbar}>
-        <div className={styles.glassChip}>
-          <strong>{LANDING.NAME}</strong>
-          <span>{LANDING.ROLE}</span>
+        <div className={styles.furChip}>
+          <span className={styles.glassChip}><strong>{LANDING.NAME}</strong>
+          <span>{LANDING.ROLE}</span></span>
         </div>
         <nav className={styles.topLinks} aria-label="Primary">
           <a className={styles.glassLink} href="#work">Work</a>
@@ -581,7 +640,7 @@ export function StyleThirtyFive() {
 
       <main className={styles.shell}>
         <section className={styles.hero}>
-          <div className={`${styles.glassPanel} ${styles.heroText}`}>
+          <div className={`${styles.furFrame} ${styles.heroFrame}`}><div className={`${styles.glassPanel} ${styles.heroText}`}>
             <p className={styles.eyebrow}>Senior software engineer · Fintech and AI</p>
             <h1 className={styles.heroName}>{LANDING.NAME}</h1>
             <p className={styles.heroLead}>{LANDING.META_DESCRIPTION}</p>
@@ -593,11 +652,11 @@ export function StyleThirtyFive() {
               <a className={styles.glassButton} href={ABOUT.LINKS.EMAIL}>Email me</a>
             </div>
             <p className={styles.heroNote}>TypeScript, React and Node in production. The pelt is real code, pet it.</p>
-          </div>
+          </div></div>
           <figure className={styles.peltWrap}>
             <FurCanvas
               shape="blob" width={440} height={440} colors={fur}
-              pile={cfg.pile} density={cfg.density} comb={cfg.comb} seed={35}
+              pile={cfg.pile} density={cfg.density} comb={cfg.comb} seed={35} live
               ariaLabel="A cream plush pelt that parts under your pointer"
             />
             <figcaption className={styles.glassChipSmall}>Pet the pelt</figcaption>
@@ -610,12 +669,12 @@ export function StyleThirtyFive() {
 
         <section id="work" className={styles.section}>
           <div className={styles.sectionHead}>
-            <h2 className={styles.glassTitle}>Selected work</h2>
+            <h2 className={styles.furTitle}><span className={styles.glassTitle}>Selected work</span></h2>
             <p className={styles.glassChipSmall}>{PRODUCTS.length} products, shipped and live</p>
           </div>
           <div className={styles.grid}>
             {PRODUCTS.map((p) => (
-              <article key={p.TITLE} className={`${styles.glassPanel} ${styles.card}`}>
+              <article key={p.TITLE} className={styles.furFrame}><div className={`${styles.glassPanel} ${styles.card}`}>
                 <h3 className={styles.cardTitle}>{p.TITLE}</h3>
                 <p className={styles.cardBody}>{p.CONTENT[0]}</p>
                 {p.CONTENT[1] ? <p className={styles.cardBodySoft}>{p.CONTENT[1]}</p> : null}
@@ -628,27 +687,27 @@ export function StyleThirtyFive() {
                   {p.LINKS.LINK ? <a className={styles.cardLink} href={p.LINKS.LINK} target="_blank" rel="noreferrer">Live site</a> : null}
                   {p.LINKS.CODE ? <a className={styles.cardLink} href={p.LINKS.CODE} target="_blank" rel="noreferrer">Code</a> : null}
                 </div>
-              </article>
+              </div></article>
             ))}
           </div>
         </section>
 
         <section id="about" className={styles.section}>
           <div className={styles.aboutGrid}>
-            <article className={`${styles.glassPanel} ${styles.card}`}>
+            <article className={styles.furFrame}><div className={`${styles.glassPanel} ${styles.card}`}>
               <p className={styles.eyebrow}>About</p>
               <p className={styles.cardBody}>{aboutFirst}</p>
               <p className={styles.cardBodySoft}>{EDUCATION.DEGREE}, {EDUCATION.TITLE}.</p>
-            </article>
-            <article className={`${styles.glassPanel} ${styles.card}`}>
+            </div></article>
+            <article className={styles.furFrame}><div className={`${styles.glassPanel} ${styles.card}`}>
               <p className={styles.eyebrow}>Writing</p>
               {BLOGPOSTS.map((b) => (
                 <p key={b.LINK} className={styles.cardBody}>
                   <a className={styles.inlineLink} href={b.LINK} target="_blank" rel="noreferrer">{b.TITLE}</a>
                 </p>
               ))}
-            </article>
-            <article className={`${styles.glassPanel} ${styles.card} ${styles.contactCard}`}>
+            </div></article>
+            <article className={styles.furFrame}><div className={`${styles.glassPanel} ${styles.card} ${styles.contactCard}`}>
               <p className={styles.eyebrow}>Contact</p>
               <h3 className={styles.cardTitle}>Let us talk</h3>
               <p className={styles.cardBody}>Open to senior roles and interesting builds.</p>
@@ -658,7 +717,7 @@ export function StyleThirtyFive() {
                 <a className={styles.cardLink} href={ABOUT.LINKS.GITHUB} target="_blank" rel="noreferrer">GitHub</a>
                 <a className={styles.cardLink} href={ABOUT.LINKS.RESUME}>Resume</a>
               </div>
-            </article>
+            </div></article>
           </div>
         </section>
       </main>

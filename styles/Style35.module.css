@@ -39,8 +39,8 @@
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   color: var(--ink);
-  backdrop-filter: blur(20px) saturate(1.6);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(13px) saturate(1.5);
+  -webkit-backdrop-filter: blur(13px) saturate(1.5);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.35),
     0 1px 2px rgb(40 4 16 / 0.16),
@@ -361,8 +361,8 @@
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   color: var(--ink);
-  backdrop-filter: blur(22px) saturate(1.6);
-  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.35),
     0 24px 60px rgb(40 4 16 / 0.4);
@@ -513,4 +513,54 @@
 @media (prefers-reduced-motion: reduce) {
   .glassLink, .glassButton, .furButton { transition: none; }
   .glassLink:hover, .glassButton:hover, .furButton:hover { transform: none; }
+}
+
+/* fur material everywhere, one baked tile reused */
+.furFrame {
+  background-image: var(--fur-tile);
+  background-size: 256px 256px;
+  border-radius: 38px;
+  padding: 15px;
+  box-shadow:
+    0 2px 4px rgb(40 4 16 / 0.25),
+    0 20px 44px rgb(40 4 16 / 0.38);
+}
+
+.furFrame .glassPanel {
+  border-radius: 26px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.heroFrame { padding: 18px; }
+
+.furTitle {
+  margin: 0;
+  background-image: var(--fur-tile);
+  background-size: 256px 256px;
+  border-radius: 999px;
+  padding: 13px;
+  box-shadow: 0 14px 34px rgb(40 4 16 / 0.35);
+  display: inline-block;
+}
+
+.furTitle .glassTitle { display: inline-block; }
+
+.furChip {
+  background-image: var(--fur-tile);
+  background-size: 256px 256px;
+  border-radius: 999px;
+  padding: 10px;
+  box-shadow: 0 12px 30px rgb(40 4 16 / 0.35);
+  display: inline-block;
+}
+
+.stackChip {
+  background-image: var(--fur-tile);
+  background-size: 256px 256px;
+  box-shadow: inset 0 0 0 999px rgb(255 248 238 / 0.62);
+}
+
+.glassDark .stackChip {
+  box-shadow: inset 0 0 0 999px rgb(24 10 16 / 0.55);
 }
