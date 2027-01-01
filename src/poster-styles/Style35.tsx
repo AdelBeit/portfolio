@@ -518,19 +518,8 @@ function generateSprites(colors: FurColors, pile: number, density: number): FurS
 }
 
 const bgCache = new Map<string, string>();
-/* Sprite cache: one generation per colorway + pile + density.
-   The set holds exactly three sprites (pane, pill, strip) reused
-   by every FurPane, FurPill and FurChip instance. Returning to a
-   previous colorway or config is a cache hit, zero regeneration. */
-const spriteCache = new Map<string, FurSprites>();
-function spritesFor(colors: FurColors, pile: number, density: number): FurSprites {
-  const key = `${colors.root}|${colors.mid}|${colors.tip}|${pile.toFixed(2)}|${density.toFixed(2)}`;
-  const hit = spriteCache.get(key);
-  if (hit) return hit;
-  const made = generateSprites(colors, pile, density);
-  spriteCache.set(key, made);
-  return made;
-}
+/* Sprites: generateSprites caches by colorway + pile + density;
+   one set of three sprites reused by every component instance. */
 
 /* ---------- hero pelt, the only live canvases on the page ---------- */
 
@@ -1086,7 +1075,7 @@ export function StyleThirtyFive() {
 
   useEffect(() => {
     const t = window.setTimeout(
-      () => setSprites(spritesFor(FUR_COLORWAYS[cfg.fur].colors, cfg.pile, cfg.density)),
+      () => setSprites(generateSprites(FUR_COLORWAYS[cfg.fur].colors, cfg.pile, cfg.density)),
       60
     );
     return () => window.clearTimeout(t);
