@@ -11,31 +11,20 @@ import {
 import { FavoritesFooter, StylePager } from "./StylePager";
 import styles from "../../styles/Style35.module.css";
 
-/* Style 35 v2, plush portfolio, full redo after v1 rejection.
-   V1 failed on excess: fur everywhere, garish teal and pink, opaque
-   slabs, weak hierarchy. V2 is restraint, designed against the
-   screenshot critique point by point:
-   - charles-create-graphics: no catalogue look is claimed for a furry
-     screen. Material honesty only: fur is a material, not a costume.
-   - charles-design-principles: one warm temperature (burgundy, cream,
-     tan), few alignment lines, type by role (serif display, sans body,
-     tracked caps labels), glass is blur plus saturate with a visible
-     edge highlight, text at least 4.5:1 on its real surface. No naked
-     text on fur or velvet, ever.
-   - charles-ux-animation: one signature motion, petting the hero pelt.
-     Combing answers at once, springs back, sleeps at idle, stops under
-     prefers-reduced-motion. Press scales to 0.97. Config panel is
-     closed by default and never crowds the hero.
-   - charles-polish: weakest thing named first (the fur), then fixed:
-     clumped strands, varied length, dense shadowed undercoat, soft
-     volume, irregular silhouette. Hit areas 44px, focus rings, one
-     radius family, shadows tinted toward burgundy.
-   - charles-unreasonable-craft: one moment people screenshot, a cream
-     pelt on burgundy velvet that parts under the hand. Everything else
-     is quiet so that moment lands.
-   Backgrounds: height-field generation. A noise field sets pile lean,
-   shading is the height gradient dotted with the light, mapped through
-   a dark to base to highlight ramp, seamless by wrapping noise. */
+/* Style 35 v6. User verdict on v5: hero circle nice and fluffy, rest
+   bad, laggy, component fibers hit an invisible square bounding box.
+   V6: every button and pane edge looks like the pelt edge.
+   - Shared baked fur sprites with alpha fringe (pane, pill, strip),
+     generated once per colorway. Fur layer is larger than the
+     component (negative inset), overflow visible, pointer-events
+     none, strands thin and fade at tips, never cut at a straight
+     line. No flat tan frame band: fur starts under the glass and
+     spills out.
+   - Performance: 2 canvases total (hero pelt base plus live layer),
+     nothing runs per frame at idle, zero backdrop-filter (translucent
+     solid glass), capped DPR, cached backgrounds, sprite and
+     background generation deferred past first paint and debounced.
+   - No naked text on fur or velvet: labels sit on glass chips. */
 
 type BgType = "plain" | "brushed" | "striped" | "quilted";
 type FurColors = { root: string; mid: string; tip: string };
@@ -77,7 +66,7 @@ const DEFAULTS: Config = {
   pile: 1,
   density: 1,
   comb: 1,
-  glass: 0.8,
+  glass: 0.86,
   glassDark: false,
   shine: 0.55,
   scale: 1,
@@ -126,32 +115,27 @@ function makeNoise(seed: number, periodX: number, periodY: number = periodX) {
   };
 }
 
-/* Periodic fbm: each octave lattice wraps at its own cycle count, so
-   u=0 and u=1 meet exactly and tiles are truly seamless. */
-const noiseCache = new Map<string, (x: number, y: number) => number>();
-function cachedNoise(seed: number, periodX: number, periodY: number) {
-  const key = `${seed}:${periodX}x${periodY}`;
-  let n = noiseCache.get(key);
-  if (!n) { n = makeNoise(seed, periodX, periodY); noiseCache.set(key, n); }
-  return n;
-}
-
-function fbm(seed: number, u: number, v: number, cycles: number, octaves: number, stretchY = 1) {
-  let sum = 0, amp = 0.5, norm = 0;
+/* Periodic fbm with noise functions built once, not per pixel. */
+function fbmFn(seed: number, cycles: number, octaves: number, stretchY = 1) {
+  const layers: { noise: (x: number, y: number) => number; cyc: number; cycY: number; amp: number }[] = [];
+  let amp = 0.5, norm = 0;
   for (let o = 0; o < octaves; o++) {
     const cyc = Math.max(1, Math.round(cycles * Math.pow(2, o)));
     const cycY = Math.max(1, Math.round(cycles * stretchY * Math.pow(2, o)));
-    const noise = cachedNoise(seed + o * 131, cyc, cycY);
-    sum += amp * noise(u * cyc, v * cycY);
+    layers.push({ noise: makeNoise(seed + o * 131, cyc, cycY), cyc, cycY, amp });
     norm += amp; amp *= 0.5;
   }
-  return sum / norm;
+  return (u: number, v: number) => {
+    let sum = 0;
+    for (const l of layers) sum += l.amp * l.noise(u * l.cyc, v * l.cycY);
+    return sum / norm;
+  };
 }
 
 /* ---------- velvet background generator ---------- */
 
 function generateBackground(cfg: Config): string {
-  const S = 1024;
+  const S = 640; /* generated soft, displayed at 1024 tile: velvet is soft */
   const canvas = document.createElement("canvas");
   canvas.width = S; canvas.height = S;
   const ctx = canvas.getContext("2d");
@@ -163,26 +147,22 @@ function generateBackground(cfg: Config): string {
   const sc = cfg.scale;
   const shine = cfg.shine;
 
+  const mottle = fbmFn(1234, Math.round(4 * sc), 4);
+  const streakSoft = fbmFn(987, Math.round(16 * sc), 2, 0.55);
+  const band = fbmFn(1234, Math.round(3 * sc), 3, 7);
+  const streakHard = fbmFn(987, Math.round(4 * sc), 2, 30);
+  const pileFine = fbmFn(987, Math.round(56 * sc), 2, 0.14);
+  const wrinkle = fbmFn(1234, Math.round(11 * sc), 3);
+  const grainNoise = makeNoise(555, 220, 187);
+
   const height = (u: number, v: number): number => {
-    if (cfg.bg === "plain") {
-      const mottle = fbm(1234, u, v, Math.round(4 * sc), 4);
-      const streak = fbm(987, u, v, Math.round(16 * sc), 2, 0.55);
-      return mottle * 0.96 + streak * 0.04;
-    }
-    if (cfg.bg === "brushed") {
-      const band = fbm(1234, u, v, Math.round(3 * sc), 3, 7);
-      const streak = fbm(987, u, v, Math.round(4 * sc), 2, 30);
-      const mottle = fbm(555, u, v, Math.round(4 * sc), 3);
-      return band * 0.42 + streak * 0.34 + mottle * 0.24;
-    }
+    if (cfg.bg === "plain") return mottle(u, v) * 0.96 + streakSoft(u, v) * 0.04;
+    if (cfg.bg === "brushed") return band(u, v) * 0.42 + streakHard(u, v) * 0.34 + mottle(u, v) * 0.24;
     if (cfg.bg === "striped") {
       const stripes = Math.max(2, Math.round(7 * sc));
       const s = 0.5 + 0.5 * Math.cos(u * Math.PI * 2 * stripes);
-      const pile = fbm(987, u, v, Math.round(56 * sc), 2, 0.14);
-      const mottle = fbm(1234, u, v, Math.round(4 * sc), 3);
-      return Math.pow(s, 1.4) * 0.6 + pile * 0.16 + mottle * 0.24;
+      return Math.pow(s, 1.4) * 0.6 + pileFine(u, v) * 0.16 + mottle(u, v) * 0.24;
     }
-    /* quilted: small soft diamonds, gentle puff, subtle seams */
     const cells = Math.max(3, Math.round(8 * sc));
     const du = (u + v) * cells, dv = (u - v) * cells;
     const fu = Math.abs(((du % 1) + 1) % 1 - 0.5) * 2;
@@ -190,10 +170,8 @@ function generateBackground(cfg: Config): string {
     const puff = Math.cos(fu * Math.PI * 0.5) * Math.cos(fv * Math.PI * 0.5);
     const cellId = Math.floor(du) * 31 + Math.floor(dv) * 17;
     const cellVar = 0.92 + mulberry(cellId * 7919 + 13)() * 0.16;
-    const wrinkle = fbm(1234, u, v, Math.round(11 * sc), 3);
-    const pile = fbm(987, u, v, Math.round(60 * sc), 2, 0.16);
     let h = Math.pow(Math.max(puff, 0), 0.65) * cellVar;
-    h = h * 0.82 + wrinkle * 0.12 + pile * 0.06;
+    h = h * 0.82 + wrinkle(u, v) * 0.12 + pileFine(u, v) * 0.06;
     const bd = Math.sqrt((1 - fu) * (1 - fu) + (1 - fv) * (1 - fv));
     h -= Math.exp(-bd * bd * 60) * 0.35;
     return h;
@@ -203,17 +181,17 @@ function generateBackground(cfg: Config): string {
   for (let y = 0; y < S; y++)
     for (let x = 0; x < S; x++) heights[y * S + x] = height(x / S, y / S);
   const at = (x: number, y: number) => heights[((y + S) % S) * S + ((x + S) % S)];
+  const gradGain = cfg.bg === "quilted" ? 0.9 + shine * 1.1 : 0.55 + shine * 0.8;
   for (let y = 0; y < S; y++) {
     for (let x = 0; x < S; x++) {
       const u = x / S, v = y / S;
       const h = at(x, y);
       const hx = (at(x + 2, y) - at(x - 2, y)) * 0.5;
       const hy = (at(x, y + 2) - at(x, y - 2)) * 0.5;
-      const gradGain = cfg.bg === "quilted" ? 0.9 + shine * 1.1 : 0.55 + shine * 0.8;
       let shade = clamp01(0.5 + (hx * -0.9 + hy * -0.9) * gradGain + (h - 0.5) * (0.34 + shine * 0.36));
       if (cfg.bg === "plain") shade = 0.5 + (shade - 0.5) * 0.34;
       let col = shade < 0.5 ? mix(dark, base, shade * 2) : mix(base, light, (shade - 0.5) * 2);
-      const grain = (fbm(555, u, v, 220, 1, 0.85) - 0.5) * 5;
+      const grain = (grainNoise(u * 220, v * 187) - 0.5) * 5;
       if (cfg.bg === "quilted") {
         const cells = Math.max(3, Math.round(8 * sc));
         const du = (u + v) * cells, dv = (u - v) * cells;
@@ -237,8 +215,11 @@ function generateBackground(cfg: Config): string {
 }
 
 /* ---------- fur engine ----------
-   Clumped strands over a dense shadowed undercoat. Static bitmap on
-   load, live combing layer on hover, springs back, sleeps at idle. */
+   Hero pelt: live canvas, the look the user approved.
+   Components: shared baked sprites with alpha fringe. Strands are
+   sampled inside an expanded rounded rect, point outward near the
+   edge, spill past the core, thin and fade at tips. The sprite edge
+   itself stays transparent, so no straight cut can show. */
 
 type Strand = {
   x: number; y: number;
@@ -247,17 +228,22 @@ type Strand = {
   ox: number; oy: number; vx: number; vy: number;
 };
 
-type FurShape = "blob" | "pill" | "strip";
-
 function blobRadius(angle: number, seed: number) {
   const n = makeNoise(seed, 16);
   const t = (angle / (Math.PI * 2)) * 8;
   return 0.86 + n(t, 3.7) * 0.22;
 }
 
-function buildStrands(
-  w: number, h: number, shape: FurShape, count: number, pile: number, seed: number
-): Strand[] {
+/* Signed distance to a rounded rect centered in w x h, inset by `inset`. */
+function rrectSdf(x: number, y: number, w: number, h: number, inset: number, radius: number) {
+  const cx = w / 2, cy = h / 2;
+  const hx = w / 2 - inset - radius, hy = h / 2 - inset - radius;
+  const qx = Math.abs(x - cx) - hx, qy = Math.abs(y - cy) - hy;
+  const ax = Math.max(qx, 0), ay = Math.max(qy, 0);
+  return Math.hypot(ax, ay) + Math.min(Math.max(qx, qy), 0) - radius;
+}
+
+function buildBlobStrands(w: number, h: number, count: number, pile: number, seed: number): Strand[] {
   const rand = mulberry(seed);
   const strands: Strand[] = [];
   const cx = w / 2, cy = h / 2;
@@ -267,91 +253,197 @@ function buildStrands(
     let x = 0, y = 0, ok = false;
     for (let tries = 0; tries < 40 && !ok; tries++) {
       x = rand() * w; y = rand() * h;
-      if (shape === "blob") {
-        const dx = (x - cx) / (w / 2), dy = (y - cy) / (h / 2);
-        const r = Math.sqrt(dx * dx + dy * dy);
-        ok = r < blobRadius(Math.atan2(dy, dx), seed) * 0.96;
-      } else if (shape === "pill") {
-        const r = h / 2;
-        const qx = Math.max(r, Math.min(w - r, x));
-        ok = Math.hypot(x - qx, y - cy) < r * 0.94;
-      } else {
-        ok = y > h * 0.14 && y < h * 0.86;
-      }
+      const dx = (x - cx) / (w / 2), dy = (y - cy) / (h / 2);
+      const r = Math.sqrt(dx * dx + dy * dy);
+      ok = r < blobRadius(Math.atan2(dy, dx), seed) * 0.96;
     }
     if (!ok) continue;
     const outward = Math.atan2(y - cy, x - cx);
-    const down = Math.PI / 2;
-    const ang = shape === "blob"
-      ? outward * 0.45 + down * 0.55 + (rand() - 0.5) * 0.7
-      : down + (rand() - 0.5) * 1.1;
-    clumps.push({
-      x, y, ang,
-      len: (0.55 + Math.pow(rand(), 1.6) * 1.15) * pile,
-      tone: rand(),
-    });
+    const ang = outward * 0.45 + (Math.PI / 2) * 0.55 + (rand() - 0.5) * 0.7;
+    clumps.push({ x, y, ang, len: (0.55 + Math.pow(rand(), 1.6) * 1.15) * pile, tone: rand() });
   }
   for (let i = 0; i < count; i++) {
     const c = clumps[Math.floor(rand() * clumps.length)];
     if (!c) break;
-    const spread = shape === "blob" ? 26 : 12;
-    const x = c.x + (rand() - 0.5) * spread;
-    const y = c.y + (rand() - 0.5) * spread;
+    const x = c.x + (rand() - 0.5) * 26;
+    const y = c.y + (rand() - 0.5) * 26;
     const ang = c.ang + (rand() - 0.5) * 0.55;
-    const baseLen = shape === "blob" ? 12.5 : shape === "pill" ? 8 : 10;
     strands.push({
-      x, y,
-      dx: Math.cos(ang), dy: Math.sin(ang),
-      len: baseLen * c.len * (0.5 + rand() * 0.9),
+      x, y, dx: Math.cos(ang), dy: Math.sin(ang),
+      len: 12.5 * c.len * (0.5 + rand() * 0.9),
       curl: (rand() - 0.5) * 0.8,
       width: 0.75 + rand() * 0.95,
       tone: clamp01(c.tone + (rand() - 0.5) * 0.35),
       ox: 0, oy: 0, vx: 0, vy: 0,
     });
   }
-  if (shape === "blob") {
-    /* fringe along the silhouette so no smooth core arc shows */
-    for (let i = 0; i < 560; i++) {
-      const a = rand() * Math.PI * 2;
-      const r = blobRadius(a, seed) * (0.9 + rand() * 0.08);
-      const x = cx + Math.cos(a) * (w / 2) * r;
-      const y = cy + Math.sin(a) * (h / 2) * r;
-      const ang = a * 0.55 + (Math.PI / 2) * 0.45 + (rand() - 0.5) * 0.6;
-      strands.push({
-        x, y, dx: Math.cos(ang), dy: Math.sin(ang),
-        len: 11 * pile * (0.55 + rand() * 0.8),
-        curl: (rand() - 0.5) * 0.45,
-        width: 0.7 + rand() * 0.9,
-        tone: rand(),
-        ox: 0, oy: 0, vx: 0, vy: 0,
-      });
-    }
+  for (let i = 0; i < 560; i++) {
+    const a = rand() * Math.PI * 2;
+    const r = blobRadius(a, seed) * (0.9 + rand() * 0.08);
+    const x = cx + Math.cos(a) * (w / 2) * r;
+    const y = cy + Math.sin(a) * (h / 2) * r;
+    const ang = a * 0.55 + (Math.PI / 2) * 0.45 + (rand() - 0.5) * 0.6;
+    strands.push({
+      x, y, dx: Math.cos(ang), dy: Math.sin(ang),
+      len: 11 * pile * (0.55 + rand() * 0.8),
+      curl: (rand() - 0.5) * 0.45,
+      width: 0.7 + rand() * 0.9,
+      tone: rand(), ox: 0, oy: 0, vx: 0, vy: 0,
+    });
   }
-  /* sort by tone so darker strands sit under brighter ones */
   strands.sort((a, b) => a.tone - b.tone);
   return strands;
 }
 
-function drawStrand(
-  ctx: CanvasRenderingContext2D, s: Strand, colors: FurColors,
-  alpha: number, darkening: number
-) {
+/* Frame strands for a rounded-rect sprite. `spill` is the transparent
+   margin between sprite edge and core edge. Roots sample from deep
+   inside to just past the core edge; near the edge strands point
+   outward along the SDF gradient and spill into the margin, tips
+   fading. Nothing reaches the sprite boundary. */
+function buildFrameStrands(
+  w: number, h: number, radius: number, spill: number,
+  count: number, pile: number, seed: number
+): Strand[] {
+  const rand = mulberry(seed);
+  const strands: Strand[] = [];
+  const coreInset = spill + 6;
+  const clumps: { x: number; y: number; ang: number; len: number; tone: number }[] = [];
+  const clumpCount = Math.max(40, Math.floor(count / 22));
+  for (let i = 0; i < clumpCount; i++) {
+    let x = 0, y = 0, d = 0, ok = false;
+    for (let tries = 0; tries < 50 && !ok; tries++) {
+      x = rand() * w; y = rand() * h;
+      d = rrectSdf(x, y, w, h, coreInset, radius);
+      /* bias clumps toward the edge band, some interior for fuzz
+         showing through glass */
+      ok = d < 4 && (d > -54 || rand() < 0.3);
+    }
+    if (!ok) continue;
+    const e = 2;
+    const gx = rrectSdf(x + e, y, w, h, coreInset, radius) - rrectSdf(x - e, y, w, h, coreInset, radius);
+    const gy = rrectSdf(x, y + e, w, h, coreInset, radius) - rrectSdf(x, y - e, w, h, coreInset, radius);
+    const outward = Math.atan2(gy, gx);
+    const edgeWeight = clamp01(1 + d / 46); /* 1 at edge, 0 deep inside */
+    const down = Math.PI / 2;
+    let ang = down + (rand() - 0.5) * 1.0;
+    /* blend down-combed interior to outward fringe */
+    let diff = outward - ang;
+    while (diff > Math.PI) diff -= Math.PI * 2;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+    ang += diff * edgeWeight * 0.85;
+    clumps.push({
+      x, y, ang,
+      len: (0.6 + Math.pow(rand(), 1.5) * 1.1) * pile * (0.8 + edgeWeight * 0.55),
+      tone: rand(),
+    });
+  }
+  for (let i = 0; i < count; i++) {
+    const c = clumps[Math.floor(rand() * clumps.length)];
+    if (!c) break;
+    const x = c.x + (rand() - 0.5) * 20;
+    const y = c.y + (rand() - 0.5) * 20;
+    if (rrectSdf(x, y, w, h, coreInset, radius) > 7) continue;
+    const ang = c.ang + (rand() - 0.5) * 0.55;
+    const dx = Math.cos(ang), dy = Math.sin(ang);
+    let len = 13 * c.len * (0.5 + rand() * 0.9);
+    /* tip must stay inside the sprite: no strand ever reaches the
+       boundary, so no straight cut can show */
+    const maxLen = Math.min(
+      dx > 0.01 ? (w - 4 - x) / dx : dx < -0.01 ? (4 - x) / dx : len,
+      dy > 0.01 ? (h - 4 - y) / dy : dy < -0.01 ? (4 - y) / dy : len
+    );
+    len = Math.max(3, Math.min(len, maxLen));
+    strands.push({
+      x, y, dx, dy,
+      len,
+      curl: (rand() - 0.5) * 0.75,
+      width: 0.75 + rand() * 0.95,
+      tone: clamp01(c.tone + (rand() - 0.5) * 0.35),
+      ox: 0, oy: 0, vx: 0, vy: 0,
+    });
+  }
+  strands.sort((a, b) => a.tone - b.tone);
+  return strands;
+}
+
+/* Tone palettes: solid colors, no per-strand gradient creation. */
+type Palette = string[];
+function makePalette(colors: FurColors, darkening: number): Palette {
+  const root = hexRgb(colors.root), mid = hexRgb(colors.mid), tip = hexRgb(colors.tip);
+  const out: Palette = [];
+  for (let i = 0; i < 24; i++) {
+    const t = i / 23;
+    const c = t < 0.5 ? mix(root, mid, 0.3 + t * 0.9) : mix(mid, tip, (t - 0.5) * 1.5);
+    out.push(`rgb(${Math.round(c[0] * darkening)},${Math.round(c[1] * darkening)},${Math.round(c[2] * darkening)})`);
+  }
+  return out;
+}
+
+function strandPath(ctx: CanvasRenderingContext2D, s: Strand) {
   const ex = s.x + s.dx * s.len + s.ox;
   const ey = s.y + s.dy * s.len + s.oy;
   const px = -s.dy, py = s.dx;
   const mx = s.x + s.dx * s.len * 0.5 + px * s.curl * s.len * 0.22 + s.ox * 0.45;
   const my = s.y + s.dy * s.len * 0.5 + py * s.curl * s.len * 0.22 + s.oy * 0.45;
-  const grad = ctx.createLinearGradient(s.x, s.y, ex, ey);
+  return { ex, ey, mx, my };
+}
+
+/* Solid strand with a faded, thinner tip segment: soft silhouette. */
+function drawStrand(ctx: CanvasRenderingContext2D, s: Strand, palette: Palette, alpha: number) {
+  const { ex, ey, mx, my } = strandPath(ctx, s);
+  ctx.strokeStyle = palette[Math.min(23, Math.floor(s.tone * 24))];
+  ctx.lineCap = "round";
+  /* full strand, translucent: tip reads faded */
+  ctx.globalAlpha = alpha * 0.5;
+  ctx.lineWidth = s.width * 0.8;
+  ctx.beginPath();
+  ctx.moveTo(s.x, s.y);
+  ctx.quadraticCurveTo(mx, my, ex, ey);
+  ctx.stroke();
+  /* root two-thirds, opaque and full width */
+  const t = 0.68;
+  const qx = (1 - t) * (1 - t) * s.x + 2 * (1 - t) * t * mx + t * t * ex;
+  const qy = (1 - t) * (1 - t) * s.y + 2 * (1 - t) * t * my + t * t * ey;
+  const cxp = (1 - t) * s.x + t * mx;
+  const cyp = (1 - t) * s.y + t * my;
+  ctx.globalAlpha = alpha;
+  ctx.lineWidth = s.width;
+  ctx.beginPath();
+  ctx.moveTo(s.x, s.y);
+  ctx.quadraticCurveTo(cxp, cyp, qx, qy);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+}
+
+/* Hero pelt keeps root-to-tip gradients, the approved look, with
+   color stops cached per tone bucket. */
+function makeGradientStops(colors: FurColors, darkening: number): [string, string, string][] {
   const root = hexRgb(colors.root), mid = hexRgb(colors.mid), tip = hexRgb(colors.tip);
-  const t = s.tone;
-  const c0 = mix(root, mid, 0.25 + t * 0.3);
-  const c1 = mix(mid, tip, 0.3 + t * 0.35);
-  const c2 = mix(tip, [255, 255, 255], t * 0.14);
-  const rgba = (c: [number, number, number], a: number) =>
-    `rgba(${Math.round(c[0] * darkening)},${Math.round(c[1] * darkening)},${Math.round(c[2] * darkening)},${a})`;
-  grad.addColorStop(0, rgba(c0, alpha));
-  grad.addColorStop(0.55, rgba(c1, alpha));
-  grad.addColorStop(1, rgba(c2, alpha * 0.92));
+  const rgba = (c: [number, number, number]) =>
+    `rgb(${Math.round(c[0] * darkening)},${Math.round(c[1] * darkening)},${Math.round(c[2] * darkening)})`;
+  const out: [string, string, string][] = [];
+  for (let i = 0; i < 16; i++) {
+    const t = i / 15;
+    out.push([
+      rgba(mix(root, mid, 0.25 + t * 0.3)),
+      rgba(mix(mid, tip, 0.3 + t * 0.35)),
+      rgba(mix(tip, [255, 255, 255], t * 0.14)),
+    ]);
+  }
+  return out;
+}
+
+function drawStrandGradient(
+  ctx: CanvasRenderingContext2D, s: Strand,
+  stops: [string, string, string][], alpha: number
+) {
+  const { ex, ey, mx, my } = strandPath(ctx, s);
+  const grad = ctx.createLinearGradient(s.x, s.y, ex, ey);
+  const c = stops[Math.min(15, Math.floor(s.tone * 16))];
+  grad.addColorStop(0, c[0]);
+  grad.addColorStop(0.55, c[1]);
+  grad.addColorStop(1, c[2]);
+  ctx.globalAlpha = alpha;
   ctx.strokeStyle = grad;
   ctx.lineWidth = s.width;
   ctx.lineCap = "round";
@@ -359,90 +451,124 @@ function drawStrand(
   ctx.moveTo(s.x, s.y);
   ctx.quadraticCurveTo(mx, my, ex, ey);
   ctx.stroke();
+  ctx.globalAlpha = 1;
 }
 
-function FurCanvas(props: {
-  shape: FurShape;
-  width: number;
-  height: number;
+/* ---------- shared fur sprites ---------- */
+
+type FurSprites = { pane: string; pill: string; strip: string };
+const spriteCache = new Map<string, FurSprites>();
+
+function bakeSprite(
+  w: number, h: number, radius: number, spill: number,
+  count: number, colors: FurColors, pile: number, seed: number
+): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return "";
+  const coreInset = spill + 6;
+  /* shadowed core, smaller than the fur extent, edge buried in pile */
+  ctx.fillStyle = colors.root;
+  ctx.beginPath();
+  ctx.roundRect(coreInset, coreInset, w - coreInset * 2, h - coreInset * 2, radius);
+  ctx.fill();
+  const underPal = makePalette(colors, 0.78);
+  const mainPal = makePalette(colors, 0.97);
+  const guardPal = makePalette(colors, 1.05);
+  const under = buildFrameStrands(w, h, radius, spill, Math.floor(count * 0.8), pile * 0.55, seed + 41);
+  for (const s of under) drawStrand(ctx, s, underPal, 0.9);
+  const main = buildFrameStrands(w, h, radius, spill, count, pile, seed);
+  for (const s of main) drawStrand(ctx, s, mainPal, 0.92);
+  const guard = main.filter((_, i) => i % 7 === 0);
+  for (const s of guard) {
+    const maxLen = Math.min(
+      s.dx > 0.01 ? (w - 4 - s.x) / s.dx : s.dx < -0.01 ? (4 - s.x) / s.dx : s.len,
+      s.dy > 0.01 ? (h - 4 - s.y) / s.dy : s.dy < -0.01 ? (4 - s.y) / s.dy : s.len
+    );
+    drawStrand(ctx, { ...s, len: Math.min(s.len * 1.15, Math.max(3, maxLen)), width: s.width * 0.6 }, guardPal, 0.9);
+  }
+  return canvas.toDataURL("image/png");
+}
+
+function generateSprites(colors: FurColors, pile: number, density: number): FurSprites {
+  const key = `${colors.root}|${colors.mid}|${colors.tip}|${pile.toFixed(2)}|${density.toFixed(2)}`;
+  const hit = spriteCache.get(key);
+  if (hit) return hit;
+  const sprites: FurSprites = {
+    pane: bakeSprite(880, 640, 44, 30, Math.floor(21000 * density), colors, pile, 7101),
+    pill: bakeSprite(520, 190, 82, 26, Math.floor(8200 * density), colors, pile, 7202),
+    strip: bakeSprite(1120, 110, 42, 24, Math.floor(7600 * density), colors, pile, 7303),
+  };
+  spriteCache.set(key, sprites);
+  return sprites;
+}
+
+const bgCache = new Map<string, string>();
+
+/* ---------- hero pelt, the only live canvases on the page ---------- */
+
+function HeroPelt(props: {
   colors: FurColors;
   pile: number;
   density: number;
   comb: number;
-  seed: number;
-  className?: string;
-  ariaLabel?: string;
-  live?: boolean;
 }) {
+  const W = 440, H = 440, SEED = 35;
   const baseRef = useRef<HTMLCanvasElement>(null);
   const liveRef = useRef<HTMLCanvasElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const visibleRef = useRef(true);
   const stateRef = useRef<{ strands: Strand[]; raf: number; pointer: { x: number; y: number; vx: number; vy: number } | null }>({
     strands: [], raf: 0, pointer: null,
   });
-  const { shape, width, height, colors, pile, density, comb, seed, live } = props;
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const visibleRef = useRef(true);
-
-  const count = useMemo(() => {
-    const area = width * height;
-    const base = shape === "blob" ? area / 8 : area / 11;
-    return Math.floor(base * density);
-  }, [width, height, shape, density]);
+  const { colors, pile, density, comb } = props;
+  const count = useMemo(() => Math.floor((W * H) / 9 * density), [density]);
 
   useEffect(() => {
-    const base = baseRef.current;
-    if (!base) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    for (const c of [baseRef.current, liveRef.current]) {
-      if (c) { c.width = width * dpr; c.height = height * dpr; }
-    }
-    const ctx = base.getContext("2d");
-    if (!ctx) return;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, width, height);
-
-    const strands = buildStrands(width, height, shape, count, pile, seed);
-    stateRef.current.strands = strands;
-
-    /* solid shadowed core under the pile */
-    ctx.save();
-    ctx.shadowColor = "rgba(20,4,10,0.55)";
-    ctx.shadowBlur = shape === "blob" ? 34 : 16;
-    ctx.shadowOffsetY = shape === "blob" ? 16 : 7;
-    const coreGrad = ctx.createRadialGradient(
-      width * 0.42, height * 0.36, 10, width / 2, height / 2, Math.max(width, height) * 0.62
-    );
-    coreGrad.addColorStop(0, colors.root);
-    coreGrad.addColorStop(0.65, colors.root);
-    coreGrad.addColorStop(1, colors.root);
-    ctx.fillStyle = coreGrad;
-    ctx.beginPath();
-    if (shape === "blob") {
+    let cancelled = false;
+    const bake = () => {
+      if (cancelled) return;
+      const base = baseRef.current;
+      if (!base) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      for (const c of [baseRef.current, liveRef.current]) {
+        if (c) { c.width = W * dpr; c.height = H * dpr; }
+      }
+      const ctx = base.getContext("2d");
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const strands = buildBlobStrands(W, H, count, pile, SEED);
+      stateRef.current.strands = strands;
+      ctx.save();
+      ctx.shadowColor = "rgba(20,4,10,0.55)";
+      ctx.shadowBlur = 34;
+      ctx.shadowOffsetY = 16;
+      ctx.fillStyle = colors.root;
+      ctx.beginPath();
       for (let i = 0; i <= 72; i++) {
         const a = (i / 72) * Math.PI * 2;
-        const r = blobRadius(a, seed) * 0.93;
-        const x = width / 2 + Math.cos(a) * (width / 2) * r;
-        const y = height / 2 + Math.sin(a) * (height / 2) * r;
+        const r = blobRadius(a, SEED) * 0.93;
+        const x = W / 2 + Math.cos(a) * (W / 2) * r;
+        const y = H / 2 + Math.sin(a) * (H / 2) * r;
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.closePath();
-    } else if (shape === "pill") {
-      ctx.roundRect(6, 6, width - 12, height - 12, (height - 12) / 2);
-    } else {
-      ctx.roundRect(2, height * 0.2, width - 4, height * 0.6, height * 0.3);
-    }
-    ctx.fill();
-    ctx.restore();
-
-    /* dense short undercoat, dark */
-    const under = buildStrands(width, height, shape, Math.floor(count * 1.15), pile * 0.5, seed + 41);
-    for (const s of under) drawStrand(ctx, s, colors, 0.85, 0.78);
-    /* main coat */
-    for (const s of strands) drawStrand(ctx, s, colors, 0.82, 0.97);
-    /* bright guard hairs on top */
-    const guard = strands.filter((_, i) => i % 7 === 0);
-    for (const s of guard) drawStrand(ctx, { ...s, len: s.len * 1.12, width: s.width * 0.6 }, colors, 0.85, 1.03);
-  }, [width, height, shape, count, pile, seed, colors]);
+      ctx.fill();
+      ctx.restore();
+      const underStops = makeGradientStops(colors, 0.78);
+      const mainStops = makeGradientStops(colors, 0.97);
+      const guardStops = makeGradientStops(colors, 1.03);
+      const under = buildBlobStrands(W, H, Math.floor(count * 0.8), pile * 0.5, SEED + 41);
+      for (const s of under) drawStrandGradient(ctx, s, underStops, 0.85);
+      for (const s of strands) drawStrandGradient(ctx, s, mainStops, 0.82);
+      const guard = strands.filter((_, i) => i % 7 === 0);
+      for (const s of guard) drawStrandGradient(ctx, { ...s, len: s.len * 1.12, width: s.width * 0.6 }, guardStops, 0.85);
+    };
+    const t = window.setTimeout(bake, 0);
+    return () => { cancelled = true; window.clearTimeout(t); };
+  }, [count, pile, colors]);
 
   const animate = useCallback(() => {
     const live = liveRef.current;
@@ -452,14 +578,14 @@ function FurCanvas(props: {
     if (!ctx) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, width, height);
+    ctx.clearRect(0, 0, W, H);
     let energy = 0;
     const p = st.pointer;
     for (const s of st.strands) {
       if (p) {
         const dx = s.x - p.x, dy = s.y - p.y;
         const d2 = dx * dx + dy * dy;
-        const radius = shape === "blob" ? 138 : 70;
+        const radius = 138;
         if (d2 < radius * radius) {
           const fall = Math.exp(-d2 / (radius * radius * 0.42));
           s.vx += p.vx * fall * 0.24 * comb;
@@ -474,33 +600,34 @@ function FurCanvas(props: {
       s.ox += s.vx; s.oy += s.vy;
       energy += Math.abs(s.ox) + Math.abs(s.oy) + Math.abs(s.vx) + Math.abs(s.vy);
     }
-    const top = st.strands.filter((_, i) => i % 5 === 0);
-    for (const s of top) drawStrand(ctx, s, colors, 0.96, 1);
+    const palette = makePalette(colors, 1);
+    const top = st.strands.filter((_, i) => i % 9 === 0);
+    for (const s of top) drawStrand(ctx, s, palette, 0.96);
     if (energy > 6 || p) {
       st.raf = requestAnimationFrame(animate);
     } else {
-      ctx.clearRect(0, 0, width, height);
+      ctx.clearRect(0, 0, W, H);
       st.raf = 0;
     }
-  }, [width, height, shape, colors, comb]);
+  }, [colors, comb]);
 
   useEffect(() => {
     const el = wrapRef.current;
-    if (!el || !live) return;
+    if (!el) return;
     const io = new IntersectionObserver(
       (entries) => { visibleRef.current = entries[0].isIntersecting; },
       { rootMargin: "80px" }
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [live]);
+  }, []);
 
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (!live || !visibleRef.current) return;
+    if (!visibleRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * width;
-    const y = ((e.clientY - rect.top) / rect.height) * height;
+    const x = ((e.clientX - rect.left) / rect.width) * W;
+    const y = ((e.clientY - rect.top) / rect.height) * H;
     const st = stateRef.current;
     const prev = st.pointer;
     st.pointer = {
@@ -521,44 +648,17 @@ function FurCanvas(props: {
   return (
     <div
       ref={wrapRef}
-      className={props.className}
-      style={{ position: "relative", width, height, maxWidth: "100%" }}
+      style={{ position: "relative", width: W, height: H, maxWidth: "100%" }}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
-      role={props.ariaLabel ? "img" : undefined}
-      aria-label={props.ariaLabel}
+      role="img"
+      aria-label="A cream plush pelt that parts under your pointer"
     >
       <canvas ref={baseRef} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
-      {live ? <canvas ref={liveRef} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }} /> : null}
+      <canvas ref={liveRef} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }} />
     </div>
   );
 }
-
-
-/* One baked fur tile, reused as the material for frames, badges and
-   strips across the page. Coverage up, live cost flat. */
-const furTileCache = new Map<string, string>();
-function generateFurTile(colors: FurColors, pile: number, density: number): string {
-  const key = `${colors.root}|${colors.mid}|${colors.tip}|${pile.toFixed(2)}|${density.toFixed(2)}`;
-  const hit = furTileCache.get(key);
-  if (hit) return hit;
-  const S = 256;
-  const canvas = document.createElement("canvas");
-  canvas.width = S; canvas.height = S;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return "";
-  ctx.fillStyle = colors.mid;
-  ctx.fillRect(0, 0, S, S);
-  const strands = buildStrands(S, S, "strip", Math.floor(5400 * density), pile, 4242);
-  const under = buildStrands(S, S, "strip", Math.floor(3800 * density), pile * 0.5, 4283);
-  for (const s of under) drawStrand(ctx, s, colors, 0.9, 0.86);
-  for (const s of strands) drawStrand(ctx, s, colors, 0.94, 1);
-  const url = canvas.toDataURL("image/png");
-  furTileCache.set(key, url);
-  return url;
-}
-
-const bgCache = new Map<string, string>();
 
 /* ---------- page ---------- */
 
@@ -573,10 +673,11 @@ export function StyleThirtyFive() {
   const [cfg, setCfg] = useState<Config>(DEFAULTS);
   const [panelOpen, setPanelOpen] = useState(false);
   const [bgUrl, setBgUrl] = useState("");
+  const [sprites, setSprites] = useState<FurSprites | null>(null);
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem("style35-v5-config");
+      const saved = window.localStorage.getItem("style35-v6-config");
       if (saved) setCfg({ ...DEFAULTS, ...JSON.parse(saved) });
     } catch { /* fresh defaults */ }
   }, []);
@@ -584,7 +685,7 @@ export function StyleThirtyFive() {
   const update = useCallback((patch: Partial<Config>) => {
     setCfg((prev) => {
       const next = { ...prev, ...patch };
-      try { window.localStorage.setItem("style35-v5-config", JSON.stringify(next)); } catch { /* ignore */ }
+      try { window.localStorage.setItem("style35-v6-config", JSON.stringify(next)); } catch { /* ignore */ }
       return next;
     });
   }, []);
@@ -601,11 +702,10 @@ export function StyleThirtyFive() {
     return () => window.clearTimeout(t);
   }, [cfg.bg, cfg.bgColor, cfg.shine, cfg.scale]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const [furTile, setFurTile] = useState("");
   useEffect(() => {
     const t = window.setTimeout(
-      () => setFurTile(generateFurTile(FUR_COLORWAYS[cfg.fur].colors, cfg.pile, cfg.density)),
-      120
+      () => setSprites(generateSprites(FUR_COLORWAYS[cfg.fur].colors, cfg.pile, cfg.density)),
+      60
     );
     return () => window.clearTimeout(t);
   }, [cfg.fur, cfg.pile, cfg.density]);
@@ -615,7 +715,9 @@ export function StyleThirtyFive() {
     backgroundColor: cfg.bgColor,
     backgroundImage: bgUrl ? `url(${bgUrl})` : undefined,
     ["--glass-alpha" as string]: cfg.glass,
-    ["--fur-tile" as string]: furTile ? `url(${furTile})` : undefined,
+    ["--fur-pane" as string]: sprites ? `url(${sprites.pane})` : undefined,
+    ["--fur-pill" as string]: sprites ? `url(${sprites.pill})` : undefined,
+    ["--fur-strip" as string]: sprites ? `url(${sprites.strip})` : undefined,
   } as CSSProperties;
   const glassClass = cfg.glassDark ? styles.glassDark : styles.glassLight;
   const aboutFirst = ABOUT.CONTENT1.split("\n\n")[0];
@@ -629,52 +731,49 @@ export function StyleThirtyFive() {
       <StylePager currentStyle={35} />
 
       <header className={styles.topbar}>
-        <div className={styles.furChip}>
+        <div className={styles.furPill}>
           <span className={styles.glassChip}><strong>{LANDING.NAME}</strong>
           <span>{LANDING.ROLE}</span></span>
         </div>
         <nav className={styles.topLinks} aria-label="Primary">
-          <a className={styles.glassLink} href="#work">Work</a>
-          <a className={styles.glassLink} href="#about">About</a>
-          <a className={styles.glassLink} href={ABOUT.LINKS.GITHUB} target="_blank" rel="noreferrer">GitHub</a>
-          <a className={styles.glassLink} href={ABOUT.LINKS.LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
-          <a className={styles.glassLink} href={ABOUT.LINKS.RESUME}>Resume</a>
+          <a className={styles.furPillLink} href="#work"><span className={styles.pillLabel}>Work</span></a>
+          <a className={styles.furPillLink} href="#about"><span className={styles.pillLabel}>About</span></a>
+          <a className={styles.furPillLink} href={ABOUT.LINKS.GITHUB} target="_blank" rel="noreferrer"><span className={styles.pillLabel}>GitHub</span></a>
+          <a className={styles.furPillLink} href={ABOUT.LINKS.LINKEDIN} target="_blank" rel="noreferrer"><span className={styles.pillLabel}>LinkedIn</span></a>
+          <a className={styles.furPillLink} href={ABOUT.LINKS.RESUME}><span className={styles.pillLabel}>Resume</span></a>
         </nav>
       </header>
 
       <main className={styles.shell}>
         <section className={styles.hero}>
-          <div className={`${styles.furFrame} ${styles.heroFrame}`}><div className={`${styles.glassPanel} ${styles.heroText}`}>
+          <div className={styles.furFrame}><div className={`${styles.glassPanel} ${styles.heroText}`}>
             <p className={styles.eyebrow}>Senior software engineer · Fintech and AI</p>
             <h1 className={styles.heroName}>{LANDING.NAME}</h1>
             <p className={styles.heroLead}>{LANDING.META_DESCRIPTION}</p>
             <div className={styles.heroActions}>
               <a className={styles.furButton} href="#work">
-                <FurCanvas shape="pill" width={196} height={64} colors={fur} pile={cfg.pile} density={cfg.density} comb={cfg.comb} seed={77} />
                 <span className={styles.furButtonLabel}>See the work</span>
               </a>
-              <a className={styles.glassButton} href={ABOUT.LINKS.EMAIL}>Email me</a>
+              <a className={styles.furButton} href={ABOUT.LINKS.EMAIL}>
+                <span className={styles.furButtonLabel}>Email me</span>
+              </a>
             </div>
             <p className={styles.heroNote}>TypeScript, React and Node in production. The pelt is real code, pet it.</p>
           </div></div>
           <figure className={styles.peltWrap}>
-            <FurCanvas
-              shape="blob" width={440} height={440} colors={fur}
-              pile={cfg.pile} density={cfg.density} comb={cfg.comb} seed={35} live
-              ariaLabel="A cream plush pelt that parts under your pointer"
-            />
-            <figcaption className={styles.glassChipSmall}>Pet the pelt</figcaption>
+            <HeroPelt colors={fur} pile={cfg.pile} density={cfg.density} comb={cfg.comb} />
+            <figcaption className={styles.furPill}>
+              <span className={styles.pillLabelSmall}>Pet the pelt</span>
+            </figcaption>
           </figure>
         </section>
 
-        <div className={styles.divider} aria-hidden="true">
-          <FurCanvas shape="strip" width={1120} height={54} colors={fur} pile={cfg.pile * 0.8} density={cfg.density * 0.8} comb={cfg.comb} seed={99} />
-        </div>
+        <div className={styles.divider} aria-hidden="true" />
 
         <section id="work" className={styles.section}>
           <div className={styles.sectionHead}>
-            <h2 className={styles.furTitle}><span className={styles.glassTitle}>Selected work</span></h2>
-            <p className={styles.glassChipSmall}>{PRODUCTS.length} products, shipped and live</p>
+            <h2 className={styles.furPill}><span className={styles.glassTitle}>Selected work</span></h2>
+            <p className={styles.furPill}><span className={styles.pillLabelSmall}>{PRODUCTS.length} products, shipped and live</span></p>
           </div>
           <div className={styles.grid}>
             {PRODUCTS.map((p) => (
@@ -688,8 +787,8 @@ export function StyleThirtyFive() {
                   ))}
                 </ul>
                 <div className={styles.cardLinks}>
-                  {p.LINKS.LINK ? <a className={styles.cardLink} href={p.LINKS.LINK} target="_blank" rel="noreferrer">Live site</a> : null}
-                  {p.LINKS.CODE ? <a className={styles.cardLink} href={p.LINKS.CODE} target="_blank" rel="noreferrer">Code</a> : null}
+                  {p.LINKS.LINK ? <a className={styles.furPillLink} href={p.LINKS.LINK} target="_blank" rel="noreferrer"><span className={styles.pillLabelSmall}>Live site</span></a> : null}
+                  {p.LINKS.CODE ? <a className={styles.furPillLink} href={p.LINKS.CODE} target="_blank" rel="noreferrer"><span className={styles.pillLabelSmall}>Code</span></a> : null}
                 </div>
               </div></article>
             ))}
@@ -716,10 +815,10 @@ export function StyleThirtyFive() {
               <h3 className={styles.cardTitle}>Let us talk</h3>
               <p className={styles.cardBody}>Open to senior roles and interesting builds.</p>
               <div className={styles.cardLinks}>
-                <a className={styles.cardLink} href={ABOUT.LINKS.EMAIL}>Email</a>
-                <a className={styles.cardLink} href={ABOUT.LINKS.LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
-                <a className={styles.cardLink} href={ABOUT.LINKS.GITHUB} target="_blank" rel="noreferrer">GitHub</a>
-                <a className={styles.cardLink} href={ABOUT.LINKS.RESUME}>Resume</a>
+                <a className={styles.furPillLink} href={ABOUT.LINKS.EMAIL}><span className={styles.pillLabelSmall}>Email</span></a>
+                <a className={styles.furPillLink} href={ABOUT.LINKS.LINKEDIN} target="_blank" rel="noreferrer"><span className={styles.pillLabelSmall}>LinkedIn</span></a>
+                <a className={styles.furPillLink} href={ABOUT.LINKS.GITHUB} target="_blank" rel="noreferrer"><span className={styles.pillLabelSmall}>GitHub</span></a>
+                <a className={styles.furPillLink} href={ABOUT.LINKS.RESUME}><span className={styles.pillLabelSmall}>Resume</span></a>
               </div>
             </div></article>
           </div>
@@ -733,17 +832,18 @@ export function StyleThirtyFive() {
           aria-expanded={false}
           onClick={() => setPanelOpen(true)}
         >
-          Tune it
+          <span className={styles.pillLabel}>Tune it</span>
         </button>
       ) : null}
 
       {panelOpen ? (
         <aside className={`${styles.configPanel} ${glassClass}`} aria-label="Style 35 configuration">
+          <div className={styles.configScroll}>
           <div className={styles.configHead}>
             <strong>Style 35</strong>
             <span>
-              <button type="button" className={styles.configReset} onClick={() => update(DEFAULTS)}>Reset</button>
-              <button type="button" className={styles.configReset} onClick={() => setPanelOpen(false)}>Close</button>
+              <button type="button" className={styles.configReset} onClick={() => update(DEFAULTS)}><span className={styles.pillLabelSmall}>Reset</span></button>
+              <button type="button" className={styles.configReset} onClick={() => setPanelOpen(false)}><span className={styles.pillLabelSmall}>Close</span></button>
             </span>
           </div>
 
@@ -810,6 +910,7 @@ export function StyleThirtyFive() {
           <div className={styles.segRow}>
             <button type="button" className={!cfg.glassDark ? styles.segActive : styles.seg} aria-pressed={!cfg.glassDark} onClick={() => update({ glassDark: false })}>Light glass</button>
             <button type="button" className={cfg.glassDark ? styles.segActive : styles.seg} aria-pressed={cfg.glassDark} onClick={() => update({ glassDark: true })}>Dark glass</button>
+          </div>
           </div>
         </aside>
       ) : null}

@@ -1,15 +1,20 @@
-/* Style 35 v2. One warm temperature, one radius family, glass is blur
-   plus saturate with an edge highlight, text never sits on fur. */
+/* Style 35 v6. Every pane and button edge is a fur sprite edge:
+   fur layer larger than the component (negative inset), overflow
+   visible, pointer-events none, alpha fringe, no flat frame band,
+   no clipped rectangle. Glass is translucent solid, zero
+   backdrop-filter anywhere for scroll performance. Text never sits
+   naked on fur or velvet. */
 
 .page {
-  --glass-alpha: 0.8;
+  --glass-alpha: 0.86;
   min-height: 100vh;
   background-repeat: repeat;
   background-size: 1024px 1024px;
   font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  padding: 84px 28px 130px;
+  padding: 96px 36px 140px;
   box-sizing: border-box;
+  overflow-x: clip;
 }
 
 .glassLight {
@@ -17,7 +22,7 @@
   --glass-border: rgb(255 255 255 / 0.55);
   --ink: #2b1410;
   --ink-soft: #47271c;
-  --chip-bg: rgb(90 18 38 / 0.08);
+  --chip-bg: rgb(255 248 238 / 0.88);
   --accent: #7a1e3c;
 }
 
@@ -26,30 +31,32 @@
   --glass-border: rgb(255 235 220 / 0.22);
   --ink: #fdf3e7;
   --ink-soft: #e3cdb8;
-  --chip-bg: rgb(255 240 225 / 0.12);
+  --chip-bg: rgb(24 10 16 / 0.82);
   --accent: #e8a7bd;
 }
 
 .glassPanel,
 .glassChip,
-.glassChipSmall,
-.glassLink,
-.glassButton,
+.pillLabel,
+.pillLabelSmall,
+.furButtonLabel,
 .glassTitle {
-  background: var(--glass-bg);
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 42%),
+    var(--glass-bg);
   border: 1px solid var(--glass-border);
   color: var(--ink);
-  backdrop-filter: blur(13px) saturate(1.22);
-  -webkit-backdrop-filter: blur(13px) saturate(1.22);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.35),
-    0 1px 2px rgb(40 4 16 / 0.16),
-    0 16px 40px rgb(40 4 16 / 0.3);
+    0 1px 2px rgb(40 4 16 / 0.14),
+    0 14px 34px rgb(40 4 16 / 0.24);
 }
 
 .glassPanel {
   border-radius: 26px;
   padding: 30px;
+  position: relative;
+  z-index: 1;
 }
 
 .shell {
@@ -59,21 +66,23 @@
 
 .topbar {
   max-width: 1120px;
-  margin: 0 auto 34px;
+  margin: 0 auto 48px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 14px;
+  gap: 22px;
   flex-wrap: wrap;
 }
 
 .glassChip {
   border-radius: 999px;
-  padding: 11px 20px;
+  padding: 10px 20px;
   display: inline-flex;
   gap: 12px;
   align-items: baseline;
   font-size: 15px;
+  position: relative;
+  z-index: 1;
 }
 
 .glassChip span {
@@ -83,29 +92,85 @@
 
 .topLinks {
   display: flex;
-  gap: 8px;
+  gap: 26px;
   flex-wrap: wrap;
 }
 
-.glassLink {
-  border-radius: 999px;
-  padding: 0 18px;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  font-size: 14px;
-  font-weight: 600;
+/* ---------- furred pills: nav, buttons, links, chips ---------- */
+
+.furPill,
+.furPillLink,
+.furButton {
+  position: relative;
+  display: inline-block;
   text-decoration: none;
-  transition: transform 150ms ease, background 150ms ease;
 }
 
-.glassLink:hover { transform: translateY(-1px); }
-.glassLink:active { transform: scale(0.97); }
+.furPill::before,
+.furPillLink::before,
+.furButton::before {
+  content: "";
+  position: absolute;
+  inset: -15px -17px;
+  background-image: var(--fur-pill);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.furButton::before { inset: -19px -22px; }
+
+.pillLabel,
+.pillLabelSmall,
+.furButtonLabel {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pillLabel {
+  padding: 0 20px;
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.pillLabelSmall {
+  padding: 0 16px;
+  min-height: 38px;
+  font-size: 13.5px;
+}
+
+.furPillLink,
+.furButton {
+  transition: transform 150ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.furPillLink:hover,
+.furButton:hover { transform: translateY(-2px); }
+.furPillLink:active,
+.furButton:active { transform: scale(0.97); }
+
+.furButtonLabel {
+  padding: 0 30px;
+  min-height: 52px;
+  font-size: 15.5px;
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0) 45%),
+    var(--chip-bg);
+}
+
+/* ---------- hero ---------- */
 
 .hero {
   display: grid;
   grid-template-columns: 1.12fr 0.88fr;
-  gap: 28px;
+  gap: 52px;
   align-items: center;
 }
 
@@ -131,7 +196,7 @@
 }
 
 .heroLead {
-  margin: 0 0 28px;
+  margin: 0 0 32px;
   font-size: 18px;
   line-height: 1.55;
   color: var(--ink-soft);
@@ -142,57 +207,13 @@
 .heroActions {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 44px;
   flex-wrap: wrap;
+  padding: 6px 10px;
 }
-
-.furButton {
-  position: relative;
-  display: inline-block;
-  width: 196px;
-  height: 64px;
-  text-decoration: none;
-  transition: transform 150ms cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-.furButton:hover { transform: translateY(-2px); }
-.furButton:active { transform: scale(0.97); }
-
-.furButtonLabel {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  font-weight: 700;
-  color: #2b1410;
-  background: rgb(255 248 238 / 0.72);
-  border: 1px solid rgb(255 255 255 / 0.6);
-  border-radius: 999px;
-  margin: 13px 26px;
-  backdrop-filter: blur(6px) saturate(1.4);
-  -webkit-backdrop-filter: blur(6px) saturate(1.4);
-  pointer-events: none;
-}
-
-.glassButton {
-  border-radius: 999px;
-  padding: 0 26px;
-  min-height: 50px;
-  display: inline-flex;
-  align-items: center;
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: transform 150ms ease;
-}
-
-.glassButton:hover { transform: translateY(-1px); }
-.glassButton:active { transform: scale(0.97); }
 
 .heroNote {
-  margin: 22px 0 0;
+  margin: 26px 0 0;
   font-size: 14px;
   color: var(--ink-soft);
 }
@@ -202,47 +223,82 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-}
-
-.glassChipSmall {
-  border-radius: 999px;
-  padding: 8px 16px;
-  font-size: 13px;
-  font-weight: 600;
-  margin: 0;
+  gap: 18px;
 }
 
 .divider {
-  margin: 40px auto 6px;
+  position: relative;
+  margin: 64px auto 10px;
   max-width: 1120px;
-  overflow: hidden;
+  height: 46px;
 }
 
-.section { margin-top: 44px; }
+.divider::before {
+  content: "";
+  position: absolute;
+  inset: -18px -14px;
+  background-image: var(--fur-strip);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.section { margin-top: 58px; }
 
 .sectionHead {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 40px;
   flex-wrap: wrap;
-  margin-bottom: 22px;
+  margin-bottom: 40px;
+  padding-left: 8px;
 }
 
 .glassTitle {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
   margin: 0;
   border-radius: 999px;
-  padding: 12px 26px;
+  padding: 12px 28px;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 30px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
+.furPill .glassTitle::before { content: none; }
+
+h2.furPill { margin: 0; }
+p.furPill { margin: 0; }
+
+/* ---------- furred panes ---------- */
+
+.furFrame {
+  position: relative;
+  padding: 13px;
+}
+
+.furFrame::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  background-image: var(--fur-pane);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.furFrame .glassPanel {
+  height: 100%;
+  box-sizing: border-box;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: 52px;
 }
 
 .card {
@@ -277,32 +333,38 @@
 
 .stack {
   list-style: none;
-  margin: 4px 0 0;
-  padding: 0;
+  margin: 8px 0 0;
+  padding: 4px;
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 16px 18px;
 }
 
 .stackChip {
-  background: var(--chip-bg);
-  border: 1px solid var(--glass-border);
+  position: relative;
+  background-image: var(--fur-pill);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
   border-radius: 999px;
-  padding: 5px 12px;
+  padding: 9px 17px;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink);
+  box-shadow: inset 0 0 0 999px rgb(255 248 238 / 0.8);
+}
+
+.glassDark .stackChip {
+  box-shadow: inset 0 0 0 999px rgb(24 10 16 / 0.68);
 }
 
 .cardLinks {
   margin-top: auto;
-  padding-top: 10px;
+  padding: 18px 8px 8px;
   display: flex;
-  gap: 18px;
+  gap: 40px;
   flex-wrap: wrap;
 }
 
-.cardLink,
 .inlineLink {
   color: var(--accent);
   font-weight: 700;
@@ -312,89 +374,113 @@
   padding-bottom: 1px;
 }
 
-.cardLink:hover,
 .inlineLink:hover { opacity: 0.75; }
 
 .aboutGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 52px;
 }
 
 .contactCard { justify-content: flex-start; }
 
-/* config panel, this style only, closed by default */
+/* ---------- config panel, this style only, closed by default ---------- */
 
 .configToggle {
   position: fixed;
-  right: 18px;
+  right: 34px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 60;
-  min-height: 48px;
-  padding: 0 20px;
-  border-radius: 999px;
-  border: 1px solid rgb(255 255 255 / 0.5);
-  background: rgb(255 248 238 / 0.88);
-  color: #2b1410;
+  border: none;
+  background: none;
+  padding: 0;
   font: inherit;
-  font-size: 14px;
-  font-weight: 700;
   cursor: pointer;
-  backdrop-filter: blur(16px) saturate(1.5);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-  box-shadow: 0 10px 30px rgb(40 4 16 / 0.35);
+}
+
+.configToggle::before {
+  content: "";
+  position: absolute;
+  inset: -16px -19px;
+  background-image: var(--fur-pill);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .configToggle:active { transform: translateY(-50%) scale(0.97); }
 
-/* open state: toggle moves above the panel, never over its rows */
-.configToggle[aria-expanded="true"] {
-  top: 26px;
-  transform: none;
-}
-
-.configToggle[aria-expanded="true"]:active { transform: scale(0.97); }
-
 .configPanel {
   position: fixed;
-  right: 18px;
-  top: 26px;
+  right: 42px;
+  top: 44px;
   z-index: 59;
   width: 288px;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.configPanel::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  background-image: var(--fur-pane);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.configScroll {
+  position: relative;
+  z-index: 1;
   max-height: calc(100vh - 190px);
   overflow-y: auto;
-  border-radius: 24px;
+  border-radius: 26px;
   padding: 24px;
-  background: var(--glass-bg);
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 42%),
+    var(--glass-bg);
   border: 1px solid var(--glass-border);
-  color: var(--ink);
-  backdrop-filter: blur(14px) saturate(1.5);
-  -webkit-backdrop-filter: blur(14px) saturate(1.5);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.35),
     0 24px 60px rgb(40 4 16 / 0.4);
-  font-size: 14px;
 }
 
 .configHead {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 14px;
+  margin-bottom: 20px;
   font-size: 15px;
 }
 
+.configHead span {
+  display: inline-flex;
+  gap: 30px;
+  padding-right: 6px;
+}
+
 .configReset {
+  position: relative;
   font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--accent);
   background: none;
   border: none;
   cursor: pointer;
-  min-height: 36px;
-  padding: 0 8px;
+  padding: 0;
+}
+
+.configReset::before {
+  content: "";
+  position: absolute;
+  inset: -13px -15px;
+  background-image: var(--fur-pill);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .configGroup {
@@ -416,27 +502,35 @@
 .segRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  margin-bottom: 10px;
+  gap: 20px 22px;
+  margin-bottom: 14px;
+  padding: 6px 4px;
 }
 
 .seg,
 .segActive {
+  position: relative;
   font: inherit;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   min-height: 38px;
-  padding: 0 14px;
+  padding: 0 16px;
   border-radius: 999px;
   cursor: pointer;
-  border: 1px solid var(--glass-border);
-  background: var(--chip-bg);
+  border: none;
   color: var(--ink);
+  background-image: var(--fur-pill);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 999px rgb(255 248 238 / 0.82);
+}
+
+.glassDark .seg {
+  box-shadow: inset 0 0 0 999px rgb(24 10 16 / 0.7);
 }
 
 .segActive {
-  background: var(--accent);
-  border-color: var(--accent);
+  box-shadow: inset 0 0 0 999px rgb(122 30 60 / 0.88);
   color: #fff8ee;
 }
 
@@ -505,70 +599,20 @@
 .page button:focus-visible,
 .page input:focus-visible {
   outline: 2px solid #fff3dc;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgb(122 30 60 / 0.85);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgb(122 30 60 / 0.85);
 }
 
 @media (max-width: 900px) {
-  .page { padding: 76px 16px 130px; }
-  .hero { grid-template-columns: 1fr; }
+  .page { padding: 88px 26px 140px; }
+  .hero { grid-template-columns: 1fr; gap: 44px; }
   .heroText { padding: 30px; }
-  .grid, .aboutGrid { grid-template-columns: 1fr; }
+  .grid, .aboutGrid { grid-template-columns: 1fr; gap: 48px; }
   .peltWrap canvas { max-width: 86vw; }
-  .configPanel { width: min(288px, calc(100vw - 36px)); }
+  .configPanel { width: min(288px, calc(100vw - 84px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .glassLink, .glassButton, .furButton { transition: none; }
-  .glassLink:hover, .glassButton:hover, .furButton:hover { transform: none; }
-}
-
-/* fur material everywhere, one baked tile reused */
-.furFrame {
-  background-image: var(--fur-tile);
-  background-size: 256px 256px;
-  border-radius: 38px;
-  padding: 15px;
-  box-shadow:
-    0 2px 4px rgb(40 4 16 / 0.25),
-    0 20px 44px rgb(40 4 16 / 0.38);
-}
-
-.furFrame .glassPanel {
-  border-radius: 26px;
-  height: 100%;
-  box-sizing: border-box;
-}
-
-.heroFrame { padding: 18px; }
-
-.furTitle {
-  margin: 0;
-  background-image: var(--fur-tile);
-  background-size: 256px 256px;
-  border-radius: 999px;
-  padding: 13px;
-  box-shadow: 0 14px 34px rgb(40 4 16 / 0.35);
-  display: inline-block;
-}
-
-.furTitle .glassTitle { display: inline-block; }
-
-.furChip {
-  background-image: var(--fur-tile);
-  background-size: 256px 256px;
-  border-radius: 999px;
-  padding: 10px;
-  box-shadow: 0 12px 30px rgb(40 4 16 / 0.35);
-  display: inline-block;
-}
-
-.stackChip {
-  background-image: var(--fur-tile);
-  background-size: 256px 256px;
-  box-shadow: inset 0 0 0 999px rgb(255 248 238 / 0.74);
-}
-
-.glassDark .stackChip {
-  box-shadow: inset 0 0 0 999px rgb(24 10 16 / 0.55);
+  .furPillLink, .furButton { transition: none; }
+  .furPillLink:hover, .furButton:hover { transform: none; }
 }
