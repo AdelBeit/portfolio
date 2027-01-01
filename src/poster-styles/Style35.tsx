@@ -151,7 +151,7 @@ function fbm(seed: number, u: number, v: number, cycles: number, octaves: number
 /* ---------- velvet background generator ---------- */
 
 function generateBackground(cfg: Config): string {
-  const S = 512;
+  const S = 1024;
   const canvas = document.createElement("canvas");
   canvas.width = S; canvas.height = S;
   const ctx = canvas.getContext("2d");
@@ -165,9 +165,9 @@ function generateBackground(cfg: Config): string {
 
   const height = (u: number, v: number): number => {
     if (cfg.bg === "plain") {
-      const mottle = fbm(1234, u, v, Math.round(5 * sc), 4);
-      const streak = fbm(987, u, v, Math.round(30 * sc), 2, 0.3);
-      return mottle * 0.9 + streak * 0.1;
+      const mottle = fbm(1234, u, v, Math.round(4 * sc), 4);
+      const streak = fbm(987, u, v, Math.round(16 * sc), 2, 0.55);
+      return mottle * 0.96 + streak * 0.04;
     }
     if (cfg.bg === "brushed") {
       const band = fbm(1234, u, v, Math.round(3 * sc), 3, 7);
@@ -199,18 +199,21 @@ function generateBackground(cfg: Config): string {
     return h;
   };
 
-  const eps = 1.5 / S;
+  const heights = new Float32Array(S * S);
+  for (let y = 0; y < S; y++)
+    for (let x = 0; x < S; x++) heights[y * S + x] = height(x / S, y / S);
+  const at = (x: number, y: number) => heights[((y + S) % S) * S + ((x + S) % S)];
   for (let y = 0; y < S; y++) {
     for (let x = 0; x < S; x++) {
       const u = x / S, v = y / S;
-      const h = height(u, v);
-      const hx = height((u + eps) % 1, v) - height((u - eps + 1) % 1, v);
-      const hy = height(u, (v + eps) % 1) - height(u, (v - eps + 1) % 1);
-      const gradGain = cfg.bg === "quilted" ? 0.9 + shine * 1.1 : 1.5 + shine * 2.1;
-      let shade = clamp01(0.5 + (hx * -0.9 + hy * -0.9) * gradGain + (h - 0.5) * (0.5 + shine * 0.55));
-      if (cfg.bg === "plain") shade = 0.5 + (shade - 0.5) * 0.48;
+      const h = at(x, y);
+      const hx = (at(x + 2, y) - at(x - 2, y)) * 0.5;
+      const hy = (at(x, y + 2) - at(x, y - 2)) * 0.5;
+      const gradGain = cfg.bg === "quilted" ? 0.9 + shine * 1.1 : 0.55 + shine * 0.8;
+      let shade = clamp01(0.5 + (hx * -0.9 + hy * -0.9) * gradGain + (h - 0.5) * (0.34 + shine * 0.36));
+      if (cfg.bg === "plain") shade = 0.5 + (shade - 0.5) * 0.34;
       let col = shade < 0.5 ? mix(dark, base, shade * 2) : mix(base, light, (shade - 0.5) * 2);
-      const grain = (fbm(555, u, v, 150, 1, 0.75) - 0.5) * 8;
+      const grain = (fbm(555, u, v, 220, 1, 0.85) - 0.5) * 5;
       if (cfg.bg === "quilted") {
         const cells = Math.max(3, Math.round(8 * sc));
         const du = (u + v) * cells, dv = (u - v) * cells;
@@ -291,17 +294,17 @@ function buildStrands(
   for (let i = 0; i < count; i++) {
     const c = clumps[Math.floor(rand() * clumps.length)];
     if (!c) break;
-    const spread = shape === "blob" ? 17 : 10;
+    const spread = shape === "blob" ? 26 : 12;
     const x = c.x + (rand() - 0.5) * spread;
     const y = c.y + (rand() - 0.5) * spread;
     const ang = c.ang + (rand() - 0.5) * 0.55;
-    const baseLen = shape === "blob" ? 19 : shape === "pill" ? 11 : 14;
+    const baseLen = shape === "blob" ? 12.5 : shape === "pill" ? 8 : 10;
     strands.push({
       x, y,
       dx: Math.cos(ang), dy: Math.sin(ang),
       len: baseLen * c.len * (0.5 + rand() * 0.9),
-      curl: (rand() - 0.5) * 0.45,
-      width: 1.15 + rand() * 1.5,
+      curl: (rand() - 0.5) * 0.8,
+      width: 0.75 + rand() * 0.95,
       tone: clamp01(c.tone + (rand() - 0.5) * 0.35),
       ox: 0, oy: 0, vx: 0, vy: 0,
     });
@@ -316,9 +319,9 @@ function buildStrands(
       const ang = a * 0.55 + (Math.PI / 2) * 0.45 + (rand() - 0.5) * 0.6;
       strands.push({
         x, y, dx: Math.cos(ang), dy: Math.sin(ang),
-        len: 16 * pile * (0.55 + rand() * 0.8),
+        len: 11 * pile * (0.55 + rand() * 0.8),
         curl: (rand() - 0.5) * 0.45,
-        width: 1.0 + rand() * 1.3,
+        width: 0.7 + rand() * 0.9,
         tone: rand(),
         ox: 0, oy: 0, vx: 0, vy: 0,
       });
@@ -341,8 +344,8 @@ function drawStrand(
   const grad = ctx.createLinearGradient(s.x, s.y, ex, ey);
   const root = hexRgb(colors.root), mid = hexRgb(colors.mid), tip = hexRgb(colors.tip);
   const t = s.tone;
-  const c0 = mix(root, mid, t * 0.35);
-  const c1 = mix(mid, tip, 0.2 + t * 0.45);
+  const c0 = mix(root, mid, 0.25 + t * 0.3);
+  const c1 = mix(mid, tip, 0.3 + t * 0.35);
   const c2 = mix(tip, [255, 255, 255], t * 0.14);
   const rgba = (c: [number, number, number], a: number) =>
     `rgba(${Math.round(c[0] * darkening)},${Math.round(c[1] * darkening)},${Math.round(c[2] * darkening)},${a})`;
@@ -382,7 +385,7 @@ function FurCanvas(props: {
 
   const count = useMemo(() => {
     const area = width * height;
-    const base = shape === "blob" ? area / 14 : area / 16;
+    const base = shape === "blob" ? area / 8 : area / 11;
     return Math.floor(base * density);
   }, [width, height, shape, density]);
 
@@ -409,7 +412,7 @@ function FurCanvas(props: {
     const coreGrad = ctx.createRadialGradient(
       width * 0.42, height * 0.36, 10, width / 2, height / 2, Math.max(width, height) * 0.62
     );
-    coreGrad.addColorStop(0, colors.mid);
+    coreGrad.addColorStop(0, colors.root);
     coreGrad.addColorStop(0.65, colors.root);
     coreGrad.addColorStop(1, colors.root);
     ctx.fillStyle = coreGrad;
@@ -433,9 +436,9 @@ function FurCanvas(props: {
 
     /* dense short undercoat, dark */
     const under = buildStrands(width, height, shape, Math.floor(count * 1.15), pile * 0.5, seed + 41);
-    for (const s of under) drawStrand(ctx, s, colors, 0.9, 0.86);
+    for (const s of under) drawStrand(ctx, s, colors, 0.85, 0.78);
     /* main coat */
-    for (const s of strands) drawStrand(ctx, s, colors, 0.94, 1);
+    for (const s of strands) drawStrand(ctx, s, colors, 0.82, 0.97);
     /* bright guard hairs on top */
     const guard = strands.filter((_, i) => i % 7 === 0);
     for (const s of guard) drawStrand(ctx, { ...s, len: s.len * 1.12, width: s.width * 0.6 }, colors, 0.85, 1.03);
@@ -573,7 +576,7 @@ export function StyleThirtyFive() {
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem("style35-v2-config");
+      const saved = window.localStorage.getItem("style35-v5-config");
       if (saved) setCfg({ ...DEFAULTS, ...JSON.parse(saved) });
     } catch { /* fresh defaults */ }
   }, []);
@@ -581,7 +584,7 @@ export function StyleThirtyFive() {
   const update = useCallback((patch: Partial<Config>) => {
     setCfg((prev) => {
       const next = { ...prev, ...patch };
-      try { window.localStorage.setItem("style35-v2-config", JSON.stringify(next)); } catch { /* ignore */ }
+      try { window.localStorage.setItem("style35-v5-config", JSON.stringify(next)); } catch { /* ignore */ }
       return next;
     });
   }, []);
@@ -723,20 +726,25 @@ export function StyleThirtyFive() {
         </section>
       </main>
 
-      <button
-        type="button"
-        className={styles.configToggle}
-        aria-expanded={panelOpen}
-        onClick={() => setPanelOpen((o) => !o)}
-      >
-        {panelOpen ? "Close" : "Tune it"}
-      </button>
+      {!panelOpen ? (
+        <button
+          type="button"
+          className={styles.configToggle}
+          aria-expanded={false}
+          onClick={() => setPanelOpen(true)}
+        >
+          Tune it
+        </button>
+      ) : null}
 
       {panelOpen ? (
         <aside className={`${styles.configPanel} ${glassClass}`} aria-label="Style 35 configuration">
           <div className={styles.configHead}>
             <strong>Style 35</strong>
-            <button type="button" className={styles.configReset} onClick={() => update(DEFAULTS)}>Reset</button>
+            <span>
+              <button type="button" className={styles.configReset} onClick={() => update(DEFAULTS)}>Reset</button>
+              <button type="button" className={styles.configReset} onClick={() => setPanelOpen(false)}>Close</button>
+            </span>
           </div>
 
           <fieldset className={styles.configGroup}>
