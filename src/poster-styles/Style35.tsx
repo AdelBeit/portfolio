@@ -108,18 +108,19 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
 /* Wrapping value noise: lattice indices wrap, so tiles are seamless. */
-function makeNoise(seed: number, period: number) {
+function makeNoise(seed: number, periodX: number, periodY: number = periodX) {
   const rand = mulberry(seed);
-  const grid = new Float32Array(period * period);
+  const grid = new Float32Array(periodX * periodY);
   for (let i = 0; i < grid.length; i++) grid[i] = rand();
   return (x: number, y: number) => {
     const xi = Math.floor(x), yi = Math.floor(y);
     const xf = x - xi, yf = y - yi;
-    const w = (i: number) => ((i % period) + period) % period;
-    const v00 = grid[w(yi) * period + w(xi)];
-    const v10 = grid[w(yi) * period + w(xi + 1)];
-    const v01 = grid[w(yi + 1) * period + w(xi)];
-    const v11 = grid[w(yi + 1) * period + w(xi + 1)];
+    const wx = (i: number) => ((i % periodX) + periodX) % periodX;
+    const wy = (i: number) => ((i % periodY) + periodY) % periodY;
+    const v00 = grid[wy(yi) * periodX + wx(xi)];
+    const v10 = grid[wy(yi) * periodX + wx(xi + 1)];
+    const v01 = grid[wy(yi + 1) * periodX + wx(xi)];
+    const v11 = grid[wy(yi + 1) * periodX + wx(xi + 1)];
     const u = smooth(xf), v = smooth(yf);
     return v00 + (v10 - v00) * u + (v01 - v00) * v + (v00 - v10 - v01 + v11) * u * v;
   };
@@ -128,10 +129,10 @@ function makeNoise(seed: number, period: number) {
 /* Periodic fbm: each octave lattice wraps at its own cycle count, so
    u=0 and u=1 meet exactly and tiles are truly seamless. */
 const noiseCache = new Map<string, (x: number, y: number) => number>();
-function cachedNoise(seed: number, period: number) {
-  const key = `${seed}:${period}`;
+function cachedNoise(seed: number, periodX: number, periodY: number) {
+  const key = `${seed}:${periodX}x${periodY}`;
   let n = noiseCache.get(key);
-  if (!n) { n = makeNoise(seed, period); noiseCache.set(key, n); }
+  if (!n) { n = makeNoise(seed, periodX, periodY); noiseCache.set(key, n); }
   return n;
 }
 
@@ -140,7 +141,7 @@ function fbm(seed: number, u: number, v: number, cycles: number, octaves: number
   for (let o = 0; o < octaves; o++) {
     const cyc = Math.max(1, Math.round(cycles * Math.pow(2, o)));
     const cycY = Math.max(1, Math.round(cycles * stretchY * Math.pow(2, o)));
-    const noise = cachedNoise(seed + o * 131, Math.max(cyc, cycY));
+    const noise = cachedNoise(seed + o * 131, cyc, cycY);
     sum += amp * noise(u * cyc, v * cycY);
     norm += amp; amp *= 0.5;
   }
@@ -165,8 +166,8 @@ function generateBackground(cfg: Config): string {
   const height = (u: number, v: number): number => {
     if (cfg.bg === "plain") {
       const mottle = fbm(1234, u, v, Math.round(5 * sc), 4);
-      const streak = fbm(987, u, v, Math.round(48 * sc), 2, 0.12);
-      return mottle * 0.86 + streak * 0.14;
+      const streak = fbm(987, u, v, Math.round(30 * sc), 2, 0.3);
+      return mottle * 0.9 + streak * 0.1;
     }
     if (cfg.bg === "brushed") {
       const band = fbm(1234, u, v, Math.round(3 * sc), 3, 7);
@@ -207,9 +208,9 @@ function generateBackground(cfg: Config): string {
       const hy = height(u, (v + eps) % 1) - height(u, (v - eps + 1) % 1);
       const gradGain = cfg.bg === "quilted" ? 0.9 + shine * 1.1 : 1.5 + shine * 2.1;
       let shade = clamp01(0.5 + (hx * -0.9 + hy * -0.9) * gradGain + (h - 0.5) * (0.5 + shine * 0.55));
-      if (cfg.bg === "plain") shade = 0.5 + (shade - 0.5) * 0.55;
+      if (cfg.bg === "plain") shade = 0.5 + (shade - 0.5) * 0.48;
       let col = shade < 0.5 ? mix(dark, base, shade * 2) : mix(base, light, (shade - 0.5) * 2);
-      const grain = (fbm(555, u, v, 170, 1, 0.4) - 0.5) * 12;
+      const grain = (fbm(555, u, v, 150, 1, 0.75) - 0.5) * 8;
       if (cfg.bg === "quilted") {
         const cells = Math.max(3, Math.round(8 * sc));
         const du = (u + v) * cells, dv = (u - v) * cells;
@@ -299,15 +300,15 @@ function buildStrands(
       x, y,
       dx: Math.cos(ang), dy: Math.sin(ang),
       len: baseLen * c.len * (0.5 + rand() * 0.9),
-      curl: (rand() - 0.5) * 0.9,
-      width: 2.0 + rand() * 2.6,
+      curl: (rand() - 0.5) * 0.45,
+      width: 1.15 + rand() * 1.5,
       tone: clamp01(c.tone + (rand() - 0.5) * 0.35),
       ox: 0, oy: 0, vx: 0, vy: 0,
     });
   }
   if (shape === "blob") {
     /* fringe along the silhouette so no smooth core arc shows */
-    for (let i = 0; i < 340; i++) {
+    for (let i = 0; i < 560; i++) {
       const a = rand() * Math.PI * 2;
       const r = blobRadius(a, seed) * (0.9 + rand() * 0.08);
       const x = cx + Math.cos(a) * (w / 2) * r;
@@ -315,9 +316,9 @@ function buildStrands(
       const ang = a * 0.55 + (Math.PI / 2) * 0.45 + (rand() - 0.5) * 0.6;
       strands.push({
         x, y, dx: Math.cos(ang), dy: Math.sin(ang),
-        len: 19 * pile * (0.6 + rand() * 0.9),
-        curl: (rand() - 0.5) * 0.9,
-        width: 2.0 + rand() * 2.4,
+        len: 16 * pile * (0.55 + rand() * 0.8),
+        curl: (rand() - 0.5) * 0.45,
+        width: 1.0 + rand() * 1.3,
         tone: rand(),
         ox: 0, oy: 0, vx: 0, vy: 0,
       });
@@ -341,8 +342,8 @@ function drawStrand(
   const root = hexRgb(colors.root), mid = hexRgb(colors.mid), tip = hexRgb(colors.tip);
   const t = s.tone;
   const c0 = mix(root, mid, t * 0.35);
-  const c1 = mix(mid, tip, 0.25 + t * 0.55);
-  const c2 = mix(tip, [255, 255, 255], t * 0.25);
+  const c1 = mix(mid, tip, 0.2 + t * 0.45);
+  const c2 = mix(tip, [255, 255, 255], t * 0.14);
   const rgba = (c: [number, number, number], a: number) =>
     `rgba(${Math.round(c[0] * darkening)},${Math.round(c[1] * darkening)},${Math.round(c[2] * darkening)},${a})`;
   grad.addColorStop(0, rgba(c0, alpha));
@@ -381,7 +382,7 @@ function FurCanvas(props: {
 
   const count = useMemo(() => {
     const area = width * height;
-    const base = shape === "blob" ? area / 24 : area / 20;
+    const base = shape === "blob" ? area / 14 : area / 16;
     return Math.floor(base * density);
   }, [width, height, shape, density]);
 
@@ -432,12 +433,12 @@ function FurCanvas(props: {
 
     /* dense short undercoat, dark */
     const under = buildStrands(width, height, shape, Math.floor(count * 1.15), pile * 0.5, seed + 41);
-    for (const s of under) drawStrand(ctx, s, colors, 0.9, 0.74);
+    for (const s of under) drawStrand(ctx, s, colors, 0.9, 0.86);
     /* main coat */
-    for (const s of strands) drawStrand(ctx, s, colors, 0.96, 1);
+    for (const s of strands) drawStrand(ctx, s, colors, 0.94, 1);
     /* bright guard hairs on top */
     const guard = strands.filter((_, i) => i % 7 === 0);
-    for (const s of guard) drawStrand(ctx, { ...s, len: s.len * 1.18, width: s.width * 0.7 }, colors, 0.9, 1.06);
+    for (const s of guard) drawStrand(ctx, { ...s, len: s.len * 1.12, width: s.width * 0.6 }, colors, 0.85, 1.03);
   }, [width, height, shape, count, pile, seed, colors]);
 
   const animate = useCallback(() => {
@@ -455,22 +456,22 @@ function FurCanvas(props: {
       if (p) {
         const dx = s.x - p.x, dy = s.y - p.y;
         const d2 = dx * dx + dy * dy;
-        const radius = shape === "blob" ? 120 : 70;
+        const radius = shape === "blob" ? 138 : 70;
         if (d2 < radius * radius) {
           const fall = Math.exp(-d2 / (radius * radius * 0.42));
-          s.vx += p.vx * fall * 0.16 * comb;
-          s.vy += p.vy * fall * 0.16 * comb;
+          s.vx += p.vx * fall * 0.24 * comb;
+          s.vy += p.vy * fall * 0.24 * comb;
           const d = Math.sqrt(d2) || 1;
-          s.vx += (dx / d) * fall * 0.7 * comb;
-          s.vy += (dy / d) * fall * 0.7 * comb;
+          s.vx += (dx / d) * fall * 1.2 * comb;
+          s.vy += (dy / d) * fall * 1.2 * comb;
         }
       }
-      s.vx += -s.ox * 0.055; s.vy += -s.oy * 0.055;
-      s.vx *= 0.86; s.vy *= 0.86;
+      s.vx += -s.ox * 0.04; s.vy += -s.oy * 0.04;
+      s.vx *= 0.9; s.vy *= 0.9;
       s.ox += s.vx; s.oy += s.vy;
       energy += Math.abs(s.ox) + Math.abs(s.oy) + Math.abs(s.vx) + Math.abs(s.vy);
     }
-    const top = st.strands.filter((_, i) => i % 4 === 0);
+    const top = st.strands.filter((_, i) => i % 5 === 0);
     for (const s of top) drawStrand(ctx, s, colors, 0.96, 1);
     if (energy > 6 || p) {
       st.raf = requestAnimationFrame(animate);
@@ -543,12 +544,12 @@ function generateFurTile(colors: FurColors, pile: number, density: number): stri
   canvas.width = S; canvas.height = S;
   const ctx = canvas.getContext("2d");
   if (!ctx) return "";
-  ctx.fillStyle = colors.root;
+  ctx.fillStyle = colors.mid;
   ctx.fillRect(0, 0, S, S);
-  const strands = buildStrands(S, S, "strip", Math.floor(3400 * density), pile, 4242);
-  const under = buildStrands(S, S, "strip", Math.floor(2600 * density), pile * 0.5, 4283);
-  for (const s of under) drawStrand(ctx, s, colors, 0.9, 0.74);
-  for (const s of strands) drawStrand(ctx, s, colors, 0.96, 1);
+  const strands = buildStrands(S, S, "strip", Math.floor(5400 * density), pile, 4242);
+  const under = buildStrands(S, S, "strip", Math.floor(3800 * density), pile * 0.5, 4283);
+  for (const s of under) drawStrand(ctx, s, colors, 0.9, 0.86);
+  for (const s of strands) drawStrand(ctx, s, colors, 0.94, 1);
   const url = canvas.toDataURL("image/png");
   furTileCache.set(key, url);
   return url;
