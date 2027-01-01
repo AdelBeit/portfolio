@@ -1,6 +1,6 @@
 # Fuzzy textile UI
 
-Date: 2026-12-31
+Date: 2026-12-31, updated 2027-01-01 with Style 35 iteration learnings
 
 Idea: long-pile faux fur texture on web UI components. Reference colors are pink, green, and orange long pile plus beige plush. Build the components ourselves with AI. Use generator tools and existing components as reference for how the effect is achieved, not as dependencies, unless a library directly does the fuzzy texture. None found does.
 
@@ -35,7 +35,7 @@ Eight rungs were sampled 2026-12-31. Two survived. The rest are disqualified and
 
 Skipped without sampling: PixiJS particle sprites (full-screen fields only), verlet hair chains (read as yarn on flat panels, good for pom-poms), fin fur and raymarched fur (3D object problems flat UI does not have), particle emitters (ambient layer over fur, never the coat).
 
-Chosen architecture: static pre-rendered fur bitmap on page load, a component wakes into live spring combing on hover, settles back to static and sleeps on leave. Only the hovered component animates. Rung 5's first version was very slow; baking the undercoat and redrawing only top strands fixed it. Performance still to be tested on a real project later, that test decides how many live components a page can carry.
+Chosen architecture: static pre-rendered fur bitmap on page load, a component wakes into live spring combing on hover, settles back to static and sleeps on leave. Only the hovered component animates. Rung 5's first version was very slow; baking the undercoat and redrawing only top strands fixed it. Style 35 on the real portfolio was that performance test, see the Style 35 section below for what it taught.
 
 ## Asset workflow
 
@@ -134,11 +134,59 @@ Technique, inferred from behavior plus their own description:
 
 Lesson: model a height field and shade it with light. Sprinkling grain on flat color reads as noise. That is why their velvet looks real and the first generated backgrounds did not.
 
-## Furry portfolio style, in progress
+## Furry portfolio style, Style 35 iteration
 
-Style 35 on the preview branch, PR #13, preview.adelbeit.com, being built 2026-12-31. Not judged yet.
+Style 35 on the preview branch, PR #13, preview.adelbeit.com/style/35. Built and iterated 2026-12-31 to 2027-01-01 through ten versions. Current state: v10, commit 0cdea52. Live screenshot check passes: fringe parts outward on hover, labels stay clear, press flatten works, spring back on leave, scrolling smooth in screenshots. Lag on Adel's own machine is the deciding performance test and is unconfirmed. Awaiting his judgment and heart picks. Not merged.
 
-- Reimagine adelbeit.com with furry components using the chosen static-to-hover architecture.
-- No naked text over fur. All text sits on glassmorphic or solid panels with real contrast. Fur carries buttons, card edges, hero shapes, and badges.
-- Backgrounds from the preferred set: Striped, Brushed, Plain velvet, Quilted, with the quilted realism work above.
-- Side overlay config panel, that style only, to swap backgrounds, colors, and other config while finding the right combination.
+Setup that held through every version: no naked text over fur, all text on glassmorphic or solid panels with real contrast. Backgrounds from the preferred set, Striped, Brushed, Plain velvet, Quilted, plain burgundy velvet as default. Side overlay config panel, that style only, to swap backgrounds, colors, and config.
+
+### V1 rejection and the verification lesson
+
+V1 was rejected outright: fur everywhere, quilted teal plus pink read garish, glass panels were opaque slabs with no blur, the config panel open by default crowded the hero and ran past the viewport, cards had empty lower halves. It shipped on code checks alone without a visual check. Lesson: screenshot-verify the live rendered page before reporting a design done. Correct code and a passing build say nothing about whether it looks right. Every later version was judged from live screenshots, and the builder's own mocks repeatedly hid defects that were obvious at real size on the real page.
+
+### Velvet seams, two root causes
+
+The burgundy velvet ground showed repeating horizontal seam lines. Two separate causes, found in sequence:
+
+1. Anisotropic noise used one lattice period for both axes, so stretched fields wrapped horizontally but broke vertically. Fix: separate X and Y periods so every background wraps in both axes.
+2. Even a mathematically seamless tile read as seamed when a high-frequency streak term plus gradient gain amplified repetition contrast on a small 512px tile. Fix: 1024px tile, streak term cut to near zero for plain velvet, gradient gain roughly halved, shade contrast compressed.
+
+Mocks at small size hid both. Verify seamlessness by tiling 2 by 2 at full display size and looking, not only by measuring edge discontinuity.
+
+### The bounding box defect
+
+The core component-fur failure: fur clipped at an invisible square boundary. Panes were cream cards inside a thick flat tan frame band with fur peeking out in clipped strips, button fur was a clipped rectangle behind the pill, straight cut edges everywhere. The hero pelt was the quality bar the whole time: dense fur spilling past an irregular soft silhouette with no boundary anywhere.
+
+Fix: delete the frame band entirely. The fur layer is larger than the component, negative inset on all sides, overflow visible, pointer-events none. Glass sits inset on top so fibers cross the pane boundary irregularly on all four sides including tops. Strand tips are clamped inside the sprite boundary and alpha-faded, so no strand can ever reach a straight edge. Fibers thin and fade at their tips, never cut.
+
+### Performance: share sprites, never regenerate per instance
+
+Lag came from many live canvases, per-instance fur regeneration for every pill, chip, and pane, and large backdrop-filter blur areas. The fix is sharing:
+
+- Three shared baked fur sprites, pane, pill, and strip, cached by colorway, pile, and density, reused by every instance at different sizes. Load cost is 3 sprite bakes plus 1 background generation. Returning to a previous config is a cache hit.
+- One live hover overlay total, zero per-frame cost at idle.
+- No backdrop blur anywhere. Translucent solid glass with a gradient sheen reads the same and costs nothing.
+- Capped devicePixelRatio, cached backgrounds, generation deferred past first paint and debounced.
+
+Rule: never regenerate fur per pill, chip, or pane. Bake a small set of sprites once and reuse them everywhere.
+
+### Components
+
+Three reusable components plus the hero, shared generation and hover logic, size variants through props:
+
+- FurPane: hero pane, product cards, about, contact, config panel.
+- FurPill: nav pills, buttons, links, titles, in 7 sizes.
+- FurChip: stack chips and config segments.
+- HeroPelt: the big circle, its own component with its own live combing layer.
+
+### Hover tuning and the starburst failure
+
+Static baked sprites alone lost the interactivity, and hover reaction everywhere is wanted, not only on the hero ball. Solution: one reusable live canvas overlay that moves to whichever furry component is under the pointer and generates strands along that component's edge band.
+
+First tuning failed as a starburst: live strands rooted inside the component pointed inward over the labels, small elements exploded into radial bursts hiding their text, and press widened the coverage instead of flattening. Fix:
+
+- Perimeter fringe strands rooted outside the glass, direction always outward.
+- Physics projected so strands can never move inward.
+- Hard clip excluding the glass rectangle, so no live fiber ever draws over text.
+- Press compresses the fringe and the face gets cleaner, the opposite of the starburst.
+- Displacement caps scaled by component size: chips 5px, pills 8px, panes 20px. Small elements part gently, large panes comb stronger along the sweep.

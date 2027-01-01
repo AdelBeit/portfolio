@@ -4,7 +4,7 @@ A place to store design research, resources, and interaction ideas for adelbeit.
 
 ## Ideas
 
-- [Fuzzy textile UI](fuzzy-ui.md): long-pile faux fur texture on web UI components. Final verdict: canvas strands, static on load and live on hover. Fabric backgrounds, how the Made Good Designs velvet tool works, generator tools, prior art, collectors, and the furry Style 35 in progress.
+- [Fuzzy textile UI](fuzzy-ui.md): long-pile faux fur texture on web UI components. Final verdict: canvas strands, static on load and live on hover. Fabric backgrounds, how the Made Good Designs velvet tool works, generator tools, prior art, collectors, and the furry Style 35 iteration learnings: bounding box defect, shared sprites, hover starburst fix.
 - [Mix and match builder](mix-and-match.md): pick a few options per category, shape, face, pose, colors, and watch the result update live. Idea for a portfolio section where visitors assemble something from parts.
 - [SVG frayed edge texture](svg-frayed-edge.md): feTurbulence plus feDisplacementMap recipe for felt, torn paper, and hand-cut edges. Came out of the fuzzy samples, useful well beyond fur.
 
