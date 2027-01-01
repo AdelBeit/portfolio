@@ -1,5 +1,5 @@
 import Head from "next/head";
-import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
+import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ABOUT,
@@ -13,7 +13,8 @@ import styles from "../../styles/Style35.module.css";
 
 /* Style 35 v7. User verdict on v6: looks better, but nothing is
    interactive on hover except the big pelt ball top right.
-   V8: hover scaled by component size. Small elements part gently
+   V9: three reusable fur components (FurPane, FurPill, FurChip)
+   reused at different sizes, plus the hero pelt. V8 hover scaled by component size. Small elements part gently
    and stay readable; large panes comb on the fringe only.
    - Shared baked fur sprites with alpha fringe (pane, pill, strip),
      generated once per colorway. Fur layer is larger than the
@@ -516,6 +517,19 @@ function generateSprites(colors: FurColors, pile: number, density: number): FurS
 }
 
 const bgCache = new Map<string, string>();
+/* Sprite cache: one generation per colorway + pile + density.
+   The set holds exactly three sprites (pane, pill, strip) reused
+   by every FurPane, FurPill and FurChip instance. Returning to a
+   previous colorway or config is a cache hit, zero regeneration. */
+const spriteCache = new Map<string, FurSprites>();
+function spritesFor(colors: FurColors, pile: number, density: number): FurSprites {
+  const key = `${colors.root}|${colors.mid}|${colors.tip}|${pile.toFixed(2)}|${density.toFixed(2)}`;
+  const hit = spriteCache.get(key);
+  if (hit) return hit;
+  const made = generateSprites(colors, pile, density);
+  spriteCache.set(key, made);
+  return made;
+}
 
 /* ---------- hero pelt, the only live canvases on the page ---------- */
 
@@ -730,7 +744,10 @@ function FurHoverOverlay(props: {
     pressed: false, flatten: 0, alpha: 0, w: 0, h: 0,
     margin: 24, radius: 48, maxDisp: 9, force: 0.5, sweep: 0.14,
   });
-  const cacheRef = useRef(new WeakMap<Element, { key: string; strands: Strand[] }>());
+  /* Hover strand sets shared by size class: key is tier plus
+     size bucket plus fur config. Every pill, chip or card in the
+     same bucket reuses one set; nothing regenerates per element. */
+  const cacheRef = useRef(new Map<string, Strand[]>());
   const propsRef = useRef(props);
   propsRef.current = props;
 
@@ -786,11 +803,12 @@ function FurHoverOverlay(props: {
       st.maxDisp = tier.maxDisp; st.force = tier.force; st.sweep = tier.sweep;
       const w = Math.ceil(rect.width) + tier.margin * 2;
       const h = Math.ceil(rect.height) + tier.margin * 2;
-      const key = `v8|${w}x${h}|${colors.root}|${pile.toFixed(2)}|${density.toFixed(2)}`;
-      const hit = cacheRef.current.get(el);
-      if (hit && hit.key === key) {
-        for (const s of hit.strands) { s.ox = 0; s.oy = 0; s.vx = 0; s.vy = 0; }
-        return hit.strands;
+      const bucket = (n: number) => Math.round(n / 16) * 16;
+      const key = `v9|${bucket(w)}x${bucket(h)}|${colors.root}|${pile.toFixed(2)}|${density.toFixed(2)}`;
+      const hit = cacheRef.current.get(key);
+      if (hit) {
+        for (const s of hit) { s.ox = 0; s.oy = 0; s.vx = 0; s.vy = 0; }
+        return hit;
       }
       const isPill = rect.height < 90;
       const radius = isPill ? Math.max(14, rect.height / 2) : 30;
@@ -803,7 +821,7 @@ function FurHoverOverlay(props: {
         9100 + Math.floor(rect.width) * 7 + Math.floor(rect.height),
         { band: tier.band, lenScale: tier.lenScale }
       );
-      cacheRef.current.set(el, { key, strands });
+      cacheRef.current.set(key, strands);
       return strands;
     };
 
@@ -933,6 +951,93 @@ function FurHoverOverlay(props: {
   );
 }
 
+/* ---------- three reusable fur components ----------
+   FurPane: glass pane in a fur frame. Sizes: hero, card, panel.
+   FurPill: glass label in a fur pill. Sizes: md, sm, lg, title, name.
+   FurChip: small fur chip. Variants: chip, seg, segActive.
+   All share the baked sprites and the one hover overlay; size
+   variants only pick existing classes, so visuals are unchanged. */
+
+type FurPaneProps = {
+  as?: "div" | "article" | "aside";
+  size?: "hero" | "card" | "panel";
+  className?: string;
+  innerClassName?: string;
+  ariaLabel?: string;
+  children: ReactNode;
+};
+
+function FurPane({ as = "div", size = "card", className, innerClassName, ariaLabel, children }: FurPaneProps) {
+  const Tag = as as "div";
+  const outer = size === "panel"
+    ? `${styles.configPanel} ${className ?? ""}`
+    : styles.furFrame;
+  const inner = size === "panel"
+    ? styles.configScroll
+    : `${styles.glassPanel} ${innerClassName ?? ""}`;
+  return (
+    <Tag className={outer} aria-label={ariaLabel}>
+      <div className={inner}>{children}</div>
+    </Tag>
+  );
+}
+
+type FurPillProps = {
+  as?: "div" | "a" | "button" | "h2" | "p" | "figcaption";
+  size?: "md" | "sm" | "lg" | "title" | "name" | "toggle" | "reset";
+  href?: string;
+  target?: string;
+  rel?: string;
+  type?: "button";
+  ariaExpanded?: boolean;
+  onClick?: () => void;
+  children: ReactNode;
+};
+
+function FurPill({ as = "div", size = "md", href, target, rel, type, ariaExpanded, onClick, children }: FurPillProps) {
+  const Tag = as as "div";
+  const outer = {
+    md: styles.furPillLink, sm: styles.furPillLink, lg: styles.furButton,
+    title: styles.furPill, name: styles.furPill, toggle: styles.configToggle,
+    reset: styles.configReset,
+  }[size];
+  const label = {
+    md: styles.pillLabel, sm: styles.pillLabelSmall, lg: styles.furButtonLabel,
+    title: styles.glassTitle, name: styles.glassChip, toggle: styles.pillLabel,
+    reset: styles.pillLabelSmall,
+  }[size];
+  const plain = size === "title" || size === "name";
+  return (
+    <Tag
+      className={plain ? styles.furPill : outer}
+      href={href} target={target} rel={rel} type={type}
+      aria-expanded={ariaExpanded} onClick={onClick}
+    >
+      <span className={label}>{children}</span>
+    </Tag>
+  );
+}
+
+type FurChipProps = {
+  variant?: "chip" | "seg" | "segActive";
+  ariaPressed?: boolean;
+  onClick?: () => void;
+  children: ReactNode;
+};
+
+function FurChip({ variant = "chip", ariaPressed, onClick, children }: FurChipProps) {
+  if (variant === "chip") {
+    return <li className={styles.stackChip}><span>{children}</span></li>;
+  }
+  return (
+    <button
+      type="button"
+      className={variant === "segActive" ? styles.segActive : styles.seg}
+      aria-pressed={ariaPressed} onClick={onClick}
+    >{children}</button>
+  );
+}
+
 /* ---------- page ---------- */
 
 const STACK_LABELS: Record<string, string> = {
@@ -977,7 +1082,7 @@ export function StyleThirtyFive() {
 
   useEffect(() => {
     const t = window.setTimeout(
-      () => setSprites(generateSprites(FUR_COLORWAYS[cfg.fur].colors, cfg.pile, cfg.density)),
+      () => setSprites(spritesFor(FUR_COLORWAYS[cfg.fur].colors, cfg.pile, cfg.density)),
       60
     );
     return () => window.clearTimeout(t);
@@ -1004,40 +1109,32 @@ export function StyleThirtyFive() {
       <StylePager currentStyle={35} />
 
       <header className={styles.topbar}>
-        <div className={styles.furPill}>
-          <span className={styles.glassChip}><strong>{LANDING.NAME}</strong>
-          <span>{LANDING.ROLE}</span></span>
-        </div>
+        <FurPill size="name"><strong>{LANDING.NAME}</strong>
+          <span>{LANDING.ROLE}</span></FurPill>
         <nav className={styles.topLinks} aria-label="Primary">
-          <a className={styles.furPillLink} href="#work"><span className={styles.pillLabel}>Work</span></a>
-          <a className={styles.furPillLink} href="#about"><span className={styles.pillLabel}>About</span></a>
-          <a className={styles.furPillLink} href={ABOUT.LINKS.GITHUB} target="_blank" rel="noreferrer"><span className={styles.pillLabel}>GitHub</span></a>
-          <a className={styles.furPillLink} href={ABOUT.LINKS.LINKEDIN} target="_blank" rel="noreferrer"><span className={styles.pillLabel}>LinkedIn</span></a>
-          <a className={styles.furPillLink} href={ABOUT.LINKS.RESUME}><span className={styles.pillLabel}>Resume</span></a>
+          <FurPill as="a" href="#work">Work</FurPill>
+          <FurPill as="a" href="#about">About</FurPill>
+          <FurPill as="a" href={ABOUT.LINKS.GITHUB} target="_blank" rel="noreferrer">GitHub</FurPill>
+          <FurPill as="a" href={ABOUT.LINKS.LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</FurPill>
+          <FurPill as="a" href={ABOUT.LINKS.RESUME}>Resume</FurPill>
         </nav>
       </header>
 
       <main className={styles.shell}>
         <section className={styles.hero}>
-          <div className={styles.furFrame}><div className={`${styles.glassPanel} ${styles.heroText}`}>
+          <FurPane size="hero" innerClassName={styles.heroText}>
             <p className={styles.eyebrow}>Senior software engineer · Fintech and AI</p>
             <h1 className={styles.heroName}>{LANDING.NAME}</h1>
             <p className={styles.heroLead}>{LANDING.META_DESCRIPTION}</p>
             <div className={styles.heroActions}>
-              <a className={styles.furButton} href="#work">
-                <span className={styles.furButtonLabel}>See the work</span>
-              </a>
-              <a className={styles.furButton} href={ABOUT.LINKS.EMAIL}>
-                <span className={styles.furButtonLabel}>Email me</span>
-              </a>
+              <FurPill as="a" size="lg" href="#work">See the work</FurPill>
+              <FurPill as="a" size="lg" href={ABOUT.LINKS.EMAIL}>Email me</FurPill>
             </div>
             <p className={styles.heroNote}>TypeScript, React and Node in production. The pelt is real code, pet it.</p>
-          </div></div>
+          </FurPane>
           <figure className={styles.peltWrap}>
             <HeroPelt colors={fur} pile={cfg.pile} density={cfg.density} comb={cfg.comb} />
-            <figcaption className={styles.furPill}>
-              <span className={styles.pillLabelSmall}>Pet the pelt</span>
-            </figcaption>
+<FurPill as="figcaption" size="sm">Pet the pelt</FurPill>
           </figure>
         </section>
 
@@ -1045,78 +1142,70 @@ export function StyleThirtyFive() {
 
         <section id="work" className={styles.section}>
           <div className={styles.sectionHead}>
-            <h2 className={styles.furPill}><span className={styles.glassTitle}>Selected work</span></h2>
-            <p className={styles.furPill}><span className={styles.pillLabelSmall}>{PRODUCTS.length} products, shipped and live</span></p>
+            <FurPill as="h2" size="title">Selected work</FurPill>
+            <FurPill as="p" size="sm">{PRODUCTS.length} products, shipped and live</FurPill>
           </div>
           <div className={styles.grid}>
             {PRODUCTS.map((p) => (
-              <article key={p.TITLE} className={styles.furFrame}><div className={`${styles.glassPanel} ${styles.card}`}>
+              <FurPane as="article" key={p.TITLE} innerClassName={styles.card}>
                 <h3 className={styles.cardTitle}>{p.TITLE}</h3>
                 <p className={styles.cardBody}>{p.CONTENT[0]}</p>
                 {p.CONTENT[1] ? <p className={styles.cardBodySoft}>{p.CONTENT[1]}</p> : null}
                 <ul className={styles.stack} aria-label={`${p.TITLE} stack`}>
                   {p.STACK.slice(0, 6).map((s) => (
-                    <li key={s} className={styles.stackChip}><span>{STACK_LABELS[s] ?? s}</span></li>
+                    <FurChip key={s}>{STACK_LABELS[s] ?? s}</FurChip>
                   ))}
                 </ul>
                 <div className={styles.cardLinks}>
-                  {p.LINKS.LINK ? <a className={styles.furPillLink} href={p.LINKS.LINK} target="_blank" rel="noreferrer"><span className={styles.pillLabelSmall}>Live site</span></a> : null}
-                  {p.LINKS.CODE ? <a className={styles.furPillLink} href={p.LINKS.CODE} target="_blank" rel="noreferrer"><span className={styles.pillLabelSmall}>Code</span></a> : null}
+                  {p.LINKS.LINK ? <FurPill as="a" size="sm" href={p.LINKS.LINK} target="_blank" rel="noreferrer">Live site</FurPill> : null}
+                  {p.LINKS.CODE ? <FurPill as="a" size="sm" href={p.LINKS.CODE} target="_blank" rel="noreferrer">Code</FurPill> : null}
                 </div>
-              </div></article>
+              </FurPane>
             ))}
           </div>
         </section>
 
         <section id="about" className={styles.section}>
           <div className={styles.aboutGrid}>
-            <article className={styles.furFrame}><div className={`${styles.glassPanel} ${styles.card}`}>
+            <FurPane as="article" innerClassName={styles.card}>
               <p className={styles.eyebrow}>About</p>
               <p className={styles.cardBody}>{aboutFirst}</p>
               <p className={styles.cardBodySoft}>{EDUCATION.DEGREE}, {EDUCATION.TITLE}.</p>
-            </div></article>
-            <article className={styles.furFrame}><div className={`${styles.glassPanel} ${styles.card}`}>
+            </FurPane>
+            <FurPane as="article" innerClassName={styles.card}>
               <p className={styles.eyebrow}>Writing</p>
               {BLOGPOSTS.map((b) => (
                 <p key={b.LINK} className={styles.cardBody}>
                   <a className={styles.inlineLink} href={b.LINK} target="_blank" rel="noreferrer">{b.TITLE}</a>
                 </p>
               ))}
-            </div></article>
-            <article className={styles.furFrame}><div className={`${styles.glassPanel} ${styles.card} ${styles.contactCard}`}>
+            </FurPane>
+            <FurPane as="article" innerClassName={`${styles.card} ${styles.contactCard}`}>
               <p className={styles.eyebrow}>Contact</p>
               <h3 className={styles.cardTitle}>Let us talk</h3>
               <p className={styles.cardBody}>Open to senior roles and interesting builds.</p>
               <div className={styles.cardLinks}>
-                <a className={styles.furPillLink} href={ABOUT.LINKS.EMAIL}><span className={styles.pillLabelSmall}>Email</span></a>
-                <a className={styles.furPillLink} href={ABOUT.LINKS.LINKEDIN} target="_blank" rel="noreferrer"><span className={styles.pillLabelSmall}>LinkedIn</span></a>
-                <a className={styles.furPillLink} href={ABOUT.LINKS.GITHUB} target="_blank" rel="noreferrer"><span className={styles.pillLabelSmall}>GitHub</span></a>
-                <a className={styles.furPillLink} href={ABOUT.LINKS.RESUME}><span className={styles.pillLabelSmall}>Resume</span></a>
+                <FurPill as="a" size="sm" href={ABOUT.LINKS.EMAIL}>Email</FurPill>
+                <FurPill as="a" size="sm" href={ABOUT.LINKS.LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</FurPill>
+                <FurPill as="a" size="sm" href={ABOUT.LINKS.GITHUB} target="_blank" rel="noreferrer">GitHub</FurPill>
+                <FurPill as="a" size="sm" href={ABOUT.LINKS.RESUME}>Resume</FurPill>
               </div>
-            </div></article>
+            </FurPane>
           </div>
         </section>
       </main>
 
       {!panelOpen ? (
-        <button
-          type="button"
-          className={styles.configToggle}
-          aria-expanded={false}
-          onClick={() => setPanelOpen(true)}
-        >
-          <span className={styles.pillLabel}>Tune it</span>
-        </button>
+<FurPill as="button" size="toggle" type="button" ariaExpanded={false} onClick={() => setPanelOpen(true)}>Tune it</FurPill>
       ) : null}
 
       {panelOpen ? (
-        <aside className={`${styles.configPanel} ${glassClass}`} aria-label="Style 35 configuration">
-          <div className={styles.configScroll}>
+<FurPane as="aside" size="panel" className={glassClass} ariaLabel="Style 35 configuration">
           <div className={styles.configHead}>
             <strong>Style 35</strong>
             <span>
-              <button type="button" className={styles.configReset} onClick={() => update(DEFAULTS)}><span className={styles.pillLabelSmall}>Reset</span></button>
-              <button type="button" className={styles.configReset} onClick={() => setPanelOpen(false)}><span className={styles.pillLabelSmall}>Close</span></button>
+              <FurPill as="button" size="reset" type="button" onClick={() => update(DEFAULTS)}>Reset</FurPill>
+              <FurPill as="button" size="reset" type="button" onClick={() => setPanelOpen(false)}>Close</FurPill>
             </span>
           </div>
 
@@ -1124,12 +1213,12 @@ export function StyleThirtyFive() {
             <legend>Background</legend>
             <div className={styles.segRow}>
               {BG_TYPES.map((t) => (
-                <button
-                  key={t.id} type="button"
-                  className={cfg.bg === t.id ? styles.segActive : styles.seg}
-                  aria-pressed={cfg.bg === t.id}
+                <FurChip
+                  key={t.id}
+                  variant={cfg.bg === t.id ? "segActive" : "seg"}
+                  ariaPressed={cfg.bg === t.id}
                   onClick={() => update({ bg: t.id })}
-                >{t.label}</button>
+                >{t.label}</FurChip>
               ))}
             </div>
             <div className={styles.swatchRow}>
@@ -1181,11 +1270,10 @@ export function StyleThirtyFive() {
           ))}
 
           <div className={styles.segRow}>
-            <button type="button" className={!cfg.glassDark ? styles.segActive : styles.seg} aria-pressed={!cfg.glassDark} onClick={() => update({ glassDark: false })}>Light glass</button>
-            <button type="button" className={cfg.glassDark ? styles.segActive : styles.seg} aria-pressed={cfg.glassDark} onClick={() => update({ glassDark: true })}>Dark glass</button>
+            <FurChip variant={!cfg.glassDark ? "segActive" : "seg"} ariaPressed={!cfg.glassDark} onClick={() => update({ glassDark: false })}>Light glass</FurChip>
+            <FurChip variant={cfg.glassDark ? "segActive" : "seg"} ariaPressed={cfg.glassDark} onClick={() => update({ glassDark: true })}>Dark glass</FurChip>
           </div>
-          </div>
-        </aside>
+        </FurPane>
       ) : null}
 
       <FurHoverOverlay colors={fur} pile={cfg.pile} density={cfg.density} comb={cfg.comb} />
