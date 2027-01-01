@@ -13,7 +13,8 @@ import styles from "../../styles/Style35.module.css";
 
 /* Style 35 v7. User verdict on v6: looks better, but nothing is
    interactive on hover except the big pelt ball top right.
-   V7: static on load, dynamic on hover, everywhere.
+   V8: hover scaled by component size. Small elements part gently
+   and stay readable; large panes comb on the fringe only.
    - Shared baked fur sprites with alpha fringe (pane, pill, strip),
      generated once per colorway. Fur layer is larger than the
      component (negative inset), overflow visible, pointer-events
@@ -308,8 +309,11 @@ function buildBlobStrands(w: number, h: number, count: number, pile: number, see
    fading. Nothing reaches the sprite boundary. */
 function buildFrameStrands(
   w: number, h: number, radius: number, spill: number,
-  count: number, pile: number, seed: number
+  count: number, pile: number, seed: number,
+  opts?: { band?: number; lenScale?: number }
 ): Strand[] {
+  const band = opts?.band ?? 54;
+  const lenScale = opts?.lenScale ?? 1;
   const rand = mulberry(seed);
   const strands: Strand[] = [];
   const coreInset = spill + 6;
@@ -322,7 +326,7 @@ function buildFrameStrands(
       d = rrectSdf(x, y, w, h, coreInset, radius);
       /* bias clumps toward the edge band, some interior for fuzz
          showing through glass */
-      ok = d < 4 && (d > -54 || rand() < 0.3);
+      ok = d < 4 && (d > -band || (band >= 54 && rand() < 0.3));
     }
     if (!ok) continue;
     const e = 2;
@@ -348,10 +352,11 @@ function buildFrameStrands(
     if (!c) break;
     const x = c.x + (rand() - 0.5) * 20;
     const y = c.y + (rand() - 0.5) * 20;
-    if (rrectSdf(x, y, w, h, coreInset, radius) > 7) continue;
+    const sd = rrectSdf(x, y, w, h, coreInset, radius);
+    if (sd > 7 || sd < -band - 6) continue;
     const ang = c.ang + (rand() - 0.5) * 0.55;
     const dx = Math.cos(ang), dy = Math.sin(ang);
-    let len = 13 * c.len * (0.5 + rand() * 0.9);
+    let len = 13 * c.len * (0.5 + rand() * 0.9) * lenScale;
     /* tip must stay inside the sprite: no strand ever reaches the
        boundary, so no straight cut can show */
     const maxLen = Math.min(
@@ -638,8 +643,8 @@ function HeroPelt(props: {
     const prev = st.pointer;
     st.pointer = {
       x, y,
-      vx: prev ? Math.max(-26, Math.min(26, x - prev.x)) : 0,
-      vy: prev ? Math.max(-26, Math.min(26, y - prev.y)) : 0,
+      vx: prev ? Math.max(-18, Math.min(18, x - prev.x)) : 0,
+      vy: prev ? Math.max(-18, Math.min(18, y - prev.y)) : 0,
     };
     if (!st.raf) st.raf = requestAnimationFrame(animate);
   };
@@ -673,13 +678,13 @@ function HeroPelt(props: {
    past the silhouette. Pointer combs them, press flattens, leave
    springs back and fades out. Loop sleeps when settled. */
 
-const HOVER_MARGIN = 46;
+/* margin is per size tier, see tierFor */
 
 function drawStrandFast(
   ctx: CanvasRenderingContext2D, s: Strand, palette: Palette,
   alpha: number, flatten: number
 ) {
-  const len = s.len * (1 - flatten * 0.38);
+  const len = s.len * (1 - flatten * 0.58);
   const ex = s.x + s.dx * len + s.ox * (1 - flatten * 0.6);
   const ey = s.y + s.dy * len + s.oy * (1 - flatten * 0.6);
   const px = -s.dy, py = s.dx;
@@ -687,7 +692,7 @@ function drawStrandFast(
   const my = s.y + s.dy * len * 0.5 + py * s.curl * len * 0.22 + s.oy * 0.45;
   ctx.strokeStyle = palette[Math.min(23, Math.floor(s.tone * 24))];
   ctx.globalAlpha = alpha * 0.92;
-  ctx.lineWidth = s.width;
+  ctx.lineWidth = s.width * (1 + flatten * 0.55);
   ctx.lineCap = "round";
   ctx.beginPath();
   ctx.moveTo(s.x, s.y);
@@ -706,6 +711,11 @@ type HoverState = {
   alpha: number;
   w: number;
   h: number;
+  margin: number;
+  radius: number;
+  maxDisp: number;
+  force: number;
+  sweep: number;
 };
 
 function FurHoverOverlay(props: {
@@ -718,6 +728,7 @@ function FurHoverOverlay(props: {
   const stateRef = useRef<HoverState>({
     target: null, strands: [], raf: 0, pointer: null,
     pressed: false, flatten: 0, alpha: 0, w: 0, h: 0,
+    margin: 24, radius: 48, maxDisp: 9, force: 0.5, sweep: 0.14,
   });
   const cacheRef = useRef(new WeakMap<Element, { key: string; strands: Strand[] }>());
   const propsRef = useRef(props);
@@ -741,8 +752,8 @@ function FurHoverOverlay(props: {
       const rect = st.target.getBoundingClientRect();
       if (rect.width < 8 || rect.height < 8) return false;
       const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-      const w = Math.ceil(rect.width) + HOVER_MARGIN * 2;
-      const h = Math.ceil(rect.height) + HOVER_MARGIN * 2;
+      const w = Math.ceil(rect.width) + st.margin * 2;
+      const h = Math.ceil(rect.height) + st.margin * 2;
       if (w !== st.w || h !== st.h) {
         st.w = w; st.h = h;
         canvas.width = Math.ceil(w * dpr);
@@ -750,19 +761,32 @@ function FurHoverOverlay(props: {
         canvas.style.width = `${w}px`;
         canvas.style.height = `${h}px`;
       }
-      const left = `${Math.round(rect.left - HOVER_MARGIN)}px`;
-      const top = `${Math.round(rect.top - HOVER_MARGIN)}px`;
+      const left = `${Math.round(rect.left - st.margin)}px`;
+      const top = `${Math.round(rect.top - st.margin)}px`;
       if (canvas.style.left !== left) canvas.style.left = left;
       if (canvas.style.top !== top) canvas.style.top = top;
       return true;
     };
 
+    /* Size tiers: displacement, radius, strand length and margin
+       scale with the component. Small elements part gently inside
+       neighbor distance and live strands stay in the edge band, so
+       labels are never covered. Large panes comb the fringe. */
+    const tierFor = (rect: DOMRect) => {
+      if (rect.height < 40) return { margin: 16, radius: 32, maxDisp: 5, force: 0.32, sweep: 0.08, band: 10, lenScale: 0.5 };
+      if (rect.height < 90) return { margin: 22, radius: 46, maxDisp: 8, force: 0.45, sweep: 0.12, band: 13, lenScale: 0.65 };
+      return { margin: 38, radius: 112, maxDisp: 20, force: 1.15, sweep: 0.34, band: 26, lenScale: 1 };
+    };
+
     const buildFor = (el: Element) => {
       const { colors, pile, density } = propsRef.current;
       const rect = el.getBoundingClientRect();
-      const w = Math.ceil(rect.width) + HOVER_MARGIN * 2;
-      const h = Math.ceil(rect.height) + HOVER_MARGIN * 2;
-      const key = `${w}x${h}|${colors.root}|${pile.toFixed(2)}|${density.toFixed(2)}`;
+      const tier = tierFor(rect);
+      st.margin = tier.margin; st.radius = tier.radius;
+      st.maxDisp = tier.maxDisp; st.force = tier.force; st.sweep = tier.sweep;
+      const w = Math.ceil(rect.width) + tier.margin * 2;
+      const h = Math.ceil(rect.height) + tier.margin * 2;
+      const key = `v8|${w}x${h}|${colors.root}|${pile.toFixed(2)}|${density.toFixed(2)}`;
       const hit = cacheRef.current.get(el);
       if (hit && hit.key === key) {
         for (const s of hit.strands) { s.ox = 0; s.oy = 0; s.vx = 0; s.vy = 0; }
@@ -772,11 +796,12 @@ function FurHoverOverlay(props: {
       const radius = isPill ? Math.max(14, rect.height / 2) : 30;
       const perimeter = 2 * (rect.width + rect.height);
       const count = Math.floor(
-        Math.min(2400, Math.max(420, perimeter * (isPill ? 3.1 : 1.9))) * density
+        Math.min(2400, Math.max(300, perimeter * (isPill ? 2.6 : 1.9))) * density
       );
       const strands = buildFrameStrands(
-        w, h, radius, HOVER_MARGIN - 8, count, pile,
-        9100 + Math.floor(rect.width) * 7 + Math.floor(rect.height)
+        w, h, radius, Math.max(6, tier.margin - 8), count, pile,
+        9100 + Math.floor(rect.width) * 7 + Math.floor(rect.height),
+        { band: tier.band, lenScale: tier.lenScale }
       );
       cacheRef.current.set(el, { key, strands });
       return strands;
@@ -798,19 +823,21 @@ function FurHoverOverlay(props: {
         if (p && st.target) {
           const dx = s.x - p.x, dy = s.y - p.y;
           const d2 = dx * dx + dy * dy;
-          const radius = 118;
+          const radius = st.radius;
           if (d2 < radius * radius) {
             const fall = Math.exp(-d2 / (radius * radius * 0.42));
-            s.vx += p.vx * fall * 0.26 * comb;
-            s.vy += p.vy * fall * 0.26 * comb;
+            s.vx += p.vx * fall * st.sweep * comb;
+            s.vy += p.vy * fall * st.sweep * comb;
             const d = Math.sqrt(d2) || 1;
-            s.vx += (dx / d) * fall * 1.35 * comb;
-            s.vy += (dy / d) * fall * 1.35 * comb;
+            s.vx += (dx / d) * fall * st.force * comb;
+            s.vy += (dy / d) * fall * st.force * comb;
           }
         }
         s.vx += -s.ox * 0.045; s.vy += -s.oy * 0.045;
         s.vx *= 0.89; s.vy *= 0.89;
         s.ox += s.vx; s.oy += s.vy;
+        const od = Math.hypot(s.ox, s.oy);
+        if (od > st.maxDisp) { s.ox *= st.maxDisp / od; s.oy *= st.maxDisp / od; }
         energy += Math.abs(s.ox) + Math.abs(s.oy) + Math.abs(s.vx) + Math.abs(s.vy);
       }
       if (st.alpha > 0.02 && alive) {
@@ -842,8 +869,8 @@ function FurHoverOverlay(props: {
         st.w = 0; st.h = 0; /* force canvas resize in place() */
         const rect = el.getBoundingClientRect();
         st.pointer = {
-          x: clientX - rect.left + HOVER_MARGIN,
-          y: clientY - rect.top + HOVER_MARGIN,
+          x: clientX - rect.left + st.margin,
+          y: clientY - rect.top + st.margin,
           vx: 0, vy: 0,
         };
         wake();
@@ -861,13 +888,13 @@ function FurHoverOverlay(props: {
       }
       if (!el) return;
       const rect = el.getBoundingClientRect();
-      const x = e.clientX - rect.left + HOVER_MARGIN;
-      const y = e.clientY - rect.top + HOVER_MARGIN;
+      const x = e.clientX - rect.left + st.margin;
+      const y = e.clientY - rect.top + st.margin;
       const prev = st.pointer;
       st.pointer = {
         x, y,
-        vx: prev ? Math.max(-26, Math.min(26, x - prev.x)) : 0,
-        vy: prev ? Math.max(-26, Math.min(26, y - prev.y)) : 0,
+        vx: prev ? Math.max(-18, Math.min(18, x - prev.x)) : 0,
+        vy: prev ? Math.max(-18, Math.min(18, y - prev.y)) : 0,
       };
       wake();
     };
