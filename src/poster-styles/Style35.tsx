@@ -1,67 +1,60 @@
 import Head from "next/head";
-import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from "react";
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ABOUT,
   BLOGPOSTS,
   EDUCATION,
   LANDING,
   PRODUCTS,
-  TECHSTACK,
 } from "../data/portfolio.data";
 import { FavoritesFooter, StylePager } from "./StylePager";
 import styles from "../../styles/Style35.module.css";
 
-/* Style 35, plush portfolio.
-   Furry components over a procedural velvet ground. Design decisions,
-   by the designated skills:
-   - charles-create-graphics: no catalogue look fits a furry screen, and
-     the skill says never fake one, so no look is claimed. Its one useful
-     rule here is material honesty: fur is a material, not a costume.
-   - charles-design-principles: one warm temperature, type by role, glass
-     is blur plus saturate (principle 9), text at least 4.5:1 on its real
-     surface, so no naked text ever sits on fur or velvet. Every word is
-     on a glass or solid panel. Fur carries shape, edges and buttons.
-   - charles-ux-animation: combing answers the pointer at once, springs
-     back with follow-through, sleeps at idle, and stops entirely under
-     prefers-reduced-motion, leaving still fur. Press scales to 0.97.
-   - charles-polish: hit areas at least 44px, visible focus rings, one
-     radius family, layered shadows tinted toward the ground hue.
-   - charles-unreasonable-craft: the signature moment is petting the
-     hero pelt and watching the pile part and settle.
-   Backgrounds use the height-field technique: a noise field sets pile
-   lean, shading is the height gradient dotted with the light, mapped
-   through a dark to base to highlight ramp. Quilted gets puffy diamond
-   cells, recessed seams, stitch dashes, button depressions at the
-   intersections and per-cell variation. */
+/* Style 35 v2, plush portfolio, full redo after v1 rejection.
+   V1 failed on excess: fur everywhere, garish teal and pink, opaque
+   slabs, weak hierarchy. V2 is restraint, designed against the
+   screenshot critique point by point:
+   - charles-create-graphics: no catalogue look is claimed for a furry
+     screen. Material honesty only: fur is a material, not a costume.
+   - charles-design-principles: one warm temperature (burgundy, cream,
+     tan), few alignment lines, type by role (serif display, sans body,
+     tracked caps labels), glass is blur plus saturate with a visible
+     edge highlight, text at least 4.5:1 on its real surface. No naked
+     text on fur or velvet, ever.
+   - charles-ux-animation: one signature motion, petting the hero pelt.
+     Combing answers at once, springs back, sleeps at idle, stops under
+     prefers-reduced-motion. Press scales to 0.97. Config panel is
+     closed by default and never crowds the hero.
+   - charles-polish: weakest thing named first (the fur), then fixed:
+     clumped strands, varied length, dense shadowed undercoat, soft
+     volume, irregular silhouette. Hit areas 44px, focus rings, one
+     radius family, shadows tinted toward burgundy.
+   - charles-unreasonable-craft: one moment people screenshot, a cream
+     pelt on burgundy velvet that parts under the hand. Everything else
+     is quiet so that moment lands.
+   Backgrounds: height-field generation. A noise field sets pile lean,
+   shading is the height gradient dotted with the light, mapped through
+   a dark to base to highlight ramp, seamless by wrapping noise. */
 
 type BgType = "plain" | "brushed" | "striped" | "quilted";
 type FurColors = { root: string; mid: string; tip: string };
 
 const FUR_COLORWAYS: { name: string; colors: FurColors }[] = [
+  { name: "Cream", colors: { root: "#6e5233", mid: "#b28c5c", tip: "#ecd9b8" } },
   { name: "Pink", colors: { root: "#8e2f52", mid: "#e56b9a", tip: "#ffc2d6" } },
   { name: "Green", colors: { root: "#14532d", mid: "#2f9e5f", tip: "#a7e8bd" } },
   { name: "Orange", colors: { root: "#8a3b12", mid: "#e8762c", tip: "#ffc79a" } },
-  { name: "Beige", colors: { root: "#8a6f4d", mid: "#c9a876", tip: "#f0e0c2" } },
   { name: "Burgundy", colors: { root: "#3d0a1a", mid: "#7a1e3c", tip: "#c26a8a" } },
   { name: "Navy", colors: { root: "#101a3d", mid: "#2c3f7d", tip: "#8fa3d9" } },
 ];
 
-const BG_SWATCHES = [
-  "#5e1226",
-  "#174a52",
-  "#151f45",
-  "#0f4a35",
-  "#4a2c14",
-  "#2b2b30",
-  "#6d0f1c",
-  "#3d2c4e",
+const BG_SWATCHES = ["#5a1226", "#3d0a1a", "#174a52", "#151f45", "#0f4a35", "#4a2c14", "#2a2a30"];
+const BG_TYPES: { id: BgType; label: string }[] = [
+  { id: "plain", label: "Plain velvet" },
+  { id: "brushed", label: "Brushed" },
+  { id: "striped", label: "Striped" },
+  { id: "quilted", label: "Quilted" },
 ];
 
 type Config = {
@@ -73,211 +66,165 @@ type Config = {
   comb: number;
   glass: number;
   glassDark: boolean;
-  bgScale: number;
   shine: number;
+  scale: number;
 };
 
-const DEFAULT_CONFIG: Config = {
-  bg: "quilted",
-  bgColor: "#174a52",
+const DEFAULTS: Config = {
+  bg: "plain",
+  bgColor: "#5a1226",
   fur: 0,
-  pile: 26,
+  pile: 1,
   density: 1,
   comb: 1,
-  glass: 0.72,
-  glassDark: true,
-  bgScale: 1,
-  shine: 0.6,
+  glass: 0.8,
+  glassDark: false,
+  shine: 0.55,
+  scale: 1,
 };
 
-/* ---------- small color and noise helpers ---------- */
+/* ---------- small utilities ---------- */
 
-function hexToRgb(hex: string): [number, number, number] {
-  const n = parseInt(hex.replace("#", ""), 16);
+function mulberry(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function hexRgb(hex: string): [number, number, number] {
+  const n = parseInt(hex.slice(1), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
-function mixRgb(
-  a: [number, number, number],
-  b: [number, number, number],
-  t: number
-): [number, number, number] {
-  return [
-    a[0] + (b[0] - a[0]) * t,
-    a[1] + (b[1] - a[1]) * t,
-    a[2] + (b[2] - a[2]) * t,
-  ];
+function mix(a: [number, number, number], b: [number, number, number], t: number): [number, number, number] {
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 }
 
-function rgba(c: [number, number, number], alpha: number): string {
-  return `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${alpha})`;
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+const smooth = (t: number) => t * t * (3 - 2 * t);
+
+/* Wrapping value noise: lattice indices wrap, so tiles are seamless. */
+function makeNoise(seed: number, period: number) {
+  const rand = mulberry(seed);
+  const grid = new Float32Array(period * period);
+  for (let i = 0; i < grid.length; i++) grid[i] = rand();
+  return (x: number, y: number) => {
+    const xi = Math.floor(x), yi = Math.floor(y);
+    const xf = x - xi, yf = y - yi;
+    const w = (i: number) => ((i % period) + period) % period;
+    const v00 = grid[w(yi) * period + w(xi)];
+    const v10 = grid[w(yi) * period + w(xi + 1)];
+    const v01 = grid[w(yi + 1) * period + w(xi)];
+    const v11 = grid[w(yi + 1) * period + w(xi + 1)];
+    const u = smooth(xf), v = smooth(yf);
+    return v00 + (v10 - v00) * u + (v01 - v00) * v + (v00 - v10 - v01 + v11) * u * v;
+  };
 }
 
-/* Seeded hash so every surface is stable between renders. */
-function hash2(x: number, y: number, seed: number): number {
-  let h = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453;
-  h = h - Math.floor(h);
-  return h;
+/* Periodic fbm: each octave lattice wraps at its own cycle count, so
+   u=0 and u=1 meet exactly and tiles are truly seamless. */
+const noiseCache = new Map<string, (x: number, y: number) => number>();
+function cachedNoise(seed: number, period: number) {
+  const key = `${seed}:${period}`;
+  let n = noiseCache.get(key);
+  if (!n) { n = makeNoise(seed, period); noiseCache.set(key, n); }
+  return n;
 }
 
-/* Wrapping value noise: the lattice wraps at the given period so the
-   tile is mathematically seamless. */
-function valueNoise(
-  x: number,
-  y: number,
-  periodX: number,
-  periodY: number,
-  seed: number
-): number {
-  const xi = Math.floor(x);
-  const yi = Math.floor(y);
-  const xf = x - xi;
-  const yf = y - yi;
-  const sx = xf * xf * (3 - 2 * xf);
-  const sy = yf * yf * (3 - 2 * yf);
-  const wrap = (v: number, p: number) => ((v % p) + p) % p;
-  const a = hash2(wrap(xi, periodX), wrap(yi, periodY), seed);
-  const b = hash2(wrap(xi + 1, periodX), wrap(yi, periodY), seed);
-  const c = hash2(wrap(xi, periodX), wrap(yi + 1, periodY), seed);
-  const d = hash2(wrap(xi + 1, periodX), wrap(yi + 1, periodY), seed);
-  return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
-}
-
-function fbm(
-  x: number,
-  y: number,
-  period: number,
-  seed: number,
-  octaves: number
-): number {
-  let sum = 0;
-  let amp = 0.5;
-  let freq = 1;
-  let norm = 0;
-  for (let i = 0; i < octaves; i++) {
-    sum += amp * valueNoise(x * freq, y * freq, period * freq, period * freq, seed + i * 13);
-    norm += amp;
-    amp *= 0.5;
-    freq *= 2;
+function fbm(seed: number, u: number, v: number, cycles: number, octaves: number, stretchY = 1) {
+  let sum = 0, amp = 0.5, norm = 0;
+  for (let o = 0; o < octaves; o++) {
+    const cyc = Math.max(1, Math.round(cycles * Math.pow(2, o)));
+    const cycY = Math.max(1, Math.round(cycles * stretchY * Math.pow(2, o)));
+    const noise = cachedNoise(seed + o * 131, Math.max(cyc, cycY));
+    sum += amp * noise(u * cyc, v * cycY);
+    norm += amp; amp *= 0.5;
   }
   return sum / norm;
 }
 
-/* ---------- procedural velvet background ---------- */
+/* ---------- velvet background generator ---------- */
 
-/* Height field h(x,y) in tile space, 0..1-ish. One field per fabric;
-   shading, seams and stitches all derive from it. */
-function heightAt(
-  bg: BgType,
-  x: number,
-  y: number,
-  size: number,
-  scale: number
-): number {
-  const u = x / size;
-  const v = y / size;
-  if (bg === "plain") {
-    const lean = fbm(u * 4 * scale, v * 4 * scale, 4 * scale, 7, 4);
-    const streak = valueNoise(u * 90 * scale, v * 6 * scale, 90 * scale, 6 * scale, 21);
-    return lean * 0.85 + streak * 0.15;
-  }
-  if (bg === "brushed") {
-    const bands = fbm(u * 3 * scale, v * 14 * scale, 3 * scale, 31, 3);
-    const stroke = valueNoise(u * 160 * scale, v * 10 * scale, 160 * scale, 10 * scale, 47);
-    return bands * 0.7 + stroke * 0.3;
-  }
-  if (bg === "striped") {
-    const stripes = 8 * scale;
-    const band = 0.5 + 0.5 * Math.sin(u * Math.PI * 2 * stripes);
-    const lean = fbm(u * 5 * scale, v * 5 * scale, 5 * scale, 53, 4);
-    const grain = valueNoise(u * 120 * scale, v * 8 * scale, 120 * scale, 8 * scale, 59);
-    return band * 0.55 + lean * 0.35 + grain * 0.1;
-  }
-  /* Quilted: diamond lattice. Cells puff up between recessed seams,
-     buttons pull the cloth down at intersections, each cell varies a
-     little so no two cushions catch light the same way. */
-  const cells = 4 * scale;
-  const du = (u + v) * cells;
-  const dv = (u - v) * cells;
-  const fu = du - Math.floor(du);
-  const fv = dv - Math.floor(dv);
-  const seamDist = Math.min(fu, 1 - fu, fv, 1 - fv);
-  const puff = Math.pow(Math.sin(Math.PI * Math.min(seamDist * 2, 1)), 0.65);
-  const cellVar = 0.9 + hash2(Math.floor(du), Math.floor(dv), 97) * 0.2;
-  const buttonDist = Math.hypot(
-    Math.min(fu, 1 - fu),
-    Math.min(fv, 1 - fv)
-  );
-  const button = Math.exp(-buttonDist * buttonDist * 90) * 0.55;
-  const wrinkle =
-    fbm(u * 10 * scale, v * 10 * scale, 10 * scale, 61, 3) * 0.12;
-  return puff * cellVar - button + wrinkle;
-}
-
-/* Stitch dashes run parallel to the quilt seams, inset from them.
-   Returns 1 on a stitch, 0 elsewhere. */
-function stitchAt(x: number, y: number, size: number, scale: number): number {
-  const u = x / size;
-  const v = y / size;
-  const cells = 4 * scale;
-  const du = (u + v) * cells;
-  const dv = (u - v) * cells;
-  const fu = du - Math.floor(du);
-  const fv = dv - Math.floor(dv);
-  const inset = 0.07;
-  const nearU = Math.abs(Math.min(fu, 1 - fu) - inset) < 0.012;
-  const nearV = Math.abs(Math.min(fv, 1 - fv) - inset) < 0.012;
-  if (!nearU && !nearV) return 0;
-  const along = nearU ? dv : du;
-  const dash = along * 14 - Math.floor(along * 14);
-  return dash < 0.55 ? 1 : 0;
-}
-
-function generateBackground(config: Config): string {
-  const size = 640;
+function generateBackground(cfg: Config): string {
+  const S = 512;
   const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
+  canvas.width = S; canvas.height = S;
   const ctx = canvas.getContext("2d");
   if (!ctx) return "";
-  const img = ctx.createImageData(size, size);
-  const base = hexToRgb(config.bgColor);
-  const dark = mixRgb(base, [0, 0, 0], 0.62);
-  const light = mixRgb(base, [255, 255, 255], 0.5);
-  const lightDir: [number, number] = [-0.65, -0.76];
-  const scale = Math.max(1, Math.round(config.bgScale));
-  const eps = 1.5;
+  const img = ctx.createImageData(S, S);
+  const base = hexRgb(cfg.bgColor);
+  const dark = mix(base, [8, 2, 5], 0.55);
+  const light = mix(base, [255, 225, 215], 0.34);
+  const sc = cfg.scale;
+  const shine = cfg.shine;
 
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const h = heightAt(config.bg, x, y, size, scale);
-      const hx =
-        heightAt(config.bg, (x + eps) % size, y, size, scale) -
-        heightAt(config.bg, (x - eps + size) % size, y, size, scale);
-      const hy =
-        heightAt(config.bg, x, (y + eps) % size, size, scale) -
-        heightAt(config.bg, x, (y - eps + size) % size, size, scale);
-      const slope = hx * lightDir[0] + hy * lightDir[1];
-      let t = 0.5 + slope * (2.2 + config.shine * 3.4) + (h - 0.5) * 0.35;
-      /* Fine pile grain, kept subtle so it never reads as speckle. */
-      const grain =
-        valueNoise(x * 0.9, y * 0.9, size, size, 113) - 0.5;
-      t += grain * 0.07;
-      t = Math.max(0, Math.min(1, t));
-      let color =
-        t < 0.5
-          ? mixRgb(dark, base, t * 2)
-          : mixRgb(base, light, (t - 0.5) * 2);
-      if (config.bg === "quilted") {
-        const stitch = stitchAt(x, y, size, scale);
-        if (stitch > 0) {
-          color = mixRgb(color, [255, 246, 230], 0.35);
-        }
+  const height = (u: number, v: number): number => {
+    if (cfg.bg === "plain") {
+      const mottle = fbm(1234, u, v, Math.round(5 * sc), 4);
+      const streak = fbm(987, u, v, Math.round(48 * sc), 2, 0.12);
+      return mottle * 0.86 + streak * 0.14;
+    }
+    if (cfg.bg === "brushed") {
+      const band = fbm(1234, u, v, Math.round(3 * sc), 3, 7);
+      const streak = fbm(987, u, v, Math.round(4 * sc), 2, 30);
+      const mottle = fbm(555, u, v, Math.round(4 * sc), 3);
+      return band * 0.42 + streak * 0.34 + mottle * 0.24;
+    }
+    if (cfg.bg === "striped") {
+      const stripes = Math.max(2, Math.round(7 * sc));
+      const s = 0.5 + 0.5 * Math.cos(u * Math.PI * 2 * stripes);
+      const pile = fbm(987, u, v, Math.round(56 * sc), 2, 0.14);
+      const mottle = fbm(1234, u, v, Math.round(4 * sc), 3);
+      return Math.pow(s, 1.4) * 0.6 + pile * 0.16 + mottle * 0.24;
+    }
+    /* quilted: small soft diamonds, gentle puff, subtle seams */
+    const cells = Math.max(3, Math.round(8 * sc));
+    const du = (u + v) * cells, dv = (u - v) * cells;
+    const fu = Math.abs(((du % 1) + 1) % 1 - 0.5) * 2;
+    const fv = Math.abs(((dv % 1) + 1) % 1 - 0.5) * 2;
+    const puff = Math.cos(fu * Math.PI * 0.5) * Math.cos(fv * Math.PI * 0.5);
+    const cellId = Math.floor(du) * 31 + Math.floor(dv) * 17;
+    const cellVar = 0.92 + mulberry(cellId * 7919 + 13)() * 0.16;
+    const wrinkle = fbm(1234, u, v, Math.round(11 * sc), 3);
+    const pile = fbm(987, u, v, Math.round(60 * sc), 2, 0.16);
+    let h = Math.pow(Math.max(puff, 0), 0.65) * cellVar;
+    h = h * 0.82 + wrinkle * 0.12 + pile * 0.06;
+    const bd = Math.sqrt((1 - fu) * (1 - fu) + (1 - fv) * (1 - fv));
+    h -= Math.exp(-bd * bd * 60) * 0.35;
+    return h;
+  };
+
+  const eps = 1.5 / S;
+  for (let y = 0; y < S; y++) {
+    for (let x = 0; x < S; x++) {
+      const u = x / S, v = y / S;
+      const h = height(u, v);
+      const hx = height((u + eps) % 1, v) - height((u - eps + 1) % 1, v);
+      const hy = height(u, (v + eps) % 1) - height(u, (v - eps + 1) % 1);
+      const gradGain = cfg.bg === "quilted" ? 0.9 + shine * 1.1 : 1.5 + shine * 2.1;
+      let shade = clamp01(0.5 + (hx * -0.9 + hy * -0.9) * gradGain + (h - 0.5) * (0.5 + shine * 0.55));
+      if (cfg.bg === "plain") shade = 0.5 + (shade - 0.5) * 0.55;
+      let col = shade < 0.5 ? mix(dark, base, shade * 2) : mix(base, light, (shade - 0.5) * 2);
+      const grain = (fbm(555, u, v, 170, 1, 0.4) - 0.5) * 12;
+      if (cfg.bg === "quilted") {
+        const cells = Math.max(3, Math.round(8 * sc));
+        const du = (u + v) * cells, dv = (u - v) * cells;
+        const fu = Math.abs(((du % 1) + 1) % 1 - 0.5) * 2;
+        const fv = Math.abs(((dv % 1) + 1) % 1 - 0.5) * 2;
+        const inset = 0.86;
+        const onStitch =
+          (Math.abs(fu - inset) < 0.035 && Math.floor(dv * 14) % 2 === 0) ||
+          (Math.abs(fv - inset) < 0.035 && Math.floor(du * 14) % 2 === 0);
+        if (onStitch) col = mix(col, [255, 240, 225], 0.16);
       }
-      const i = (y * size + x) * 4;
-      img.data[i] = color[0];
-      img.data[i + 1] = color[1];
-      img.data[i + 2] = color[2];
+      const i = (y * S + x) * 4;
+      img.data[i] = clamp01((col[0] + grain) / 255) * 255;
+      img.data[i + 1] = clamp01((col[1] + grain) / 255) * 255;
+      img.data[i + 2] = clamp01((col[2] + grain) / 255) * 255;
       img.data[i + 3] = 255;
     }
   }
@@ -286,419 +233,336 @@ function generateBackground(config: Config): string {
 }
 
 /* ---------- fur engine ----------
-   Static bitmap on load. On hover the top layer wakes, combs with the
-   pointer, springs back with follow-through, then sleeps. The baked
-   undercoat never redraws strand by strand. Reduced motion leaves
-   still fur. */
+   Clumped strands over a dense shadowed undercoat. Static bitmap on
+   load, live combing layer on hover, springs back, sleeps at idle. */
 
 type Strand = {
-  x: number;
-  y: number;
-  angle: number;
-  length: number;
-  shade: number;
-  width: number;
-  ox: number;
-  oy: number;
-  vx: number;
-  vy: number;
-  live: boolean;
+  x: number; y: number;
+  dx: number; dy: number;
+  len: number; curl: number; width: number; tone: number;
+  ox: number; oy: number; vx: number; vy: number;
 };
 
-type FurProps = {
+type FurShape = "blob" | "pill" | "strip";
+
+function blobRadius(angle: number, seed: number) {
+  const n = makeNoise(seed, 16);
+  const t = (angle / (Math.PI * 2)) * 8;
+  return 0.86 + n(t, 3.7) * 0.22;
+}
+
+function buildStrands(
+  w: number, h: number, shape: FurShape, count: number, pile: number, seed: number
+): Strand[] {
+  const rand = mulberry(seed);
+  const strands: Strand[] = [];
+  const cx = w / 2, cy = h / 2;
+  const clumps: { x: number; y: number; ang: number; len: number; tone: number }[] = [];
+  const clumpCount = Math.max(24, Math.floor(count / 26));
+  for (let i = 0; i < clumpCount; i++) {
+    let x = 0, y = 0, ok = false;
+    for (let tries = 0; tries < 40 && !ok; tries++) {
+      x = rand() * w; y = rand() * h;
+      if (shape === "blob") {
+        const dx = (x - cx) / (w / 2), dy = (y - cy) / (h / 2);
+        const r = Math.sqrt(dx * dx + dy * dy);
+        ok = r < blobRadius(Math.atan2(dy, dx), seed) * 0.96;
+      } else if (shape === "pill") {
+        const r = h / 2;
+        const qx = Math.max(r, Math.min(w - r, x));
+        ok = Math.hypot(x - qx, y - cy) < r * 0.94;
+      } else {
+        ok = y > h * 0.14 && y < h * 0.86;
+      }
+    }
+    if (!ok) continue;
+    const outward = Math.atan2(y - cy, x - cx);
+    const down = Math.PI / 2;
+    const ang = shape === "blob"
+      ? outward * 0.45 + down * 0.55 + (rand() - 0.5) * 0.7
+      : down + (rand() - 0.5) * 1.1;
+    clumps.push({
+      x, y, ang,
+      len: (0.55 + Math.pow(rand(), 1.6) * 1.15) * pile,
+      tone: rand(),
+    });
+  }
+  for (let i = 0; i < count; i++) {
+    const c = clumps[Math.floor(rand() * clumps.length)];
+    if (!c) break;
+    const spread = shape === "blob" ? 17 : 10;
+    const x = c.x + (rand() - 0.5) * spread;
+    const y = c.y + (rand() - 0.5) * spread;
+    const ang = c.ang + (rand() - 0.5) * 0.55;
+    const baseLen = shape === "blob" ? 19 : shape === "pill" ? 11 : 14;
+    strands.push({
+      x, y,
+      dx: Math.cos(ang), dy: Math.sin(ang),
+      len: baseLen * c.len * (0.5 + rand() * 0.9),
+      curl: (rand() - 0.5) * 0.9,
+      width: 2.0 + rand() * 2.6,
+      tone: clamp01(c.tone + (rand() - 0.5) * 0.35),
+      ox: 0, oy: 0, vx: 0, vy: 0,
+    });
+  }
+  if (shape === "blob") {
+    /* fringe along the silhouette so no smooth core arc shows */
+    for (let i = 0; i < 340; i++) {
+      const a = rand() * Math.PI * 2;
+      const r = blobRadius(a, seed) * (0.9 + rand() * 0.08);
+      const x = cx + Math.cos(a) * (w / 2) * r;
+      const y = cy + Math.sin(a) * (h / 2) * r;
+      const ang = a * 0.55 + (Math.PI / 2) * 0.45 + (rand() - 0.5) * 0.6;
+      strands.push({
+        x, y, dx: Math.cos(ang), dy: Math.sin(ang),
+        len: 19 * pile * (0.6 + rand() * 0.9),
+        curl: (rand() - 0.5) * 0.9,
+        width: 2.0 + rand() * 2.4,
+        tone: rand(),
+        ox: 0, oy: 0, vx: 0, vy: 0,
+      });
+    }
+  }
+  /* sort by tone so darker strands sit under brighter ones */
+  strands.sort((a, b) => a.tone - b.tone);
+  return strands;
+}
+
+function drawStrand(
+  ctx: CanvasRenderingContext2D, s: Strand, colors: FurColors,
+  alpha: number, darkening: number
+) {
+  const ex = s.x + s.dx * s.len + s.ox;
+  const ey = s.y + s.dy * s.len + s.oy;
+  const px = -s.dy, py = s.dx;
+  const mx = s.x + s.dx * s.len * 0.5 + px * s.curl * s.len * 0.22 + s.ox * 0.45;
+  const my = s.y + s.dy * s.len * 0.5 + py * s.curl * s.len * 0.22 + s.oy * 0.45;
+  const grad = ctx.createLinearGradient(s.x, s.y, ex, ey);
+  const root = hexRgb(colors.root), mid = hexRgb(colors.mid), tip = hexRgb(colors.tip);
+  const t = s.tone;
+  const c0 = mix(root, mid, t * 0.35);
+  const c1 = mix(mid, tip, 0.25 + t * 0.55);
+  const c2 = mix(tip, [255, 255, 255], t * 0.25);
+  const rgba = (c: [number, number, number], a: number) =>
+    `rgba(${Math.round(c[0] * darkening)},${Math.round(c[1] * darkening)},${Math.round(c[2] * darkening)},${a})`;
+  grad.addColorStop(0, rgba(c0, alpha));
+  grad.addColorStop(0.55, rgba(c1, alpha));
+  grad.addColorStop(1, rgba(c2, alpha * 0.92));
+  ctx.strokeStyle = grad;
+  ctx.lineWidth = s.width;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(s.x, s.y);
+  ctx.quadraticCurveTo(mx, my, ex, ey);
+  ctx.stroke();
+}
+
+function FurCanvas(props: {
+  shape: FurShape;
+  width: number;
+  height: number;
   colors: FurColors;
   pile: number;
   density: number;
   comb: number;
   seed: number;
-  radius: number;
   className?: string;
-  children?: ReactNode;
-};
-
-function insideRoundedRect(
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number
-): boolean {
-  if (x < 0 || y < 0 || x > w || y > h) return false;
-  const cx = Math.max(r, Math.min(w - r, x));
-  const cy = Math.max(r, Math.min(h - r, y));
-  return Math.hypot(x - cx, y - cy) <= r || (x >= r && x <= w - r) || (y >= r && y <= h - r);
-}
-
-export function FurFrame({
-  colors,
-  pile,
-  density,
-  comb,
-  seed,
-  radius,
-  className,
-  children,
-}: FurProps) {
-  const wrapRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const stateRef = useRef<{
-    strands: Strand[];
-    undercoat: HTMLCanvasElement | null;
-    w: number;
-    h: number;
-    raf: number;
-    pointer: { x: number; y: number; vx: number; vy: number; active: boolean };
-    reduced: boolean;
-  }>({
-    strands: [],
-    undercoat: null,
-    w: 0,
-    h: 0,
-    raf: 0,
-    pointer: { x: -999, y: -999, vx: 0, vy: 0, active: false },
-    reduced: false,
+  ariaLabel?: string;
+}) {
+  const baseRef = useRef<HTMLCanvasElement>(null);
+  const liveRef = useRef<HTMLCanvasElement>(null);
+  const stateRef = useRef<{ strands: Strand[]; raf: number; pointer: { x: number; y: number; vx: number; vy: number } | null }>({
+    strands: [], raf: 0, pointer: null,
   });
+  const { shape, width, height, colors, pile, density, comb, seed } = props;
 
-  const drawStrand = useCallback(
-    (ctx: CanvasRenderingContext2D, s: Strand, pad: number) => {
-      const root = hexToRgb(colors.root);
-      const mid = hexToRgb(colors.mid);
-      const tip = hexToRgb(colors.tip);
-      const baseColor =
-        s.shade < 0.5
-          ? mixRgb(root, mid, s.shade * 2)
-          : mixRgb(mid, tip, (s.shade - 0.5) * 2);
-      const bend = 0.35;
-      const tipAngle = s.angle + bend;
-      const x0 = s.x + pad;
-      const y0 = s.y + pad;
-      const x1 = x0 + Math.cos(s.angle) * s.length * 0.55 + s.ox * 0.4;
-      const y1 = y0 + Math.sin(s.angle) * s.length * 0.55 + s.oy * 0.4;
-      const x2 = x0 + Math.cos(tipAngle) * s.length + s.ox;
-      const y2 = y0 + Math.sin(tipAngle) * s.length + s.oy;
-      const grad = ctx.createLinearGradient(x0, y0, x2, y2);
-      grad.addColorStop(0, rgba(mixRgb(baseColor, root, 0.55), 0.95));
-      grad.addColorStop(1, rgba(mixRgb(baseColor, tip, 0.45), 0.95));
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = s.width;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(x0, y0);
-      ctx.quadraticCurveTo(x1, y1, x2, y2);
-      ctx.stroke();
-    },
-    [colors]
-  );
-
-  const build = useCallback(() => {
-    const wrap = wrapRef.current;
-    const canvas = canvasRef.current;
-    if (!wrap || !canvas) return;
-    const rect = wrap.getBoundingClientRect();
-    const w = Math.max(40, Math.round(rect.width));
-    const h = Math.max(40, Math.round(rect.height));
-    const pad = Math.ceil(pile * 1.15) + 6;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = (w + pad * 2) * dpr;
-    canvas.height = (h + pad * 2) * dpr;
-    canvas.style.width = `${w + pad * 2}px`;
-    canvas.style.height = `${h + pad * 2}px`;
-    canvas.style.left = `${-pad}px`;
-    canvas.style.top = `${-pad}px`;
-
-    /* Clumped strands: clump centers set local lean and shade so the
-       coat reads as tufts, not per-strand noise. */
-    const area = w * h;
-    const count = Math.round(
-      Math.min(4200, Math.max(260, area / 95)) * density
-    );
-    const clumps = Array.from({ length: 90 }, (_, i) => ({
-      x: hash2(i, seed, 3) * w,
-      y: hash2(i, seed, 5) * h,
-      lean: (hash2(i, seed, 7) - 0.5) * 0.9,
-      shade: hash2(i, seed, 11),
-    }));
-    const strands: Strand[] = [];
-    let guard = 0;
-    while (strands.length < count && guard < count * 30) {
-      guard++;
-      const i = strands.length + guard;
-      const x = hash2(i, seed, 17) * w;
-      const y = hash2(i, seed, 19) * h;
-      if (!insideRoundedRect(x, y, w, h, radius)) continue;
-      let nearest = clumps[0];
-      let best = Infinity;
-      for (const c of clumps) {
-        const d = (c.x - x) * (c.x - x) + (c.y - y) * (c.y - y);
-        if (d < best) {
-          best = d;
-          nearest = c;
-        }
-      }
-      /* Edge strands point outward so fringe spills past the silhouette.
-         Interior strands lean down and sideways like brushed pile. */
-      const edgeDist = Math.min(x, y, w - x, h - y);
-      let angle: number;
-      if (edgeDist < pile * 0.9) {
-        const dx = x - w / 2;
-        const dy = y - h / 2;
-        angle = Math.atan2(dy, dx) + (hash2(i, seed, 23) - 0.5) * 0.7;
-      } else {
-        angle =
-          Math.PI / 2 + nearest.lean + (hash2(i, seed, 29) - 0.5) * 0.55;
-      }
-      strands.push({
-        x,
-        y,
-        angle,
-        length: pile * (0.55 + hash2(i, seed, 31) * 0.75),
-        shade: Math.max(
-          0,
-          Math.min(1, nearest.shade * 0.7 + hash2(i, seed, 37) * 0.45)
-        ),
-        width: 1.3 + hash2(i, seed, 41) * 1.5,
-        ox: 0,
-        oy: 0,
-        vx: 0,
-        vy: 0,
-        live: hash2(i, seed, 43) < 0.42,
-      });
-    }
-    strands.sort((a, b) => a.shade - b.shade);
-
-    /* Bake the undercoat: solid core plus the non-live strands. */
-    const under = document.createElement("canvas");
-    under.width = canvas.width;
-    under.height = canvas.height;
-    const uctx = under.getContext("2d");
-    if (!uctx) return;
-    uctx.scale(dpr, dpr);
-    uctx.fillStyle = colors.root;
-    uctx.beginPath();
-    const r = Math.min(radius, w / 2, h / 2);
-    uctx.moveTo(pad + r, pad);
-    uctx.arcTo(pad + w, pad, pad + w, pad + h, r);
-    uctx.arcTo(pad + w, pad + h, pad, pad + h, r);
-    uctx.arcTo(pad, pad + h, pad, pad, r);
-    uctx.arcTo(pad, pad, pad + w, pad, r);
-    uctx.closePath();
-    uctx.fill();
-    for (const s of strands) {
-      if (!s.live) drawStrand(uctx, s, pad);
-    }
-
-    const st = stateRef.current;
-    st.strands = strands;
-    st.undercoat = under;
-    st.w = w;
-    st.h = h;
-    st.reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w + pad * 2, h + pad * 2);
-    ctx.drawImage(under, 0, 0, w + pad * 2, h + pad * 2);
-    for (const s of strands) {
-      if (s.live) drawStrand(ctx, s, pad);
-    }
-  }, [colors, density, drawStrand, pile, radius, seed]);
+  const count = useMemo(() => {
+    const area = width * height;
+    const base = shape === "blob" ? area / 17 : area / 14;
+    return Math.floor(base * density);
+  }, [width, height, shape, density]);
 
   useEffect(() => {
-    build();
-    const wrap = wrapRef.current;
-    if (!wrap || typeof ResizeObserver === "undefined") return;
-    let timer = 0;
-    const observer = new ResizeObserver(() => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(build, 160);
-    });
-    observer.observe(wrap);
-    return () => {
-      observer.disconnect();
-      window.clearTimeout(timer);
-      cancelAnimationFrame(stateRef.current.raf);
-    };
-  }, [build]);
-
-  const tick = useCallback(() => {
-    const canvas = canvasRef.current;
-    const st = stateRef.current;
-    if (!canvas || !st.undercoat) return;
-    const ctx = canvas.getContext("2d");
+    const base = baseRef.current;
+    if (!base) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (const c of [baseRef.current, liveRef.current]) {
+      if (c) { c.width = width * dpr; c.height = height * dpr; }
+    }
+    const ctx = base.getContext("2d");
     if (!ctx) return;
-    const pad = Math.ceil(pile * 1.15) + 6;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, st.w + pad * 2, st.h + pad * 2);
-    ctx.drawImage(st.undercoat, 0, 0, st.w + pad * 2, st.h + pad * 2);
+    ctx.clearRect(0, 0, width, height);
+
+    const strands = buildStrands(width, height, shape, count, pile, seed);
+    stateRef.current.strands = strands;
+
+    /* solid shadowed core under the pile */
+    ctx.save();
+    ctx.shadowColor = "rgba(20,4,10,0.55)";
+    ctx.shadowBlur = shape === "blob" ? 34 : 16;
+    ctx.shadowOffsetY = shape === "blob" ? 16 : 7;
+    const coreGrad = ctx.createRadialGradient(
+      width * 0.42, height * 0.36, 10, width / 2, height / 2, Math.max(width, height) * 0.62
+    );
+    coreGrad.addColorStop(0, colors.mid);
+    coreGrad.addColorStop(0.65, colors.root);
+    coreGrad.addColorStop(1, colors.root);
+    ctx.fillStyle = coreGrad;
+    ctx.beginPath();
+    if (shape === "blob") {
+      for (let i = 0; i <= 72; i++) {
+        const a = (i / 72) * Math.PI * 2;
+        const r = blobRadius(a, seed) * 0.93;
+        const x = width / 2 + Math.cos(a) * (width / 2) * r;
+        const y = height / 2 + Math.sin(a) * (height / 2) * r;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+    } else if (shape === "pill") {
+      ctx.roundRect(6, 6, width - 12, height - 12, (height - 12) / 2);
+    } else {
+      ctx.roundRect(2, height * 0.2, width - 4, height * 0.6, height * 0.3);
+    }
+    ctx.fill();
+    ctx.restore();
+
+    /* dense short undercoat, dark */
+    const under = buildStrands(width, height, shape, Math.floor(count * 1.15), pile * 0.5, seed + 41);
+    for (const s of under) drawStrand(ctx, s, colors, 0.9, 0.74);
+    /* main coat */
+    for (const s of strands) drawStrand(ctx, s, colors, 0.96, 1);
+    /* bright guard hairs on top */
+    const guard = strands.filter((_, i) => i % 7 === 0);
+    for (const s of guard) drawStrand(ctx, { ...s, len: s.len * 1.18, width: s.width * 0.7 }, colors, 0.9, 1.06);
+  }, [width, height, shape, count, pile, seed, colors]);
+
+  const animate = useCallback(() => {
+    const live = liveRef.current;
+    const st = stateRef.current;
+    if (!live) return;
+    const ctx = live.getContext("2d");
+    if (!ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
     let energy = 0;
     const p = st.pointer;
     for (const s of st.strands) {
-      if (!s.live) continue;
-      if (p.active) {
-        const dx = s.x - p.x;
-        const dy = s.y - p.y;
-        const dist = Math.hypot(dx, dy);
-        const reach = 110;
-        if (dist < reach) {
-          const fall = (1 - dist / reach) * comb;
-          s.vx += (p.vx * 0.55 + (dx / (dist + 1)) * 2.4) * fall;
-          s.vy += (p.vy * 0.55 + (dy / (dist + 1)) * 2.4) * fall;
+      if (p) {
+        const dx = s.x - p.x, dy = s.y - p.y;
+        const d2 = dx * dx + dy * dy;
+        const radius = shape === "blob" ? 120 : 70;
+        if (d2 < radius * radius) {
+          const fall = Math.exp(-d2 / (radius * radius * 0.42));
+          s.vx += p.vx * fall * 0.16 * comb;
+          s.vy += p.vy * fall * 0.16 * comb;
+          const d = Math.sqrt(d2) || 1;
+          s.vx += (dx / d) * fall * 0.7 * comb;
+          s.vy += (dy / d) * fall * 0.7 * comb;
         }
       }
-      /* Spring home with damping: follow-through, then sleep. */
-      s.vx += -s.ox * 0.045;
-      s.vy += -s.oy * 0.045;
-      s.vx *= 0.86;
-      s.vy *= 0.86;
-      s.ox += s.vx;
-      s.oy += s.vy;
-      energy += Math.abs(s.vx) + Math.abs(s.vy) + Math.abs(s.ox) * 0.02;
-      drawStrand(ctx, s, pad);
+      s.vx += -s.ox * 0.055; s.vy += -s.oy * 0.055;
+      s.vx *= 0.86; s.vy *= 0.86;
+      s.ox += s.vx; s.oy += s.vy;
+      energy += Math.abs(s.ox) + Math.abs(s.oy) + Math.abs(s.vx) + Math.abs(s.vy);
     }
-    p.vx *= 0.7;
-    p.vy *= 0.7;
-    if (p.active || energy > 0.6) {
-      st.raf = requestAnimationFrame(tick);
+    const top = st.strands.filter((_, i) => i % 3 !== 0);
+    for (const s of top) drawStrand(ctx, s, colors, 0.96, 1);
+    if (energy > 6 || p) {
+      st.raf = requestAnimationFrame(animate);
     } else {
+      ctx.clearRect(0, 0, width, height);
       st.raf = 0;
     }
-  }, [comb, drawStrand, pile]);
+  }, [width, height, shape, colors, comb]);
 
-  const wake = useCallback(() => {
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * width;
+    const y = ((e.clientY - rect.top) / rect.height) * height;
     const st = stateRef.current;
-    if (st.reduced || st.raf !== 0) return;
-    st.raf = requestAnimationFrame(tick);
-  }, [tick]);
-
-  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    const wrap = wrapRef.current;
-    if (!wrap) return;
-    const rect = wrap.getBoundingClientRect();
-    const st = stateRef.current;
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-    st.pointer.vx = x - st.pointer.x;
-    st.pointer.vy = y - st.pointer.y;
-    st.pointer.x = x;
-    st.pointer.y = y;
-    st.pointer.active = true;
-    wake();
+    const prev = st.pointer;
+    st.pointer = {
+      x, y,
+      vx: prev ? Math.max(-26, Math.min(26, x - prev.x)) : 0,
+      vy: prev ? Math.max(-26, Math.min(26, y - prev.y)) : 0,
+    };
+    if (!st.raf) st.raf = requestAnimationFrame(animate);
   };
 
   const onPointerLeave = () => {
-    stateRef.current.pointer.active = false;
-    wake();
+    stateRef.current.pointer = null;
+    if (!stateRef.current.raf) stateRef.current.raf = requestAnimationFrame(animate);
   };
+
+  useEffect(() => () => cancelAnimationFrame(stateRef.current.raf), []);
 
   return (
     <div
-      ref={wrapRef}
-      className={`${styles.furFrame} ${className || ""}`}
+      className={props.className}
+      style={{ position: "relative", width, height, maxWidth: "100%" }}
       onPointerMove={onPointerMove}
-      onPointerLeave={onPointerLeave}>
-      <canvas ref={canvasRef} className={styles.furCanvas} aria-hidden="true" />
-      <div className={styles.furContent}>{children}</div>
+      onPointerLeave={onPointerLeave}
+      role={props.ariaLabel ? "img" : undefined}
+      aria-label={props.ariaLabel}
+    >
+      <canvas ref={baseRef} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+      <canvas ref={liveRef} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }} />
     </div>
   );
 }
 
 /* ---------- page ---------- */
 
-const contactLinks = [
-  ["GitHub", ABOUT.LINKS.GITHUB],
-  ["LinkedIn", ABOUT.LINKS.LINKEDIN],
-  ["Resume", ABOUT.LINKS.RESUME],
-  ["Email", ABOUT.LINKS.EMAIL],
-  ["dev.to", ABOUT.LINKS.DEVDOTTO],
-] as const;
-
-function prettyTechName(name: string): string {
-  const names: Record<string, string> = {
-    nextdotjs: "Next.js",
-    nodedotjs: "Node.js",
-    socketdotio: "Socket.IO",
-    html5: "HTML5",
-    css3: "CSS3",
-    auth0: "Auth0",
-    amazonaws: "AWS",
-    d3dotjs: "D3.js",
-    digitalocean: "DigitalOcean",
-    mongodb: "MongoDB",
-    postgresql: "PostgreSQL",
-    microsoftazure: "Azure",
-    googlecloud: "Google Cloud",
-    visualstudiocode: "VS Code",
-    mui: "MUI",
-    tonejs: "Tone.js",
-  };
-  return names[name] || name.charAt(0).toUpperCase() + name.slice(1);
-}
+const STACK_LABELS: Record<string, string> = {
+  nextdotjs: "Next.js", react: "React", typescript: "TypeScript", javascript: "JavaScript",
+  tonejs: "Tone.js", socketdotio: "Socket.IO", docker: "Docker", digitalocean: "DigitalOcean",
+  figma: "Figma", github: "GitHub", css3: "CSS", postgresql: "PostgreSQL", express: "Express",
+  python: "Python", playwright: "Playwright", bootstrap: "Bootstrap", auth0: "Auth0", airtable: "Airtable", netlify: "Netlify",
+};
 
 export function StyleThirtyFive() {
-  const [config, setConfig] = useState<Config>(DEFAULT_CONFIG);
-  const [panelOpen, setPanelOpen] = useState(true);
-  const [bgImage, setBgImage] = useState("");
+  const [cfg, setCfg] = useState<Config>(DEFAULTS);
+  const [panelOpen, setPanelOpen] = useState(false);
+  const [bgUrl, setBgUrl] = useState("");
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem("style35-config");
-      if (raw) {
-        setConfig({ ...DEFAULT_CONFIG, ...JSON.parse(raw) });
-      }
-    } catch {
-      /* first visit */
-    }
+      const saved = window.localStorage.getItem("style35-v2-config");
+      if (saved) setCfg({ ...DEFAULTS, ...JSON.parse(saved) });
+    } catch { /* fresh defaults */ }
+  }, []);
+
+  const update = useCallback((patch: Partial<Config>) => {
+    setCfg((prev) => {
+      const next = { ...prev, ...patch };
+      try { window.localStorage.setItem("style35-v2-config", JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
   }, []);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setBgImage(generateBackground(config));
-      try {
-        window.localStorage.setItem("style35-config", JSON.stringify(config));
-      } catch {
-        /* storage unavailable */
-      }
-    }, 120);
-    return () => window.clearTimeout(timer);
-  }, [config]);
+    const t = window.setTimeout(() => setBgUrl(generateBackground(cfg)), 60);
+    return () => window.clearTimeout(t);
+  }, [cfg.bg, cfg.bgColor, cfg.shine, cfg.scale]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const update = useCallback((patch: Partial<Config>) => {
-    setConfig((prev) => ({ ...prev, ...patch }));
-  }, []);
-
-  const furColors = FUR_COLORWAYS[config.fur].colors;
-  const glassStyle = useMemo(
-    () =>
-      ({
-        "--glass-alpha": String(config.glass),
-      } as CSSProperties),
-    [config.glass]
-  );
-
-  const furProps = {
-    colors: furColors,
-    pile: config.pile,
-    density: config.density,
-    comb: config.comb,
-  };
+  const fur = FUR_COLORWAYS[cfg.fur].colors;
+  const pageStyle = {
+    backgroundColor: cfg.bgColor,
+    backgroundImage: bgUrl ? `url(${bgUrl})` : undefined,
+    ["--glass-alpha" as string]: cfg.glass,
+  } as CSSProperties;
+  const glassClass = cfg.glassDark ? styles.glassDark : styles.glassLight;
+  const aboutFirst = ABOUT.CONTENT1.split("\n\n")[0];
 
   return (
-    <div
-      className={`${styles.page} ${config.glassDark ? styles.glassDark : styles.glassLight}`}
-      style={{
-        ...glassStyle,
-        backgroundColor: config.bgColor,
-        backgroundImage: bgImage ? `url(${bgImage})` : undefined,
-      }}>
+    <div className={`${styles.page} ${glassClass}`} style={pageStyle}>
       <Head>
-        <title>{LANDING.NAME} · Style 35</title>
+        <title>{LANDING.NAME} · {LANDING.ROLE}</title>
         <meta name="description" content={LANDING.META_DESCRIPTION} />
       </Head>
-
       <StylePager currentStyle={35} />
 
       <header className={styles.topbar}>
@@ -706,265 +570,181 @@ export function StyleThirtyFive() {
           <strong>{LANDING.NAME}</strong>
           <span>{LANDING.ROLE}</span>
         </div>
-        <nav className={styles.topLinks} aria-label="Contact links">
-          {contactLinks.map(([label, href]) => (
-            <a key={label} className={styles.glassLink} href={href}>
-              {label}
-            </a>
-          ))}
+        <nav className={styles.topLinks} aria-label="Primary">
+          <a className={styles.glassLink} href="#work">Work</a>
+          <a className={styles.glassLink} href="#about">About</a>
+          <a className={styles.glassLink} href={ABOUT.LINKS.GITHUB} target="_blank" rel="noreferrer">GitHub</a>
+          <a className={styles.glassLink} href={ABOUT.LINKS.LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
+          <a className={styles.glassLink} href={ABOUT.LINKS.RESUME}>Resume</a>
         </nav>
       </header>
 
-      <main className={styles.main}>
+      <main className={styles.shell}>
         <section className={styles.hero}>
           <div className={`${styles.glassPanel} ${styles.heroText}`}>
-            <p className={styles.eyebrow}>Style 35 · Plush portfolio</p>
-            <h1>{LANDING.NAME}</h1>
-            <p className={styles.role}>{LANDING.ROLE}</p>
-            <p className={styles.lede}>
-              {LANDING.CONTENT} accessible, fast and thoughtfully written.
-              The fur is real canvas pile. Pet it. Every word sits on glass,
-              so nothing you read ever fights the fluff.
-            </p>
+            <p className={styles.eyebrow}>Senior software engineer · Fintech and AI</p>
+            <h1 className={styles.heroName}>{LANDING.NAME}</h1>
+            <p className={styles.heroLead}>{LANDING.META_DESCRIPTION}</p>
             <div className={styles.heroActions}>
-              <FurFrame {...furProps} seed={101} radius={999} className={styles.furButton}>
-                <a className={styles.furButtonLabel} href={ABOUT.LINKS.EMAIL}>
-                  Say hello
-                </a>
-              </FurFrame>
-              <FurFrame {...furProps} seed={103} radius={999} className={styles.furButton}>
-                <a className={styles.furButtonLabel} href="#work">
-                  See the work
-                </a>
-              </FurFrame>
+              <a className={styles.furButton} href="#work">
+                <FurCanvas shape="pill" width={196} height={64} colors={fur} pile={cfg.pile} density={cfg.density} comb={cfg.comb} seed={77} />
+                <span className={styles.furButtonLabel}>See the work</span>
+              </a>
+              <a className={styles.glassButton} href={ABOUT.LINKS.EMAIL}>Email me</a>
             </div>
+            <p className={styles.heroNote}>TypeScript, React and Node in production. The pelt is real code, pet it.</p>
           </div>
-          <FurFrame {...furProps} seed={107} radius={180} className={styles.heroPelt}>
-            <div className={styles.glassChip}>
-              <strong>Pet the pelt</strong>
-              <span>Static on load, alive on hover, asleep at idle.</span>
-            </div>
-          </FurFrame>
+          <figure className={styles.peltWrap}>
+            <FurCanvas
+              shape="blob" width={440} height={440} colors={fur}
+              pile={cfg.pile} density={cfg.density} comb={cfg.comb} seed={35}
+              ariaLabel="A cream plush pelt that parts under your pointer"
+            />
+            <figcaption className={styles.glassChipSmall}>Pet the pelt</figcaption>
+          </figure>
         </section>
 
+        <div className={styles.divider} aria-hidden="true">
+          <FurCanvas shape="strip" width={1120} height={54} colors={fur} pile={cfg.pile * 0.8} density={cfg.density * 0.8} comb={cfg.comb} seed={99} />
+        </div>
+
         <section id="work" className={styles.section}>
-          <div className={`${styles.glassPanel} ${styles.sectionHead}`}>
-            <h2>Work</h2>
-            <p>
-              {PRODUCTS.length} products, each in its own fur frame. The
-              words stay on glass. The edges do the showing off.
-            </p>
+          <div className={styles.sectionHead}>
+            <h2 className={styles.glassTitle}>Selected work</h2>
+            <p className={styles.glassChipSmall}>{PRODUCTS.length} products, shipped and live</p>
           </div>
           <div className={styles.grid}>
-            {PRODUCTS.map((product, index) => (
-              <FurFrame
-                key={product.TITLE}
-                {...furProps}
-                seed={200 + index * 7}
-                radius={36}
-                className={styles.cardFur}>
-                <article className={`${styles.glassPanel} ${styles.card}`}>
-                  <h3>{product.TITLE}</h3>
-                  {product.CONTENT.map((paragraph) => (
-                    <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+            {PRODUCTS.map((p) => (
+              <article key={p.TITLE} className={`${styles.glassPanel} ${styles.card}`}>
+                <h3 className={styles.cardTitle}>{p.TITLE}</h3>
+                <p className={styles.cardBody}>{p.CONTENT[0]}</p>
+                {p.CONTENT[1] ? <p className={styles.cardBodySoft}>{p.CONTENT[1]}</p> : null}
+                <ul className={styles.stack} aria-label={`${p.TITLE} stack`}>
+                  {p.STACK.slice(0, 6).map((s) => (
+                    <li key={s} className={styles.stackChip}>{STACK_LABELS[s] ?? s}</li>
                   ))}
-                  <ul className={styles.chips} aria-label="Stack">
-                    {product.STACK.map((tech) => (
-                      <li key={tech} className={styles.chip}>
-                        {prettyTechName(tech)}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className={styles.cardLinks}>
-                    {product.LINKS.LINK ? (
-                      <a className={styles.glassLink} href={product.LINKS.LINK}>
-                        Live
-                      </a>
-                    ) : null}
-                    {product.LINKS.CODE ? (
-                      <a className={styles.glassLink} href={product.LINKS.CODE}>
-                        Code
-                      </a>
-                    ) : null}
-                  </div>
-                </article>
-              </FurFrame>
+                </ul>
+                <div className={styles.cardLinks}>
+                  {p.LINKS.LINK ? <a className={styles.cardLink} href={p.LINKS.LINK} target="_blank" rel="noreferrer">Live site</a> : null}
+                  {p.LINKS.CODE ? <a className={styles.cardLink} href={p.LINKS.CODE} target="_blank" rel="noreferrer">Code</a> : null}
+                </div>
+              </article>
             ))}
           </div>
         </section>
 
-        <section className={styles.section}>
-          <div className={styles.twoCol}>
-            <div className={`${styles.glassPanel} ${styles.prose}`}>
-              <h2>About</h2>
-              {ABOUT.CONTENT1.split("\n\n").map((paragraph) => (
-                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-              ))}
-              <p className={styles.education}>
-                {EDUCATION.TITLE}. {EDUCATION.DEGREE}.
-              </p>
-            </div>
-            <div className={`${styles.glassPanel} ${styles.prose}`}>
-              <h2>Toolbox</h2>
-              <p>
-                {TECHSTACK.ICONS.length} tools in regular rotation. The
-                short version: TypeScript, React and Node in production,
-                with the rest close at hand.
-              </p>
-              <ul className={styles.chips} aria-label="Tech stack">
-                {TECHSTACK.ICONS.slice(0, 24).map((tech) => (
-                  <li key={tech} className={styles.chip}>
-                    {prettyTechName(tech)}
-                  </li>
-                ))}
-              </ul>
-              <h2 className={styles.subhead}>Writing</h2>
-              {BLOGPOSTS.map((post) => (
-                <p key={post.LINK}>
-                  <a className={styles.textLink} href={post.LINK}>
-                    {post.TITLE}
-                  </a>
+        <section id="about" className={styles.section}>
+          <div className={styles.aboutGrid}>
+            <article className={`${styles.glassPanel} ${styles.card}`}>
+              <p className={styles.eyebrow}>About</p>
+              <p className={styles.cardBody}>{aboutFirst}</p>
+              <p className={styles.cardBodySoft}>{EDUCATION.DEGREE}, {EDUCATION.TITLE}.</p>
+            </article>
+            <article className={`${styles.glassPanel} ${styles.card}`}>
+              <p className={styles.eyebrow}>Writing</p>
+              {BLOGPOSTS.map((b) => (
+                <p key={b.LINK} className={styles.cardBody}>
+                  <a className={styles.inlineLink} href={b.LINK} target="_blank" rel="noreferrer">{b.TITLE}</a>
                 </p>
               ))}
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.section}>
-          <FurFrame {...furProps} seed={307} radius={44} className={styles.ctaFur}>
-            <div className={`${styles.glassPanel} ${styles.cta}`}>
-              <h2>Looking for a company where I am challenged every day.</h2>
-              <p>If you are that company, let us talk.</p>
-              <div className={styles.heroActions}>
-                {contactLinks.map(([label, href]) => (
-                  <a key={label} className={styles.glassLink} href={href}>
-                    {label}
-                  </a>
-                ))}
+            </article>
+            <article className={`${styles.glassPanel} ${styles.card} ${styles.contactCard}`}>
+              <p className={styles.eyebrow}>Contact</p>
+              <h3 className={styles.cardTitle}>Let us talk</h3>
+              <p className={styles.cardBody}>Open to senior roles and interesting builds.</p>
+              <div className={styles.cardLinks}>
+                <a className={styles.cardLink} href={ABOUT.LINKS.EMAIL}>Email</a>
+                <a className={styles.cardLink} href={ABOUT.LINKS.LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
+                <a className={styles.cardLink} href={ABOUT.LINKS.GITHUB} target="_blank" rel="noreferrer">GitHub</a>
+                <a className={styles.cardLink} href={ABOUT.LINKS.RESUME}>Resume</a>
               </div>
-            </div>
-          </FurFrame>
+            </article>
+          </div>
         </section>
       </main>
 
-      <aside
-        className={`${styles.configPanel} ${panelOpen ? "" : styles.configClosed}`}
-        aria-label="Style 35 configuration">
-        <button
-          type="button"
-          className={styles.configToggle}
-          aria-expanded={panelOpen}
-          onClick={() => setPanelOpen((open) => !open)}>
-          {panelOpen ? "Hide controls" : "Fur controls"}
-        </button>
-        {panelOpen ? (
-          <div className={styles.configBody}>
-            <h2>Find your look</h2>
-            <fieldset>
-              <legend>Background</legend>
-              <div className={styles.optionRow}>
-                {(
-                  [
-                    ["plain", "Plain velvet"],
-                    ["brushed", "Brushed"],
-                    ["striped", "Striped"],
-                    ["quilted", "Quilted"],
-                  ] as [BgType, string][]
-                ).map(([value, label]) => (
-                  <button
-                    key={value}
-                    type="button"
-                    aria-pressed={config.bg === value}
-                    className={config.bg === value ? styles.optionActive : styles.option}
-                    onClick={() => update({ bg: value })}>
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-            <fieldset>
-              <legend>Background color</legend>
-              <div className={styles.swatchRow}>
-                {BG_SWATCHES.map((color) => (
-                  <button
-                    key={color}
-                    type="button"
-                    aria-label={`Background ${color}`}
-                    aria-pressed={config.bgColor === color}
-                    className={styles.swatch}
-                    style={{ backgroundColor: color }}
-                    onClick={() => update({ bgColor: color })}
-                  />
-                ))}
-                <input
-                  type="color"
-                  aria-label="Custom background color"
-                  value={config.bgColor}
-                  onChange={(event) => update({ bgColor: event.target.value })}
+      <button
+        type="button"
+        className={styles.configToggle}
+        aria-expanded={panelOpen}
+        onClick={() => setPanelOpen((o) => !o)}
+      >
+        {panelOpen ? "Close" : "Tune it"}
+      </button>
+
+      {panelOpen ? (
+        <aside className={`${styles.configPanel} ${glassClass}`} aria-label="Style 35 configuration">
+          <div className={styles.configHead}>
+            <strong>Style 35</strong>
+            <button type="button" className={styles.configReset} onClick={() => update(DEFAULTS)}>Reset</button>
+          </div>
+
+          <fieldset className={styles.configGroup}>
+            <legend>Background</legend>
+            <div className={styles.segRow}>
+              {BG_TYPES.map((t) => (
+                <button
+                  key={t.id} type="button"
+                  className={cfg.bg === t.id ? styles.segActive : styles.seg}
+                  aria-pressed={cfg.bg === t.id}
+                  onClick={() => update({ bg: t.id })}
+                >{t.label}</button>
+              ))}
+            </div>
+            <div className={styles.swatchRow}>
+              {BG_SWATCHES.map((c) => (
+                <button
+                  key={c} type="button" aria-label={`Background ${c}`}
+                  className={cfg.bgColor === c ? styles.swatchActive : styles.swatch}
+                  style={{ background: c }}
+                  onClick={() => update({ bgColor: c })}
                 />
-              </div>
-            </fieldset>
-            <fieldset>
-              <legend>Fur colorway</legend>
-              <div className={styles.optionRow}>
-                {FUR_COLORWAYS.map((way, index) => (
-                  <button
-                    key={way.name}
-                    type="button"
-                    aria-pressed={config.fur === index}
-                    className={config.fur === index ? styles.optionActive : styles.option}
-                    onClick={() => update({ fur: index })}>
-                    <span
-                      className={styles.furDot}
-                      style={{ backgroundColor: way.colors.mid }}
-                      aria-hidden="true"
-                    />
-                    {way.name}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-            {(
-              [
-                ["pile", "Pile length", 12, 44, 1],
-                ["density", "Fur density", 0.4, 1.8, 0.1],
-                ["comb", "Comb strength", 0, 2, 0.1],
-                ["glass", "Glass opacity", 0.35, 0.95, 0.01],
-                ["shine", "Velvet shine", 0, 1, 0.05],
-                ["bgScale", "Pattern scale", 1, 3, 1],
-              ] as [keyof Config, string, number, number, number][]
-            ).map(([key, label, min, max, step]) => (
-              <label key={key} className={styles.sliderRow}>
-                <span>{label}</span>
-                <input
-                  type="range"
-                  min={min}
-                  max={max}
-                  step={step}
-                  value={config[key] as number}
-                  onChange={(event) =>
-                    update({ [key]: Number(event.target.value) } as Partial<Config>)
-                  }
-                />
+              ))}
+              <label className={styles.swatchCustom} style={{ background: cfg.bgColor }} aria-label="Custom background color">
+                <input type="color" value={cfg.bgColor} onChange={(e) => update({ bgColor: e.target.value })} />
               </label>
-            ))}
-            <label className={styles.sliderRow}>
-              <span>Dark glass</span>
+            </div>
+          </fieldset>
+
+          <fieldset className={styles.configGroup}>
+            <legend>Fur</legend>
+            <div className={styles.swatchRow}>
+              {FUR_COLORWAYS.map((f, i) => (
+                <button
+                  key={f.name} type="button" aria-label={`${f.name} fur`}
+                  title={f.name}
+                  className={cfg.fur === i ? styles.swatchActive : styles.swatch}
+                  style={{ background: `linear-gradient(135deg, ${f.colors.root}, ${f.colors.mid} 55%, ${f.colors.tip})` }}
+                  onClick={() => update({ fur: i })}
+                />
+              ))}
+            </div>
+            <p className={styles.configValue}>{FUR_COLORWAYS[cfg.fur].name}</p>
+          </fieldset>
+
+          {([
+            ["Pile length", "pile", 0.5, 1.8, 0.05],
+            ["Fur density", "density", 0.5, 1.7, 0.05],
+            ["Comb strength", "comb", 0, 2, 0.05],
+            ["Velvet shine", "shine", 0, 1, 0.05],
+            ["Pattern scale", "scale", 0.6, 1.8, 0.05],
+            ["Glass opacity", "glass", 0.45, 0.95, 0.01],
+          ] as const).map(([label, key, min, max, step]) => (
+            <label key={key} className={styles.sliderRow}>
+              <span>{label}</span>
               <input
-                type="checkbox"
-                checked={config.glassDark}
-                onChange={(event) => update({ glassDark: event.target.checked })}
+                type="range" min={min} max={max} step={step} value={cfg[key]}
+                onChange={(e) => update({ [key]: Number(e.target.value) } as Partial<Config>)}
               />
             </label>
-            <button
-              type="button"
-              className={styles.option}
-              onClick={() => setConfig(DEFAULT_CONFIG)}>
-              Reset to quilted pink
-            </button>
+          ))}
+
+          <div className={styles.segRow}>
+            <button type="button" className={!cfg.glassDark ? styles.segActive : styles.seg} aria-pressed={!cfg.glassDark} onClick={() => update({ glassDark: false })}>Light glass</button>
+            <button type="button" className={cfg.glassDark ? styles.segActive : styles.seg} aria-pressed={cfg.glassDark} onClick={() => update({ glassDark: true })}>Dark glass</button>
           </div>
-        ) : null}
-      </aside>
+        </aside>
+      ) : null}
 
       <FavoritesFooter />
     </div>
