@@ -960,6 +960,7 @@ function FurHoverOverlay(props: {
    variants only pick existing classes, so visuals are unchanged. */
 
 type FurPaneProps = {
+  key?: string;
   as?: "div" | "article" | "aside";
   size?: "hero" | "card" | "panel";
   className?: string;
@@ -1021,6 +1022,7 @@ function FurPill({ as = "div", size = "md", href, target, rel, type, ariaExpande
 }
 
 type FurChipProps = {
+  key?: string;
   variant?: "chip" | "seg" | "segActive";
   ariaPressed?: boolean;
   onClick?: () => void;
