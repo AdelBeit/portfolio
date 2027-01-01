@@ -1,4 +1,5 @@
 import Head from "next/head";
+import type React from "react";
 import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -1007,12 +1008,13 @@ function FurPill({ as = "div", size = "md", href, target, rel, type, ariaExpande
     reset: styles.pillLabelSmall,
   }[size];
   const plain = size === "title" || size === "name";
+  const tagProps = {
+    className: plain ? styles.furPill : outer,
+    href, target, rel, type,
+    "aria-expanded": ariaExpanded, onClick,
+  } as React.HTMLAttributes<HTMLDivElement>;
   return (
-    <Tag
-      className={plain ? styles.furPill : outer}
-      href={href} target={target} rel={rel} type={type}
-      aria-expanded={ariaExpanded} onClick={onClick}
-    >
+    <Tag {...tagProps}>
       <span className={label}>{children}</span>
     </Tag>
   );
