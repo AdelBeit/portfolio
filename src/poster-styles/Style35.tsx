@@ -11,19 +11,25 @@ import {
 import { FavoritesFooter, StylePager } from "./StylePager";
 import styles from "../../styles/Style35.module.css";
 
-/* Style 35 v6. User verdict on v5: hero circle nice and fluffy, rest
-   bad, laggy, component fibers hit an invisible square bounding box.
-   V6: every button and pane edge looks like the pelt edge.
+/* Style 35 v7. User verdict on v6: looks better, but nothing is
+   interactive on hover except the big pelt ball top right.
+   V7: static on load, dynamic on hover, everywhere.
    - Shared baked fur sprites with alpha fringe (pane, pill, strip),
      generated once per colorway. Fur layer is larger than the
      component (negative inset), overflow visible, pointer-events
      none, strands thin and fade at tips, never cut at a straight
      line. No flat tan frame band: fur starts under the glass and
      spills out.
-   - Performance: 2 canvases total (hero pelt base plus live layer),
-     nothing runs per frame at idle, zero backdrop-filter (translucent
-     solid glass), capped DPR, cached backgrounds, sprite and
-     background generation deferred past first paint and debounced.
+   - One reusable live canvas overlay moves to whichever button or
+     pane is hovered. Fibers part and comb away from the pointer,
+     press flattens, springs back on leave. Only the hovered
+     component animates; the loop sleeps after settle. Strand sets
+     are cached per element, so re-hovering is free.
+   - Performance: 3 canvases total (hero pelt base plus live layer,
+     one hover overlay), nothing runs per frame at idle, zero
+     backdrop-filter (translucent solid glass), capped DPR, cached
+     backgrounds, sprite and background generation deferred past
+     first paint and debounced.
    - No naked text on fur or velvet: labels sit on glass chips. */
 
 type BgType = "plain" | "brushed" | "striped" | "quilted";
@@ -660,6 +666,246 @@ function HeroPelt(props: {
   );
 }
 
+/* ---------- hover overlay: one live canvas for every component ----------
+   Static baked sprites at rest. On hover, this single fixed canvas
+   positions over the hovered button or pane and draws live strands
+   along its edge band, crossing inward over the glass and outward
+   past the silhouette. Pointer combs them, press flattens, leave
+   springs back and fades out. Loop sleeps when settled. */
+
+const HOVER_MARGIN = 46;
+
+function drawStrandFast(
+  ctx: CanvasRenderingContext2D, s: Strand, palette: Palette,
+  alpha: number, flatten: number
+) {
+  const len = s.len * (1 - flatten * 0.38);
+  const ex = s.x + s.dx * len + s.ox * (1 - flatten * 0.6);
+  const ey = s.y + s.dy * len + s.oy * (1 - flatten * 0.6);
+  const px = -s.dy, py = s.dx;
+  const mx = s.x + s.dx * len * 0.5 + px * s.curl * len * 0.22 + s.ox * 0.45;
+  const my = s.y + s.dy * len * 0.5 + py * s.curl * len * 0.22 + s.oy * 0.45;
+  ctx.strokeStyle = palette[Math.min(23, Math.floor(s.tone * 24))];
+  ctx.globalAlpha = alpha * 0.92;
+  ctx.lineWidth = s.width;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(s.x, s.y);
+  ctx.quadraticCurveTo(mx, my, ex, ey);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+}
+
+type HoverState = {
+  target: Element | null;
+  strands: Strand[];
+  raf: number;
+  pointer: { x: number; y: number; vx: number; vy: number } | null;
+  pressed: boolean;
+  flatten: number;
+  alpha: number;
+  w: number;
+  h: number;
+};
+
+function FurHoverOverlay(props: {
+  colors: FurColors;
+  pile: number;
+  density: number;
+  comb: number;
+}) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const stateRef = useRef<HoverState>({
+    target: null, strands: [], raf: 0, pointer: null,
+    pressed: false, flatten: 0, alpha: 0, w: 0, h: 0,
+  });
+  const cacheRef = useRef(new WeakMap<Element, { key: string; strands: Strand[] }>());
+  const propsRef = useRef(props);
+  propsRef.current = props;
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const reduced = () =>
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const selector = [
+      styles.furFrame, styles.furPill, styles.furPillLink, styles.furButton,
+      styles.stackChip, styles.seg, styles.segActive, styles.configToggle,
+      styles.configReset, styles.divider, styles.configPanel,
+    ].map((c) => `.${c}`).join(",");
+
+    const st = stateRef.current;
+
+    const place = () => {
+      if (!st.target) return false;
+      const rect = st.target.getBoundingClientRect();
+      if (rect.width < 8 || rect.height < 8) return false;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      const w = Math.ceil(rect.width) + HOVER_MARGIN * 2;
+      const h = Math.ceil(rect.height) + HOVER_MARGIN * 2;
+      if (w !== st.w || h !== st.h) {
+        st.w = w; st.h = h;
+        canvas.width = Math.ceil(w * dpr);
+        canvas.height = Math.ceil(h * dpr);
+        canvas.style.width = `${w}px`;
+        canvas.style.height = `${h}px`;
+      }
+      const left = `${Math.round(rect.left - HOVER_MARGIN)}px`;
+      const top = `${Math.round(rect.top - HOVER_MARGIN)}px`;
+      if (canvas.style.left !== left) canvas.style.left = left;
+      if (canvas.style.top !== top) canvas.style.top = top;
+      return true;
+    };
+
+    const buildFor = (el: Element) => {
+      const { colors, pile, density } = propsRef.current;
+      const rect = el.getBoundingClientRect();
+      const w = Math.ceil(rect.width) + HOVER_MARGIN * 2;
+      const h = Math.ceil(rect.height) + HOVER_MARGIN * 2;
+      const key = `${w}x${h}|${colors.root}|${pile.toFixed(2)}|${density.toFixed(2)}`;
+      const hit = cacheRef.current.get(el);
+      if (hit && hit.key === key) {
+        for (const s of hit.strands) { s.ox = 0; s.oy = 0; s.vx = 0; s.vy = 0; }
+        return hit.strands;
+      }
+      const isPill = rect.height < 90;
+      const radius = isPill ? Math.max(14, rect.height / 2) : 30;
+      const perimeter = 2 * (rect.width + rect.height);
+      const count = Math.floor(
+        Math.min(2400, Math.max(420, perimeter * (isPill ? 3.1 : 1.9))) * density
+      );
+      const strands = buildFrameStrands(
+        w, h, radius, HOVER_MARGIN - 8, count, pile,
+        9100 + Math.floor(rect.width) * 7 + Math.floor(rect.height)
+      );
+      cacheRef.current.set(el, { key, strands });
+      return strands;
+    };
+
+    const animate = () => {
+      const ctx = canvas.getContext("2d");
+      if (!ctx) { st.raf = 0; return; }
+      const { colors, comb } = propsRef.current;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      const alive = st.target ? place() : false;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, st.w, st.h);
+      st.alpha += ((st.target ? 1 : 0) - st.alpha) * 0.22;
+      st.flatten += ((st.pressed && st.target ? 1 : 0) - st.flatten) * 0.3;
+      let energy = 0;
+      const p = st.pointer;
+      for (const s of st.strands) {
+        if (p && st.target) {
+          const dx = s.x - p.x, dy = s.y - p.y;
+          const d2 = dx * dx + dy * dy;
+          const radius = 118;
+          if (d2 < radius * radius) {
+            const fall = Math.exp(-d2 / (radius * radius * 0.42));
+            s.vx += p.vx * fall * 0.26 * comb;
+            s.vy += p.vy * fall * 0.26 * comb;
+            const d = Math.sqrt(d2) || 1;
+            s.vx += (dx / d) * fall * 1.35 * comb;
+            s.vy += (dy / d) * fall * 1.35 * comb;
+          }
+        }
+        s.vx += -s.ox * 0.045; s.vy += -s.oy * 0.045;
+        s.vx *= 0.89; s.vy *= 0.89;
+        s.ox += s.vx; s.oy += s.vy;
+        energy += Math.abs(s.ox) + Math.abs(s.oy) + Math.abs(s.vx) + Math.abs(s.vy);
+      }
+      if (st.alpha > 0.02 && alive) {
+        const palette = makePalette(colors, 1.02);
+        for (const s of st.strands) drawStrandFast(ctx, s, palette, st.alpha, st.flatten);
+      }
+      const settled = !st.target && st.alpha <= 0.02 && energy < 4;
+      if (settled) {
+        ctx.clearRect(0, 0, st.w, st.h);
+        canvas.style.display = "none";
+        st.strands = [];
+        st.raf = 0;
+        return;
+      }
+      st.raf = requestAnimationFrame(animate);
+    };
+
+    const wake = () => {
+      canvas.style.display = "block";
+      if (!st.raf) st.raf = requestAnimationFrame(animate);
+    };
+
+    const setTarget = (el: Element | null, clientX: number, clientY: number) => {
+      if (el === st.target) return;
+      st.target = el;
+      st.pressed = false;
+      if (el) {
+        st.strands = buildFor(el);
+        st.w = 0; st.h = 0; /* force canvas resize in place() */
+        const rect = el.getBoundingClientRect();
+        st.pointer = {
+          x: clientX - rect.left + HOVER_MARGIN,
+          y: clientY - rect.top + HOVER_MARGIN,
+          vx: 0, vy: 0,
+        };
+        wake();
+      } else if (st.strands.length) {
+        wake(); /* spring back and fade */
+      }
+    };
+
+    const onMove = (e: PointerEvent) => {
+      if (reduced()) return;
+      const el = (e.target as Element | null)?.closest?.(selector) ?? null;
+      if (el !== st.target) {
+        setTarget(el, e.clientX, e.clientY);
+        return;
+      }
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const x = e.clientX - rect.left + HOVER_MARGIN;
+      const y = e.clientY - rect.top + HOVER_MARGIN;
+      const prev = st.pointer;
+      st.pointer = {
+        x, y,
+        vx: prev ? Math.max(-26, Math.min(26, x - prev.x)) : 0,
+        vy: prev ? Math.max(-26, Math.min(26, y - prev.y)) : 0,
+      };
+      wake();
+    };
+
+    const onDown = (e: PointerEvent) => {
+      if (!st.target || reduced()) return;
+      const el = (e.target as Element | null)?.closest?.(selector) ?? null;
+      if (el === st.target) { st.pressed = true; wake(); }
+    };
+    const onUp = () => {
+      if (st.pressed) { st.pressed = false; wake(); }
+    };
+    const onLeaveWindow = () => setTarget(null, 0, 0);
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerdown", onDown, { passive: true });
+    window.addEventListener("pointerup", onUp, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeaveWindow);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointerup", onUp);
+      document.documentElement.removeEventListener("pointerleave", onLeaveWindow);
+      cancelAnimationFrame(st.raf);
+      st.raf = 0;
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className={styles.furOverlay}
+      style={{ display: "none" }}
+      aria-hidden="true"
+    />
+  );
+}
+
 /* ---------- page ---------- */
 
 const STACK_LABELS: Record<string, string> = {
@@ -783,7 +1029,7 @@ export function StyleThirtyFive() {
                 {p.CONTENT[1] ? <p className={styles.cardBodySoft}>{p.CONTENT[1]}</p> : null}
                 <ul className={styles.stack} aria-label={`${p.TITLE} stack`}>
                   {p.STACK.slice(0, 6).map((s) => (
-                    <li key={s} className={styles.stackChip}>{STACK_LABELS[s] ?? s}</li>
+                    <li key={s} className={styles.stackChip}><span>{STACK_LABELS[s] ?? s}</span></li>
                   ))}
                 </ul>
                 <div className={styles.cardLinks}>
@@ -915,6 +1161,7 @@ export function StyleThirtyFive() {
         </aside>
       ) : null}
 
+      <FurHoverOverlay colors={fur} pile={cfg.pile} density={cfg.density} comb={cfg.comb} />
       <FavoritesFooter />
     </div>
   );
