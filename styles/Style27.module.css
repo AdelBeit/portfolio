@@ -1,0 +1,416 @@
+/* Style 27 — Art Deco theatre poster. Deep teal playbill, structural gold. */
+.page {
+  --teal: #07332f;
+  --teal-deep: #052622;
+  --black: #0a0e0d;
+  --cream: #f4ead2;
+  --cream-soft: #e8dcbc;
+  --gold: #c9a227;
+  --gold-pale: #ecd27c;
+  --gold-deep: #6f570d;
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin: 0;
+  padding: clamp(12px, 3vw, 40px) clamp(10px, 3vw, 40px) 150px;
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 0%, #123b36 0%, transparent 60%),
+    var(--black);
+  color: var(--cream);
+  font-family: "Jost", "Futura", "Century Gothic", Arial, sans-serif;
+}
+.page *,
+.page *::before,
+.page *::after { box-sizing: border-box; }
+.page a:focus-visible {
+  outline: 3px solid var(--gold-pale);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #041f1e;
+}
+.visuallyHidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.sheet {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(8px, 1.6vw, 16px);
+  background:
+    repeating-linear-gradient(45deg, rgba(201, 162, 39, 0.045) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(-45deg, rgba(201, 162, 39, 0.045) 0 1px, transparent 1px 14px),
+    linear-gradient(180deg, #0a3d38 0%, var(--teal) 22%, var(--teal-deep) 100%);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+}
+.frameOuter {
+  position: relative;
+  border: 3px solid var(--gold);
+  padding: clamp(6px, 1.2vw, 12px);
+}
+.frameOuter::before,
+.frameOuter::after {
+  content: ""; position: absolute; width: 26px; height: 26px;
+  border: 3px solid var(--gold); background: var(--teal-deep);
+}
+.frameOuter::before { top: -14px; left: -14px; }
+.frameOuter::after { bottom: -14px; right: -14px; }
+.frameInner {
+  position: relative;
+  border: 1px solid var(--gold);
+  outline: 1px solid rgba(201, 162, 39, 0.45);
+  outline-offset: 5px;
+  padding: clamp(20px, 4.5vw, 56px) clamp(16px, 4.5vw, 60px) clamp(28px, 5vw, 64px);
+}
+.frameInner::before,
+.frameInner::after {
+  content: ""; position: absolute; width: 16px; height: 16px;
+  border: 2px solid var(--gold); background: var(--teal-deep);
+}
+.frameInner::before { top: -9px; right: -9px; }
+.frameInner::after { bottom: -9px; left: -9px; }
+
+.billingStrip {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 10px 16px; margin: 0 0 clamp(20px, 4vw, 40px);
+  padding-bottom: 16px; border-bottom: 1px solid rgba(201, 162, 39, 0.55);
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.28em;
+  text-transform: uppercase; text-align: center; color: var(--gold-pale);
+}
+.diamond {
+  display: inline-block; flex: none; width: 9px; height: 9px;
+  background: var(--gold); transform: rotate(45deg);
+}
+
+.chevronBand {
+  display: flex; justify-content: center; gap: 7px;
+  overflow: hidden; padding: 4px 0;
+}
+.chevron {
+  flex: none; width: 20px; height: 13px; background: var(--gold);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%, 78% 100%, 50% 42%, 22% 100%);
+}
+.chevron:nth-child(even) { background: rgba(201, 162, 39, 0.45); }
+
+.ornament {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  margin: 18px 0 6px; font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 0.42em; text-transform: uppercase; text-align: center;
+  color: var(--gold-pale);
+}
+.ornLine {
+  flex: 0 1 120px; height: 5px;
+  border-top: 1px solid var(--gold); border-bottom: 1px solid rgba(201, 162, 39, 0.5);
+}
+
+.hero { text-align: center; }
+.sunburstWrap {
+  max-width: 760px; margin: 6px auto -8px; overflow: hidden;
+}
+.sunburst {
+  display: block; width: 100%; height: auto;
+  transform-origin: 50% 100%;
+  animation: s27-sway 26s ease-in-out infinite alternate;
+}
+@keyframes s27-sway {
+  from { transform: rotate(-1.1deg); }
+  to { transform: rotate(1.1deg); }
+}
+.ray { stroke: var(--gold); stroke-width: 2.4; }
+.rayThin { stroke: rgba(201, 162, 39, 0.5); stroke-width: 1.2; }
+.arc { fill: none; stroke: rgba(236, 210, 124, 0.75); stroke-width: 1.6; }
+.sunDisc { fill: var(--gold); }
+.sunCore { fill: var(--gold-pale); }
+
+.name {
+  margin: 0; font-family: "Limelight", "Cinzel Decorative", Georgia, serif;
+  font-weight: 400; font-size: clamp(1.85rem, 9.6vw, 6.7rem);
+  line-height: 1.04; letter-spacing: 0.015em; text-transform: uppercase;
+  color: var(--cream);
+  text-shadow: 3px 3px 0 rgba(201, 162, 39, 0.85), 6px 6px 0 rgba(0, 0, 0, 0.45);
+}
+.name span { display: block; white-space: nowrap; }
+.role {
+  display: flex; align-items: center; justify-content: center; gap: 18px;
+  margin: 22px auto 0; font-size: clamp(0.95rem, 2.6vw, 1.3rem);
+  font-weight: 600; letter-spacing: 0.52em; text-transform: uppercase;
+  color: var(--gold-pale); text-indent: 0.52em;
+}
+.roleRule { flex: 0 1 150px; height: 7px; border-top: 2px solid var(--gold); border-bottom: 1px solid var(--gold); }
+.intro {
+  max-width: 620px; margin: 26px auto 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.35rem, 3.4vw, 1.8rem); font-weight: 600; line-height: 1.35;
+}
+.intro em { color: var(--gold-pale); }
+.synopsis {
+  max-width: 660px; margin: 18px auto 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.18rem; line-height: 1.55; color: var(--cream-soft);
+}
+.educationCredit {
+  margin: 26px auto 0; max-width: 680px; text-align: center;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.24em;
+  text-transform: uppercase; line-height: 1.9; color: var(--gold-pale);
+}
+.contacts {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+  margin: 26px 0 30px;
+}
+.contacts a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 10px 26px;
+  border: 1px solid var(--gold);
+  outline: 1px solid rgba(201, 162, 39, 0.4); outline-offset: 3px;
+  background: rgba(201, 162, 39, 0.1);
+  color: var(--cream); text-decoration: none;
+  font-size: 0.85rem; font-weight: 600; letter-spacing: 0.3em;
+  text-transform: uppercase; text-indent: 0.3em;
+  transition: background 160ms ease, color 160ms ease;
+}
+.contacts a:hover { background: var(--gold); color: #122b26; }
+
+.qualities { margin-top: clamp(30px, 5vw, 54px); }
+.qualityList {
+  list-style: none; margin: 22px 0 0; padding: 22px clamp(6px, 2vw, 26px);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 26px;
+  border-top: 3px double var(--gold); border-bottom: 3px double var(--gold);
+}
+.qualityList li {
+  display: flex; gap: 10px; align-items: baseline;
+  font-size: 0.92rem; letter-spacing: 0.08em; text-transform: uppercase;
+  line-height: 1.45; color: var(--cream);
+}
+.qualityList li span {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; color: var(--gold-pale);
+}
+
+.sectionHead { text-align: center; margin-bottom: clamp(26px, 4.5vw, 48px); }
+.fan { display: block; width: min(240px, 60vw); height: auto; margin: 0 auto; }
+.sectionTitle {
+  margin: 10px 0 0; font-family: "Limelight", Georgia, serif; font-weight: 400;
+  font-size: clamp(1.7rem, 5.6vw, 3.4rem); line-height: 1.12;
+  letter-spacing: 0.02em; text-transform: uppercase; color: var(--cream);
+  text-shadow: 2px 2px 0 rgba(201, 162, 39, 0.8);
+}
+.sectionNote {
+  margin: 14px auto 0; max-width: 560px;
+  font-family: "Cormorant Garamond", Georgia, serif; font-style: italic;
+  font-size: 1.15rem; line-height: 1.5; color: var(--cream-soft);
+}
+
+.acts { margin-top: clamp(44px, 7vw, 84px); }
+.act { padding: clamp(28px, 4.5vw, 52px) 0; border-top: 1px solid rgba(201, 162, 39, 0.55); }
+.actHead { text-align: center; margin-bottom: clamp(20px, 3.5vw, 36px); }
+.actNumber {
+  margin: 0; font-size: 0.85rem; font-weight: 600;
+  letter-spacing: 0.5em; text-transform: uppercase; text-indent: 0.5em;
+  color: var(--gold-pale);
+}
+.actTitle {
+  margin: 8px 0 0; font-family: "Limelight", Georgia, serif; font-weight: 400;
+  font-size: clamp(1.65rem, 5vw, 3rem); line-height: 1.12;
+  text-transform: uppercase; color: var(--cream);
+}
+.actMeta {
+  margin: 10px 0 0; font-size: 0.76rem; font-weight: 600;
+  letter-spacing: 0.32em; text-transform: uppercase; color: var(--cream-soft);
+}
+.actBody {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 52px); align-items: start;
+}
+.actFlip .figure { order: 2; }
+.actFlip .actCopy { order: 1; }
+.figure { margin: 0; }
+.figureFrame {
+  position: relative; padding: 14px;
+  border: 2px solid var(--gold);
+  outline: 1px solid rgba(201, 162, 39, 0.5); outline-offset: 5px;
+  background:
+    repeating-linear-gradient(0deg, rgba(201, 162, 39, 0.06) 0 1px, transparent 1px 12px),
+    var(--black);
+}
+.figureFrame::before,
+.figureFrame::after {
+  content: ""; position: absolute; width: 18px; height: 18px;
+  border: 2px solid var(--gold); background: var(--teal-deep); z-index: 1;
+}
+.figureFrame::before { top: -11px; left: -11px; }
+.figureFrame::after { bottom: -11px; right: -11px; }
+.figureFrame img {
+  display: block; width: 100%; height: auto; aspect-ratio: 8 / 5;
+  object-fit: cover; filter: sepia(0.32) saturate(0.82) contrast(1.05);
+}
+.motif { display: block; width: 100%; height: auto; }
+.figure figcaption {
+  margin-top: 16px; text-align: center;
+  font-family: "Cormorant Garamond", Georgia, serif; font-style: italic;
+  font-size: 1.05rem; line-height: 1.45; color: var(--cream-soft);
+}
+.figure figcaption .motif { max-width: 168px; margin: 0 auto 8px; opacity: 0.9; }
+.mLine { fill: none; stroke: var(--gold-pale); stroke-width: 2.2; }
+.mThin { fill: none; stroke: rgba(201, 162, 39, 0.65); stroke-width: 1.4; }
+.mFill { fill: var(--gold); stroke: var(--gold-pale); stroke-width: 1.4; }
+.mDark { fill: none; stroke: #122b26; stroke-width: 3; stroke-linecap: round; }
+.mLetter { fill: var(--gold-pale); font-family: "Jost", Arial, sans-serif; font-size: 24px; font-weight: 600; }
+.mLetterDark { fill: #122b26; font-family: "Jost", Arial, sans-serif; font-size: 24px; font-weight: 600; }
+
+.actCopy { min-width: 0; }
+.actText {
+  margin: 0 0 16px; font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.22rem; line-height: 1.58; color: var(--cream);
+}
+.actText:first-of-type::first-letter {
+  font-family: "Limelight", Georgia, serif; font-size: 2.5em; line-height: 0.9;
+  float: left; padding: 4px 10px 0 0; color: var(--gold-pale);
+}
+.creditLabel {
+  margin: 24px 0 10px; font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.36em; text-transform: uppercase; color: var(--gold-pale);
+}
+.creditList {
+  list-style: none; margin: 0; padding: 14px 0;
+  display: flex; flex-wrap: wrap; gap: 8px 0;
+  border-top: 1px solid rgba(201, 162, 39, 0.55);
+  border-bottom: 1px solid rgba(201, 162, 39, 0.55);
+}
+.creditList li {
+  display: inline-flex; align-items: center; gap: 12px; padding-right: 12px;
+  font-size: 0.92rem; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.creditList li::after {
+  content: ""; width: 6px; height: 6px; background: var(--gold);
+  transform: rotate(45deg);
+}
+.creditList li:last-child::after { display: none; }
+.actLinks { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.actLinks a {
+  display: inline-flex; align-items: center; min-height: 48px;
+  padding: 10px 20px; border: 1px solid var(--gold);
+  color: var(--gold-pale); text-decoration: none;
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 0.22em;
+  text-transform: uppercase; text-align: center;
+  transition: background 160ms ease, color 160ms ease;
+}
+.actLinks a:hover { background: var(--gold); color: #122b26; }
+
+.biography {
+  margin-top: clamp(44px, 7vw, 84px);
+  padding: clamp(28px, 4.5vw, 52px) clamp(20px, 4vw, 48px);
+  background:
+    repeating-linear-gradient(0deg, rgba(138, 109, 20, 0.05) 0 1px, transparent 1px 26px),
+    var(--cream);
+  color: #17332d;
+  border: 2px solid var(--gold);
+  outline: 1px solid rgba(201, 162, 39, 0.55); outline-offset: 5px;
+}
+.biography .sectionTitle { color: #0b3833; text-shadow: 2px 2px 0 rgba(201, 162, 39, 0.65); }
+.biography .ornament { color: var(--gold-deep); }
+.biography .educationCredit { color: var(--gold-deep); }
+.bioColumns {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: clamp(22px, 3.5vw, 42px);
+}
+.bioColumn { border-top: 3px double var(--gold-deep); padding-top: 18px; min-width: 0; }
+.bioHeading {
+  margin: 0 0 16px; text-align: center;
+  font-size: 0.85rem; font-weight: 600; letter-spacing: 0.34em;
+  text-transform: uppercase; color: #0b3833;
+}
+.bioText {
+  margin: 0 0 14px; font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.16rem; line-height: 1.58;
+}
+.bioColumn .bioText:first-of-type::first-letter {
+  font-family: "Limelight", Georgia, serif; font-size: 2.3em; line-height: 0.9;
+  float: left; padding: 4px 8px 0 0; color: var(--gold-deep);
+}
+
+.credits { margin-top: clamp(44px, 7vw, 84px); }
+.companyList {
+  list-style: none; margin: 0; padding: clamp(20px, 3.5vw, 36px);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 30px;
+  border: 1px solid rgba(201, 162, 39, 0.6);
+  outline: 1px solid rgba(201, 162, 39, 0.35); outline-offset: 5px;
+}
+.companyList li {
+  display: flex; gap: 12px; align-items: baseline; min-width: 0;
+  padding-bottom: 10px; border-bottom: 1px dotted rgba(201, 162, 39, 0.55);
+  font-size: 0.95rem; letter-spacing: 0.1em; text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.companyList li span {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: var(--gold-pale);
+}
+
+.matinee { margin-top: clamp(44px, 7vw, 84px); }
+.noteList { list-style: none; margin: 0; padding: 0; }
+.noteList li {
+  text-align: center; padding: clamp(22px, 3.5vw, 34px) clamp(10px, 3vw, 40px);
+  border-top: 3px double var(--gold);
+}
+.noteList li:last-child { border-bottom: 3px double var(--gold); }
+.noteNumber {
+  display: block; margin-bottom: 12px; font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.44em; text-transform: uppercase; text-indent: 0.44em;
+  color: var(--gold-pale);
+}
+.noteList a {
+  display: inline-flex; align-items: center; min-height: 48px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.3rem, 3.4vw, 1.75rem); font-weight: 600; line-height: 1.35;
+  color: var(--cream); text-decoration: underline;
+  text-decoration-color: var(--gold); text-underline-offset: 6px;
+  transition: color 160ms ease;
+}
+.noteList a:hover { color: var(--gold-pale); }
+
+.curtain {
+  margin-top: clamp(48px, 7vw, 88px); text-align: center;
+  border-top: 1px solid rgba(201, 162, 39, 0.55);
+  padding-top: clamp(26px, 4vw, 44px);
+}
+.curtainName {
+  margin: 14px 0 0; font-family: "Limelight", Georgia, serif;
+  font-size: clamp(1.6rem, 5.4vw, 3.2rem); line-height: 1.12;
+  text-transform: uppercase; color: var(--cream);
+  text-shadow: 2px 2px 0 rgba(201, 162, 39, 0.8);
+}
+.curtainRole {
+  margin: 12px 0 0; font-size: 0.85rem; font-weight: 600;
+  letter-spacing: 0.5em; text-transform: uppercase; text-indent: 0.5em;
+  color: var(--gold-pale);
+}
+.curtainNote {
+  max-width: 560px; margin: 4px auto 30px;
+  font-family: "Cormorant Garamond", Georgia, serif; font-style: italic;
+  font-size: 1.1rem; line-height: 1.55; color: var(--cream-soft);
+}
+
+@media (max-width: 900px) {
+  .qualityList, .companyList { grid-template-columns: repeat(3, 1fr); }
+  .bioColumns { grid-template-columns: 1fr; max-width: 620px; margin: 0 auto; }
+}
+@media (max-width: 720px) {
+  .actBody { grid-template-columns: 1fr; }
+  .actFlip .figure { order: 1; }
+  .actFlip .actCopy { order: 2; }
+  .figure { max-width: 520px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 560px) {
+  .qualityList, .companyList { grid-template-columns: repeat(2, 1fr); }
+  .role { letter-spacing: 0.34em; text-indent: 0.34em; gap: 10px; }
+  .ornament { letter-spacing: 0.28em; gap: 9px; }
+  .contacts a { padding: 10px 20px; letter-spacing: 0.2em; text-indent: 0.2em; }
+  .actLinks a { flex: 1 1 100%; justify-content: center; }
+}
+@media (max-width: 380px) {
+  .qualityList, .companyList { grid-template-columns: 1fr; }
+  .billingStrip { letter-spacing: 0.18em; }
+  .frameInner { padding-left: 14px; padding-right: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunburst { animation: none; }
+  .page *, .page *::before, .page *::after { transition: none !important; }
+}

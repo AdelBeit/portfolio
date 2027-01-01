@@ -1,0 +1,866 @@
+/* Style 11 — Vintage editorial halftone.
+   One ivory sheet on a deep garden-green ground: drawn sunlit scene
+   hazing into paper, giant red dot-screen word behind it, typed
+   couplets, editorial plates, typed manuscript, specimen index. */
+
+.page {
+  --paper: #f6ecd7;
+  --paper-deep: #efe0bd;
+  --ink: #2b2118;
+  --ink-soft: #4c3d2c;
+  --madder: #8f2f1f;
+  --madder-bright: #a63a2a;
+  --garden: #3d5230;
+  --garden-deep: #26351f;
+  --ochre: #7d5514;
+  --rule: rgba(74, 58, 38, 0.45);
+  --rule-soft: rgba(74, 58, 38, 0.24);
+  background:
+    radial-gradient(120% 70% at 50% 0%, #3a4a2c 0%, transparent 60%),
+    radial-gradient(90% 60% at 85% 100%, #4a3421 0%, transparent 55%),
+    #232d1b;
+  color: var(--ink);
+  font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+  padding: clamp(14px, 3.4vw, 44px) clamp(10px, 3vw, 40px) 150px;
+  overflow-x: clip;
+}
+
+.sheet {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(18px, 4vw, 54px);
+  background:
+    radial-gradient(340px 200px at 12% 6%, rgba(198, 154, 92, 0.2), transparent 70%),
+    radial-gradient(420px 260px at 88% 30%, rgba(198, 154, 92, 0.16), transparent 70%),
+    radial-gradient(300px 220px at 22% 78%, rgba(166, 58, 42, 0.07), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(120, 92, 54, 0.035) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, rgba(120, 92, 54, 0.03) 0 1px, transparent 1px 7px),
+    linear-gradient(180deg, #f8efdb 0%, var(--paper) 34%, #f3e5c8 100%);
+  border: 1px solid rgba(74, 58, 38, 0.65);
+  box-shadow:
+    inset 0 0 0 6px var(--paper),
+    inset 0 0 0 7px rgba(74, 58, 38, 0.55),
+    inset 0 0 90px rgba(150, 108, 58, 0.22),
+    0 34px 80px rgba(0, 0, 0, 0.5);
+}
+
+.page a {
+  color: var(--madder);
+  text-decoration: none;
+}
+.page a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.page a:focus-visible {
+  outline: 3px solid var(--madder-bright);
+  outline-offset: 3px;
+}
+
+.kicker {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--madder);
+  margin: 0 0 10px;
+}
+
+/* ---------- Folio furniture ---------- */
+
+.folioBar,
+.folioBarBottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  justify-content: space-between;
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding-bottom: 12px;
+  border-bottom: 3px double var(--rule);
+}
+.folioTitle {
+  color: var(--madder);
+  font-weight: 700;
+}
+.folioBarBottom {
+  border-bottom: none;
+  border-top: 3px double var(--rule);
+  padding: 14px 0 0;
+  margin-top: 44px;
+  color: var(--madder);
+}
+
+/* ---------- Poster plate ---------- */
+
+.poster {
+  position: relative;
+  padding-top: clamp(20px, 3.4vw, 40px);
+}
+
+.masthead {
+  position: relative;
+  z-index: 3;
+  max-width: 66%;
+}
+.roleLine {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--garden);
+  margin: 0 0 8px;
+}
+.name {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(40px, 7.2vw, 88px);
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: var(--ink);
+}
+.name span {
+  display: block;
+}
+.nameItalic {
+  font-style: italic;
+  font-weight: 700;
+  color: var(--madder);
+}
+
+.originalInset {
+  position: absolute;
+  top: clamp(20px, 3.4vw, 40px);
+  right: 0;
+  z-index: 4;
+  width: clamp(168px, 21vw, 252px);
+  margin: 0;
+  transform: rotate(1.2deg);
+}
+.insetFrame {
+  border: 1px solid rgba(74, 58, 38, 0.7);
+  outline: 3px double rgba(74, 58, 38, 0.55);
+  outline-offset: 4px;
+  background: var(--paper-deep);
+  padding: 5px;
+  box-shadow: 0 10px 26px rgba(74, 52, 28, 0.28);
+}
+.sceneSmall {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.originalInset figcaption {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  margin-top: 12px;
+  text-align: center;
+}
+.originalInset figcaption strong {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--madder);
+}
+
+.plateArea {
+  position: relative;
+  margin-top: clamp(6px, 1.6vw, 20px);
+  border-top: 1px solid var(--rule-soft);
+  overflow: hidden;
+}
+
+/* Giant packed serif word in a bled red dot screen. The whole word
+   stays inside the plate at every width; only the dots bleed. */
+.giantWord {
+  position: absolute;
+  z-index: 0;
+  top: 1.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 900;
+  font-size: min(23.5vw, 292px);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  color: var(--madder-bright);
+  opacity: 0.94;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .giantWord {
+    background-image: radial-gradient(
+      circle at center,
+      #9c3524 0 46%,
+      rgba(156, 53, 36, 0.55) 58%,
+      transparent 68%
+    );
+    background-size: 10px 10px;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.sceneWrap {
+  position: relative;
+  z-index: 1;
+  height: clamp(360px, 54vw, 640px);
+}
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.couplets {
+  position: absolute;
+  z-index: 2;
+  left: clamp(10px, 3vw, 40px);
+  bottom: clamp(12px, 3vw, 38px);
+  max-width: 480px;
+  padding: 16px 20px 13px;
+  background: rgba(248, 239, 219, 0.88);
+  border-left: 3px solid var(--madder);
+  box-shadow: 0 8px 24px rgba(60, 42, 20, 0.22);
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: clamp(13.5px, 1.55vw, 16.5px);
+  line-height: 1.62;
+  color: var(--ink);
+}
+.couplets p {
+  margin: 0 0 12px;
+}
+.coupletNote {
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--garden);
+  margin-bottom: 0 !important;
+}
+
+.plateCaption {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+  margin: 0;
+}
+
+/* ---------- Standfirst ---------- */
+
+.standfirst {
+  display: grid;
+  grid-template-columns: 1.15fr 1.35fr 0.85fr;
+  gap: clamp(22px, 3.4vw, 48px);
+  padding: clamp(28px, 4vw, 46px) 0;
+  border-bottom: 3px double var(--rule);
+}
+.standLead,
+.standBody,
+.plateCopy {
+  min-width: 0;
+}
+.intro {
+  font-size: clamp(22px, 2.5vw, 30px);
+  line-height: 1.32;
+  margin: 0 0 20px;
+}
+.intro em {
+  color: var(--madder);
+}
+.contactList,
+.colophonContacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.contactList a,
+.colophonContacts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.standBody p {
+  font-size: 18.5px;
+  line-height: 1.62;
+  margin: 0;
+  color: var(--ink-soft);
+}
+.standBody p::first-letter {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 900;
+  font-size: 52px;
+  line-height: 0.86;
+  float: left;
+  padding: 6px 10px 0 0;
+  color: var(--garden);
+}
+.educationSlip {
+  border: 1px solid var(--rule);
+  outline: 3px double var(--rule-soft);
+  outline-offset: 4px;
+  padding: 18px 20px;
+  background: rgba(255, 250, 236, 0.55);
+  align-self: start;
+  transform: rotate(-0.6deg);
+}
+.educationSlip strong {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 21px;
+  line-height: 1.2;
+  display: block;
+}
+.educationSlip p {
+  margin: 6px 0 0;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.slipNote {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-style: normal !important;
+  font-size: 12px !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--garden) !important;
+  border-top: 1px solid var(--rule-soft);
+  padding-top: 10px;
+  margin-top: 14px !important;
+}
+
+/* ---------- Section heads ---------- */
+
+.sectionHead {
+  display: flex;
+  align-items: end;
+  gap: 18px 28px;
+  flex-wrap: wrap;
+  border-bottom: 3px double var(--rule);
+  padding-bottom: 14px;
+  margin-bottom: clamp(24px, 3.4vw, 40px);
+}
+.sectionHead h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(32px, 4.6vw, 54px);
+  line-height: 1.02;
+  margin: 0;
+}
+.sectionHead .kicker {
+  margin-bottom: 6px;
+}
+.folioMark {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--garden);
+  padding: 7px 11px;
+  margin-bottom: 6px;
+}
+.sectionNote {
+  margin-left: auto;
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding-bottom: 8px;
+}
+
+/* ---------- Keyword index ---------- */
+
+.keywordIndex {
+  padding: clamp(28px, 4vw, 46px) 0 6px;
+}
+.keywordList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0 clamp(20px, 3vw, 44px);
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 14.5px;
+}
+.keywordList li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px dotted var(--rule);
+}
+.keywordList span {
+  color: var(--madder);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* ---------- Editorial plates ---------- */
+
+.plates {
+  padding-top: clamp(34px, 4.6vw, 56px);
+}
+.plate {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(24px, 4vw, 58px);
+  align-items: start;
+  padding: clamp(26px, 3.6vw, 44px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.plateFlip .plateFigure {
+  order: 2;
+}
+.plateFlip .plateCopy {
+  order: 1;
+}
+.plateFigure {
+  margin: 0;
+}
+.plateImage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(74, 58, 38, 0.7);
+  outline: 3px double rgba(74, 58, 38, 0.45);
+  outline-offset: 4px;
+  background: var(--paper-deep);
+  aspect-ratio: 4 / 3;
+}
+.plateImage img,
+.motif {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.plateImage img {
+  filter: sepia(0.42) saturate(0.82) contrast(1.06) brightness(1.02);
+}
+/* halftone dot screen over every plate image */
+.plateImage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle at center,
+    rgba(122, 45, 30, 0.5) 0 32%,
+    transparent 46%
+  );
+  background-size: 7px 7px;
+  mix-blend-mode: multiply;
+  opacity: 0.4;
+}
+.typedCaption {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  padding-top: 14px;
+}
+.plateFolio {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--madder);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 9px;
+  margin: 0 0 16px;
+}
+.plateCopy h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(30px, 3.8vw, 46px);
+  line-height: 1.05;
+  margin: 0 0 14px;
+}
+.plateCopy > p:not(.plateFolio):not(.stackLine) {
+  font-size: 18.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 0 0 13px;
+}
+.stackLine {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 13.5px;
+  line-height: 1.6;
+  border-top: 1px dotted var(--rule);
+  border-bottom: 1px dotted var(--rule);
+  padding: 10px 0;
+  margin: 18px 0 6px;
+}
+.stackLine span {
+  color: var(--garden);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 11.5px;
+  margin-right: 8px;
+}
+.plateLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.plateLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ---------- Typed manuscript ---------- */
+
+.manuscript {
+  padding-top: clamp(34px, 4.6vw, 56px);
+}
+.manuscriptGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--rule);
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 27px,
+      rgba(61, 82, 48, 0.13) 27px 28px
+    ),
+    rgba(255, 250, 236, 0.5);
+}
+.msColumn {
+  padding: clamp(20px, 2.8vw, 34px);
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 14.5px;
+  line-height: 28px;
+  color: var(--ink);
+}
+.msColumn + .msColumn {
+  border-left: 1px solid var(--rule-soft);
+}
+.msColumn p {
+  margin: 0 0 28px;
+}
+.msHead {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--madder);
+}
+.msEducation {
+  border-top: 3px double var(--rule);
+  padding-top: 18px;
+}
+.msEducation p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Specimen index ---------- */
+
+.specimen {
+  padding-top: clamp(34px, 4.6vw, 56px);
+}
+.specimenList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 clamp(28px, 4.4vw, 64px);
+}
+.specimenList li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  min-height: 58px;
+}
+.specimenNo {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--madder);
+}
+.specimenName {
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.specimen0 .specimenName {
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+.specimen1 .specimenName {
+  font-size: 24px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--garden);
+}
+.specimen2 .specimenName {
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 21px;
+  font-weight: 600;
+}
+.specimen3 .specimenName {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.leader {
+  flex: 1;
+  border-bottom: 2px dotted var(--rule);
+  transform: translateY(-4px);
+  min-width: 18px;
+}
+.specimenKind {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ochre);
+}
+
+/* ---------- Contents ---------- */
+
+.contents {
+  padding-top: clamp(34px, 4.6vw, 56px);
+}
+.contentsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.contentsList li {
+  border-bottom: 1px solid var(--rule-soft);
+}
+.contentsList a {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  min-height: 56px;
+  padding: 14px 2px;
+  color: var(--ink);
+}
+.contentsList a:hover {
+  color: var(--madder);
+  text-decoration: none;
+}
+.contentsList a:hover .contentsTitle {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.contentsNo {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-weight: 700;
+  color: var(--madder);
+}
+.contentsTitle {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(19px, 2.4vw, 27px);
+  line-height: 1.3;
+  max-width: 78%;
+}
+.contentsFolio {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--garden);
+  white-space: nowrap;
+}
+
+/* ---------- Colophon ---------- */
+
+.colophon {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: clamp(38px, 5vw, 60px);
+  padding: clamp(26px, 3.6vw, 42px);
+  background:
+    radial-gradient(circle at center, rgba(246, 236, 215, 0.14) 0 30%, transparent 44%) 0 0 / 9px 9px,
+    var(--garden-deep);
+  color: var(--paper);
+}
+.colophon .kicker {
+  color: #e8b48a;
+}
+.colophonName {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(28px, 3.6vw, 42px);
+  line-height: 1.1;
+  margin: 0 0 10px;
+}
+.colophon p {
+  font-size: 17.5px;
+  line-height: 1.55;
+  margin: 0 0 10px;
+}
+.colophonNote {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 12.5px !important;
+  line-height: 1.65 !important;
+  color: rgba(246, 236, 215, 0.82);
+}
+.colophonContacts {
+  align-content: start;
+  flex-direction: column;
+  gap: 2px;
+}
+.colophonContacts a {
+  color: var(--paper);
+}
+.colophonContacts a:focus-visible {
+  outline-color: #e8b48a;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 980px) {
+  .standfirst {
+    grid-template-columns: 1fr 1fr;
+  }
+  .educationSlip {
+    grid-column: 1 / -1;
+    max-width: 460px;
+  }
+  .keywordList {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .manuscriptGrid {
+    grid-template-columns: 1fr;
+  }
+  .msColumn + .msColumn {
+    border-left: none;
+    border-top: 1px solid var(--rule-soft);
+  }
+}
+
+@media (max-width: 760px) {
+  .masthead {
+    max-width: 100%;
+  }
+  .originalInset {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 168px;
+    margin: 22px 0 4px auto;
+  }
+  .plate {
+    grid-template-columns: 1fr;
+  }
+  .plateFlip .plateFigure {
+    order: 1;
+  }
+  .plateFlip .plateCopy {
+    order: 2;
+  }
+  .specimenList {
+    grid-template-columns: 1fr;
+  }
+  .colophon {
+    grid-template-columns: 1fr;
+  }
+  .sectionNote {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .standfirst {
+    grid-template-columns: 1fr;
+  }
+  .keywordList {
+    grid-template-columns: 1fr 1fr;
+    font-size: 13.5px;
+  }
+  .sceneWrap {
+    height: clamp(330px, 108vw, 430px);
+  }
+  .couplets {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    max-width: none;
+    padding: 12px 14px 10px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .couplets p {
+    margin-bottom: 8px;
+  }
+  .contentsTitle {
+    max-width: 100%;
+  }
+  .contentsList a {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+  .folioBar span:nth-child(3) {
+    display: none;
+  }
+  .specimen0 .specimenName {
+    font-size: 24px;
+  }
+  .specimen1 .specimenName {
+    font-size: 21px;
+  }
+  .specimenKind {
+    display: none;
+  }
+  .leader {
+    min-width: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .originalInset,
+  .educationSlip {
+    transform: none;
+  }
+}

@@ -1,0 +1,745 @@
+/* Style 9, Soft focus, Path A (screened way).
+   One picture thrown out of focus until it is the sheet's colour,
+   under a screen of small white squares in one patch and hairline
+   depth-of-field rings round one centre. One face, Geist, light
+   weights, ink #26211d or white, never grey. No glass, no button,
+   no pill, no bokeh, no drawn landscape: the ground is a real
+   picture (the Jamroom thumbnail, standing in for the nature
+   photograph scope forbids), and everything below the poster sits
+   on the pale ground it lifts to, so small type never sits on
+   texture. Dots and lines are kept out from behind every block of
+   type; white type sits on a seat in the ground's darkest colour. */
+
+.page {
+  --ink: #26211d;
+  --white: #fffdf9;
+  --pale: #f3eee6;
+  --pale-deep: #eae1d2;
+  --seat: 26, 19, 16;
+  --margin: clamp(20px, 4.6vw, 64px);
+  --face: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+
+  background: var(--pale);
+  color: var(--ink);
+  font-family: var(--face);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 190px;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+.page a {
+  color: inherit;
+}
+
+.page a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.page ::selection {
+  background: var(--ink);
+  color: var(--pale);
+}
+
+.label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+
+.body {
+  margin: 0 0 1em;
+  font-size: 1.02rem;
+  font-weight: 380;
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+
+.bodyLarge {
+  margin: 0 0 1em;
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  font-weight: 340;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* ================= the poster ================= */
+
+.poster {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--white);
+  background: #241a17;
+}
+
+.ground {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.groundPicture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Defocus at the look's share of the width, lifted a little,
+     never greyed: blur, saturation and gain inside its ranges. */
+  filter: blur(30px) saturate(1.1) brightness(0.94);
+  transform: scale(1.18);
+}
+
+/* The dot screen: white squares, one patch over the upper right,
+   fading out before it reaches any type. Never round, never
+   coloured, never even across the sheet. */
+.dotScreen {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Crect x='2' y='2' width='8' height='8' rx='1.5' fill='white' fill-opacity='0.3'/%3E%3C/svg%3E");
+  -webkit-mask-image: radial-gradient(
+    ellipse 46% 38% at 56% 16%,
+    black 0%,
+    black 42%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    ellipse 46% 38% at 56% 16%,
+    black 0%,
+    black 42%,
+    transparent 78%
+  );
+}
+
+/* Hairline rings round one centre, upper right. They stop being
+   drawn where the seat takes over, so no line crosses the
+   headline. */
+.rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: rgba(255, 253, 249, 0.55);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 52%,
+    transparent 74%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 52%,
+    transparent 74%
+  );
+}
+
+/* The seat: the ground's darkest colour, eased stops, under the
+   headline and the fact row. A veil of the same colour at the
+   head keeps the corner labels readable over any part of the
+   picture. */
+.seat {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(var(--seat), 0.62) 0%,
+      rgba(var(--seat), 0.34) 12%,
+      rgba(var(--seat), 0) 26%
+    ),
+    linear-gradient(
+      to top,
+      rgba(var(--seat), 0.92) 0%,
+      rgba(var(--seat), 0.88) 30%,
+      rgba(var(--seat), 0.66) 46%,
+      rgba(var(--seat), 0.34) 60%,
+      rgba(var(--seat), 0) 76%
+    );
+}
+
+/* One grain over the whole poster, faint enough to be surface,
+   never noise. */
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.posterTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: calc(var(--margin) * 0.72) var(--margin) 0;
+}
+
+.posterLabel {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* What stands at the rings' centre, printed plainly. It carries
+   its own small seat so it holds over the brightest part of the
+   ground, and the dots are masked away behind it. */
+.centreNote {
+  position: absolute;
+  top: 31%;
+  right: var(--margin);
+  width: min(300px, 62vw);
+  margin: 0;
+  padding: 1.1rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 380;
+  line-height: 1.45;
+  background: radial-gradient(
+    ellipse 120% 130% at 50% 50%,
+    rgba(var(--seat), 0.66) 0%,
+    rgba(var(--seat), 0.5) 58%,
+    rgba(var(--seat), 0) 100%
+  );
+}
+
+.centreNote span {
+  display: block;
+  margin-top: 0.45em;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.posterFoot {
+  padding: 0 var(--margin) calc(var(--margin) * 0.72);
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(3.4rem, 11.5vw, 10.5rem);
+  font-weight: 340;
+  line-height: 0.99;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.sub {
+  margin: 1.4rem 0 0;
+  max-width: 34ch;
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+  font-weight: 380;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.factRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem 2.5rem;
+  margin-top: clamp(2rem, 6vh, 4rem);
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 253, 249, 0.55);
+}
+
+.fact {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+}
+
+.contacts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contacts a:hover {
+    border-bottom-color: currentColor;
+  }
+}
+
+/* ================= below the poster =================
+   The pale ground the photograph lifts to. One margin, hairlines,
+   the same label and headline voices at reading sizes. */
+
+.keywords,
+.work,
+.about,
+.stackSection,
+.writing {
+  padding: clamp(4.5rem, 11vh, 8rem) var(--margin) 0;
+}
+
+.sectionHead {
+  max-width: 72rem;
+  margin-bottom: clamp(2.2rem, 6vh, 4rem);
+}
+
+.sectionTitle {
+  margin: 0.35em 0 0;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  font-weight: 340;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.sectionNote {
+  margin: 1rem 0 0;
+  max-width: 52ch;
+  font-size: 1.02rem;
+  font-weight: 380;
+  line-height: 1.55;
+}
+
+/* Keywords at uneven sizes, flush left, ragged right: a field,
+   not a table and not a row of tags. */
+.keywordField {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35em 0.9em;
+  max-width: 78rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.keyword0,
+.keyword1,
+.keyword2,
+.keyword3 {
+  font-weight: 340;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.keyword0 {
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+}
+
+.keyword1 {
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
+}
+
+.keyword2 {
+  font-size: clamp(1.65rem, 3.6vw, 2.8rem);
+  font-weight: 300;
+}
+
+.keyword3 {
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  font-weight: 380;
+}
+
+.extras {
+  max-width: 62ch;
+  margin: clamp(2.5rem, 7vh, 4.5rem) 0 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(38, 33, 29, 0.35);
+  font-size: 1.08rem;
+  font-weight: 380;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* Products: alternating, unequal columns, hairline between.
+   Sharp pictures and type specimens at the same size, so neither
+   reads as the lesser state. */
+.productList {
+  border-top: 1px solid rgba(38, 33, 29, 0.35);
+}
+
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1.8rem, 5vw, 5rem);
+  align-items: start;
+  padding: clamp(2.4rem, 7vh, 4.5rem) 0;
+  border-bottom: 1px solid rgba(38, 33, 29, 0.35);
+}
+
+.productAlt {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.productAlt .figure {
+  order: 2;
+}
+
+.figure {
+  margin: 0;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  outline: 1px solid rgba(38, 33, 29, 0.12);
+  outline-offset: -1px;
+  transition: transform 300ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product:hover .figure img {
+    transform: scale(1.012);
+  }
+}
+
+.specimen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: clip;
+  background: var(--pale-deep);
+  outline: 1px solid rgba(38, 33, 29, 0.12);
+  outline-offset: -1px;
+}
+
+/* Muted tints in one warm family, the colours a blurred picture
+   lifts to; never a flat brand block. */
+.product:nth-child(4n + 1) .specimen {
+  background: #e6ddcf;
+}
+
+.product:nth-child(4n + 2) .specimen {
+  background: #dde0d2;
+}
+
+.product:nth-child(4n + 3) .specimen {
+  background: #e3d8dc;
+}
+
+.product:nth-child(4n) .specimen {
+  background: #d8dde2;
+}
+
+.specimenRings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: rgba(38, 33, 29, 0.34);
+}
+
+.specimen span {
+  position: relative;
+  padding: 0 0.6em;
+  font-size: clamp(2.2rem, 5.4vw, 4.4rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.productText {
+  min-width: 0;
+}
+
+.caption {
+  margin-top: 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.productTitle {
+  margin: 0.3em 0 0.55em;
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  font-weight: 340;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.stack {
+  margin: 1.2em 0 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.productLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.8rem;
+  margin: 0.6em 0 0;
+}
+
+.productLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(38, 33, 29, 0.45);
+  transition: border-color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .productLinks a:hover {
+    border-bottom-color: var(--ink);
+  }
+}
+
+/* About: the first-person voice wide, the third-person passage
+   and education in a narrower column beside it. */
+.aboutGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.aboutVoice {
+  max-width: 62ch;
+}
+
+.aboutAside {
+  padding-top: 0.2rem;
+  border-top: 1px solid rgba(38, 33, 29, 0.35);
+}
+
+.aboutAside .label {
+  margin-bottom: 1.1em;
+}
+
+.education {
+  margin-top: 2.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(38, 33, 29, 0.35);
+}
+
+.educationTitle {
+  margin: 0.4em 0 0.3em;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 340;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+/* The stack index: three quiet columns, numbers tabular. */
+.stackIndex {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 5vw, 5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(38, 33, 29, 0.35);
+}
+
+.stackIndex li {
+  display: flex;
+  gap: 1em;
+  align-items: baseline;
+  padding: 0.72em 0;
+  border-bottom: 1px solid rgba(38, 33, 29, 0.18);
+  font-size: 1.05rem;
+  font-weight: 380;
+}
+
+.stackNumber {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Writing: two large lines between hairlines. */
+.writingList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(38, 33, 29, 0.35);
+}
+
+.writingList a {
+  display: flex;
+  gap: 1.6rem;
+  align-items: baseline;
+  padding: clamp(1.4rem, 4vh, 2.2rem) 0;
+  border-bottom: 1px solid rgba(38, 33, 29, 0.35);
+  font-size: clamp(1.35rem, 3vw, 2.2rem);
+  font-weight: 340;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+  text-wrap: balance;
+  transition: padding-left 300ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .writingList a:hover {
+    padding-left: 0.6rem;
+  }
+}
+
+/* Colophon: name, the substitution stated again, contacts, mark. */
+.colophon {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr);
+  gap: clamp(1.8rem, 5vw, 5rem);
+  align-items: start;
+  margin: clamp(5rem, 13vh, 9rem) var(--margin) 0;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(38, 33, 29, 0.45);
+}
+
+.colophonName {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 380;
+  letter-spacing: -0.02em;
+}
+
+.colophonNote {
+  max-width: 48ch;
+  margin: 0.8em 0 0;
+  font-size: 0.98rem;
+  font-weight: 380;
+  line-height: 1.55;
+}
+
+.colophonContacts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.colophonContacts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .colophonContacts a:hover {
+    border-bottom-color: var(--ink);
+  }
+}
+
+.colophonMark {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ================= small screens ================= */
+
+@media (max-width: 860px) {
+  .product,
+  .productAlt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .productAlt .figure {
+    order: 0;
+  }
+
+  .aboutGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stackIndex {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .colophon {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .colophonMark {
+    text-align: left;
+  }
+
+  .centreNote {
+    top: 24%;
+  }
+}
+
+@media (max-width: 540px) {
+  .stackIndex {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .headline {
+    font-size: clamp(3.1rem, 15.5vw, 4.6rem);
+  }
+
+  .centreNote {
+    top: 17%;
+    right: var(--margin);
+    left: var(--margin);
+    width: auto;
+  }
+
+  .factRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Reduced motion: same sheet, no movement. Colour and border
+   changes stay; transforms and the writing indent go. */
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+
+  .figure img,
+  .writingList a {
+    transform: none;
+    padding-left: 0;
+  }
+}

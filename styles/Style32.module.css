@@ -1,0 +1,821 @@
+/* Style 32, Newspaper classifieds, Path A.
+   One classified section on cold newsprint: a condensed slug, an index of
+   classifications, numbered black category bands, agate columns ruled
+   between, boxed and line advertisements, a dashed reply coupon.
+   Two inks only: near-black and agate blue. No front page furniture. */
+
+.page {
+  --paper: #e9e7df;
+  --paper-deep: #dedbd0;
+  --ink: #14161a;
+  --ink-soft: #33373d;
+  --ink-faint: #4c5158;
+  --blue: #17457c;
+  --rule: rgba(20, 22, 26, 0.55);
+  --rule-soft: rgba(20, 22, 26, 0.28);
+  --condensed: "Oswald", "Arial Narrow", Helvetica, sans-serif;
+  --serif: "PT Serif", Georgia, "Times New Roman", serif;
+
+  min-height: 100vh;
+  background:
+    radial-gradient(110% 60% at 50% 0%, #3a3e45 0%, #2b2e34 55%, #212429 100%);
+  color: var(--ink);
+  font-family: var(--serif);
+  padding: clamp(10px, 2.5vw, 32px) clamp(8px, 2.5vw, 32px) 11rem;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sheet {
+  position: relative;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(18px, 3.5vw, 44px) clamp(16px, 4vw, 52px)
+    clamp(28px, 4vw, 52px);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(20, 22, 26, 0.014) 0 1px,
+      transparent 1px 3px
+    ),
+    linear-gradient(180deg, #edeae2 0%, var(--paper) 30%, #e4e1d6 100%);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 18px 48px rgba(0, 0, 0, 0.5),
+    0 56px 110px rgba(0, 0, 0, 0.38);
+}
+
+/* Crop marks at two corners of the sheet */
+.sheet::before,
+.sheet::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+}
+
+.sheet::before {
+  top: 8px;
+  left: 8px;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+
+.sheet::after {
+  right: 8px;
+  bottom: 8px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.sheet a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+
+.sheet a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sheet a {
+    transition: color 150ms ease, background-color 150ms ease;
+  }
+
+  .sheet a:hover {
+    color: var(--ink);
+  }
+}
+
+.leader {
+  flex: 1 1 20px;
+  min-width: 14px;
+  border-bottom: 2px dotted var(--ink-faint);
+  transform: translateY(-4px);
+}
+
+.section {
+  margin-top: clamp(30px, 4.5vw, 52px);
+}
+
+.standfirst {
+  max-width: 72ch;
+  margin: 14px 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.adSlug {
+  margin: 0;
+  font-family: var(--condensed);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.adCopy {
+  margin: 0 0 0.7em;
+  font-size: 0.98rem;
+  line-height: 1.52;
+  text-align: justify;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+/* ---------- Slug and index ---------- */
+
+.slug {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  gap: clamp(22px, 4vw, 52px);
+  border-top: 6px solid var(--ink);
+  padding-top: 14px;
+  box-shadow: 0 -11px 0 -10px var(--ink);
+}
+
+.slugMain {
+  min-width: 0;
+}
+
+.slugKicker {
+  margin: 0;
+  font-family: var(--condensed);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.slugWord {
+  margin: 2px 0 0;
+  font-family: var(--condensed);
+  font-size: clamp(3.2rem, 9vw, 8.2rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+
+.slugLine {
+  max-width: 62ch;
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.index {
+  border: 2px solid var(--ink);
+  padding: 16px 18px 14px;
+  align-self: start;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.indexHead {
+  margin: 0 0 8px;
+  font-family: var(--condensed);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 3px double var(--ink);
+  padding-bottom: 8px;
+}
+
+.indexList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.indexList a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 2px;
+  font-family: var(--condensed);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.indexNumber {
+  font-weight: 700;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.indexNote {
+  margin: 8px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule-soft);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ---------- Category bands ---------- */
+
+.band {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 2.5vw, 26px);
+  background: var(--ink);
+  color: #f2f0e8;
+  padding: 10px clamp(14px, 2.5vw, 24px);
+}
+
+.bandNumber {
+  font-family: var(--condensed);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1;
+  color: #9db9d9;
+  font-variant-numeric: tabular-nums;
+}
+
+.bandTitle {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--condensed);
+  font-size: clamp(1.45rem, 3.4vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.bandCount {
+  font-family: var(--condensed);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ---------- 100 display advertisement ---------- */
+
+.displayAd {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  margin-top: 18px;
+  border: 3px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+  background: rgba(255, 255, 255, 0.26);
+}
+
+/* Column-inch ruler down the side of the display ad */
+.ruler {
+  border-right: 1px solid var(--rule);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      var(--rule) 0 1px,
+      transparent 1px 12px
+    )
+    left top / 10px 100% no-repeat,
+    repeating-linear-gradient(
+      0deg,
+      var(--rule) 0 1px,
+      transparent 1px 60px
+    )
+    left top / 18px 100% no-repeat;
+}
+
+.displayBody {
+  padding: clamp(20px, 3.5vw, 40px) clamp(18px, 3.5vw, 44px);
+  min-width: 0;
+}
+
+.name {
+  margin: 8px 0 0;
+  font-family: var(--condensed);
+  font-size: clamp(2.9rem, 8.5vw, 6.8rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.role {
+  margin: 10px 0 0;
+  padding: 8px 0;
+  border-top: 3px double var(--ink);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--condensed);
+  font-size: clamp(1.3rem, 3.4vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.displayColumns {
+  columns: 2;
+  column-gap: clamp(24px, 4vw, 48px);
+  column-rule: 1px solid var(--rule-soft);
+  margin-top: 18px;
+}
+
+.displayColumns p {
+  margin: 0 0 0.8em;
+  font-size: 1.02rem;
+  line-height: 1.58;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.displayColumns .intro {
+  font-size: 1.14rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.replyRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  border: 2px solid var(--ink);
+}
+
+.replyRow li {
+  flex: 1 1 150px;
+}
+
+.replyRow li + li {
+  border-left: 1px solid var(--rule);
+}
+
+.replyRow a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 12px;
+  font-family: var(--condensed);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  text-align: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .replyRow a:hover {
+    background: var(--ink);
+    color: #f2f0e8;
+  }
+}
+
+/* ---------- 200 run-in qualities ---------- */
+
+.runIn {
+  margin: 16px 0 0;
+  padding: clamp(16px, 2.5vw, 26px);
+  border-top: 1px solid var(--rule);
+  border-bottom: 3px double var(--ink);
+  font-size: 1.12rem;
+  line-height: 1.75;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.runIn strong {
+  font-weight: 700;
+}
+
+.runInLead {
+  font-family: var(--condensed);
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ---------- 300 advertisements in agate columns ---------- */
+
+.columns {
+  columns: 4;
+  column-gap: clamp(22px, 2.6vw, 34px);
+  column-rule: 1px solid var(--rule-soft);
+  margin-top: 20px;
+}
+
+.ad {
+  break-inside: avoid;
+  margin: 0 0 26px;
+  padding: 14px 14px 10px;
+}
+
+.adBoxed {
+  border: 2.5px solid var(--ink);
+}
+
+.adLine {
+  border-top: 4px solid var(--ink);
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
+.adShaded {
+  background: var(--paper-deep);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.adDouble {
+  border: 1px solid var(--ink);
+  outline: 3px double var(--ink);
+  outline-offset: -7px;
+  padding: 20px 20px 14px;
+}
+
+.adTitle {
+  margin: 5px 0 10px;
+  font-family: var(--condensed);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.adFigure {
+  margin: 0 0 12px;
+}
+
+.adFigure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.12);
+  outline: 1px solid rgba(20, 22, 26, 0.35);
+  outline-offset: -1px;
+}
+
+.adFigure figcaption {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--ink-faint);
+}
+
+/* No screenshot: a reversed specimen block, one tick per fitting */
+.specimen {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  background: var(--ink);
+  color: #f2f0e8;
+}
+
+.specimenInitials {
+  font-family: var(--condensed);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+}
+
+.specimenTicks {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.specimenTicks span {
+  width: 5px;
+  height: 26px;
+  background: #9db9d9;
+}
+
+.fittings {
+  margin: 0 0 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule-soft);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.fittings strong {
+  font-family: var(--condensed);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.adReplies,
+.couponLinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.adReplies a,
+.couponLinks a,
+.publicLink {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  min-height: 44px;
+  padding: 7px 2px;
+  font-family: var(--condensed);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* ---------- 400 personal notices ---------- */
+
+.noticeColumns {
+  columns: 3;
+  column-gap: clamp(24px, 3vw, 40px);
+  column-rule: 1px solid var(--rule-soft);
+  margin-top: 20px;
+}
+
+.notice {
+  break-inside: avoid;
+  margin: 0 0 26px;
+  padding-top: 12px;
+  border-top: 4px solid var(--ink);
+}
+
+.noticeBoxed {
+  border: 2.5px solid var(--ink);
+  padding: 16px 18px 8px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.noticeHead {
+  margin: 5px 0 10px;
+  font-family: var(--condensed);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.degree {
+  margin: 0 0 0.7em;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* ---------- 500 tool index ---------- */
+
+.toolIndex {
+  columns: 4;
+  column-gap: clamp(24px, 3vw, 40px);
+  column-rule: 1px solid var(--rule-soft);
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 14px 0 4px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 3px double var(--ink);
+}
+
+.toolIndex li {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  break-inside: avoid;
+  padding: 5px 0;
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.toolNumber {
+  font-family: var(--condensed);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.toolName {
+  font-weight: 700;
+}
+
+.toolUses {
+  font-family: var(--condensed);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- 600 public notices ---------- */
+
+.publicGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 32px);
+  margin-top: 20px;
+}
+
+.publicNotice {
+  border: 2.5px solid var(--ink);
+  padding: clamp(16px, 2.5vw, 26px);
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.publicHead {
+  margin: 8px 0 14px;
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/* ---------- Reply coupon ---------- */
+
+.coupon {
+  margin-top: clamp(36px, 5vw, 60px);
+}
+
+.couponCut {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  color: var(--ink-faint);
+}
+
+.couponBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 360px);
+  gap: clamp(22px, 4vw, 52px);
+  border: 2px dashed var(--ink);
+  padding: clamp(18px, 3vw, 32px);
+}
+
+.couponHead {
+  margin: 0;
+  font-family: var(--condensed);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.couponText {
+  max-width: 58ch;
+  margin: 12px 0 0;
+  font-size: 1rem;
+  line-height: 1.58;
+  color: var(--ink-soft);
+}
+
+.couponLinks a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+/* ---------- Responsive recomposition ---------- */
+
+@media (max-width: 1150px) {
+  .columns {
+    columns: 3;
+  }
+
+  .toolIndex {
+    columns: 3;
+  }
+}
+
+@media (max-width: 900px) {
+  .slug {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .index {
+    max-width: 520px;
+  }
+
+  .noticeColumns {
+    columns: 2;
+  }
+
+  .couponBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .columns {
+    columns: 2;
+  }
+
+  .displayColumns {
+    columns: 1;
+  }
+
+  .publicGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .toolIndex {
+    columns: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .columns,
+  .noticeColumns {
+    columns: 1;
+  }
+
+  .ad,
+  .adDouble {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .band {
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+
+  .bandCount {
+    flex-basis: 100%;
+    text-align: left;
+  }
+
+  .role {
+    letter-spacing: 0.16em;
+  }
+
+  .replyRow li {
+    flex-basis: 100%;
+  }
+
+  .replyRow li + li {
+    border-left: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  .displayAd {
+    grid-template-columns: 16px minmax(0, 1fr);
+  }
+
+  .runIn {
+    font-size: 1.04rem;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 420px) {
+  .toolIndex {
+    columns: 1;
+  }
+
+  .slugWord {
+    font-size: 2.9rem;
+  }
+
+  .name {
+    font-size: 2.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet a {
+    transition: none;
+  }
+}

@@ -1,0 +1,1716 @@
+/* Batch C: poster styles 19-26. Rough full-page drafts. */
+.root {
+  box-sizing: border-box;
+  overflow-x: hidden;
+  padding-bottom: 7rem;
+  min-height: 100vh;
+  line-height: 1.55;
+}
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+.root img {
+  max-width: 100%;
+  display: block;
+}
+.root a {
+  color: inherit;
+}
+.root a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.root h1,
+.root h2,
+.root h3,
+.root p {
+  overflow-wrap: break-word;
+}
+.contactNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+}
+.productLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-top: 0.8rem;
+  font-weight: 600;
+}
+.stackTags,
+.techList {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+}
+.aboutParas p {
+  margin: 0 0 1rem;
+  max-width: 62ch;
+}
+.eduBlock span {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  margin-bottom: 0.4rem;
+}
+.eduBlock strong {
+  display: block;
+  font-size: 1.15rem;
+}
+.eduBlock p {
+  margin: 0.25rem 0 0;
+}
+.blogLinks {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 70ch;
+}
+.blogLinks > span {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+}
+.thumbImg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.thumbFallback {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1rem;
+  font-weight: 700;
+}
+
+/* ---------- 19 Visible grid ---------- */
+.s19 {
+  --ink: #14161a;
+  background:
+    linear-gradient(to right, rgba(20, 22, 26, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 22, 26, 0.16) 1px, transparent 1px),
+    linear-gradient(to right, rgba(20, 22, 26, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 22, 26, 0.45) 1px, transparent 1px),
+    #f4f4f1;
+  background-size: 48px 48px, 48px 48px, 192px 192px, 192px 192px, auto;
+  background-position: -24px -24px;
+  color: var(--ink);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 300;
+  padding-left: clamp(1rem, 5vw, 4rem);
+  padding-right: clamp(1rem, 5vw, 4rem);
+}
+.s19Hero {
+  padding: 2rem 0 3rem;
+  border-bottom: 2px solid var(--ink);
+}
+.s19Meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border: 1px solid var(--ink);
+  padding: 0.6rem 0.8rem;
+  background: rgba(255, 255, 255, 0.65);
+}
+.s19Role {
+  margin: 3rem 0 0;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.s19Name {
+  margin: 0.4rem 0 0 -0.06em;
+  font-size: clamp(3rem, 13.5vw, 11rem);
+  line-height: 0.88;
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+.s19Name span {
+  display: block;
+}
+.s19Name span:last-child {
+  margin-left: clamp(0px, 18vw, 16rem);
+  background: #f4f4f1;
+  width: fit-content;
+  max-width: 100%;
+  padding-right: 0.1em;
+}
+.s19HeroFoot {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--ink);
+  padding-top: 1.2rem;
+}
+.s19Intro {
+  font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+  line-height: 1.3;
+  margin: 0;
+  max-width: 34ch;
+}
+.s19 .contactNav a {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 0.15rem;
+}
+.s19Keywords {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  margin: 2rem 0 0;
+  text-transform: uppercase;
+}
+.s19Section {
+  padding: 3rem 0;
+  border-bottom: 2px solid var(--ink);
+}
+.s19SecHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem 1.5rem;
+  border: 1px solid var(--ink);
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 0;
+}
+.s19SecHead h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  flex: 1;
+}
+.s19SecHead span {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+.s19Projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+}
+.s19Project {
+  border: 1px solid var(--ink);
+  margin: -1px 0 0 -1px;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 1rem;
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+}
+.s19Project:nth-child(3n + 2) {
+  transform: translateY(1.5rem);
+}
+.s19ProjNum {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1;
+}
+.s19 .thumbImg {
+  filter: grayscale(1);
+  border: 1px solid var(--ink);
+}
+.s19 .thumbFallback {
+  border: 1px solid var(--ink);
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 23px,
+    rgba(20, 22, 26, 0.25) 23px 24px
+  );
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.s19ProjBody h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.s19ProjBody p {
+  margin: 0 0 0.7rem;
+}
+.s19 .stackTags li,
+.s19 .techList li {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  border: 1px solid var(--ink);
+  padding: 0.2rem 0.5rem;
+  background: #fff;
+}
+.s19 .productLinks a {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.82rem;
+}
+.s19AboutGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 0;
+}
+.s19AboutGrid > * {
+  border: 1px solid var(--ink);
+  margin: -1px 0 0 -1px;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 1.2rem;
+}
+.s19 .techList {
+  margin-top: 0;
+}
+.s19 .techList li {
+  padding: 0.7rem 0.9rem;
+  font-size: 0.85rem;
+}
+.s19Footer {
+  padding: 3rem 0 1rem;
+  display: grid;
+  gap: 2rem;
+}
+
+/* ---------- 20 Photo doodle ---------- */
+.s20 {
+  --ink: #2b2118;
+  --red: #c23b2a;
+  --blue: #2456a6;
+  background:
+    radial-gradient(circle at 85% 6%, rgba(194, 59, 42, 0.12), transparent 26rem),
+    repeating-linear-gradient(0deg, transparent 0 35px, rgba(36, 86, 166, 0.12) 35px 36px),
+    #f7efdc;
+  color: var(--ink);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  padding-left: clamp(1rem, 5vw, 4rem);
+  padding-right: clamp(1rem, 5vw, 4rem);
+}
+.s20Hero {
+  position: relative;
+  padding: 3rem 0 2.5rem;
+}
+.s20Doodle {
+  width: min(340px, 80vw);
+  height: auto;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: rotate(-2deg);
+}
+.s20Role {
+  color: var(--red);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  margin: 1rem 0 0;
+}
+.s20Name {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(2.9rem, 12vw, 9.5rem);
+  line-height: 0.9;
+  margin: 0.3rem 0;
+  letter-spacing: -0.02em;
+}
+.s20Name span {
+  display: block;
+}
+.s20Name span:last-child {
+  margin-left: clamp(0px, 9vw, 8rem);
+  color: var(--blue);
+  transform: rotate(-1deg);
+  width: fit-content;
+  max-width: 100%;
+}
+.s20Intro {
+  font-size: clamp(1.15rem, 2.6vw, 1.7rem);
+  max-width: 36ch;
+  line-height: 1.35;
+}
+.s20Note {
+  font-family: "Caveat", cursive;
+  font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+  line-height: 1.15;
+  color: var(--red);
+  transform: rotate(-1.5deg);
+  max-width: 34ch;
+  margin: 1.2rem 0;
+}
+.s20 .contactNav a {
+  background: #fffdf4;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.s20Keywords {
+  font-family: "Caveat", cursive;
+  font-size: 1.5rem;
+  color: var(--blue);
+  margin-top: 1.6rem;
+}
+.s20Section {
+  padding: 2.8rem 0;
+}
+.s20Section h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  margin: 0 0 1.8rem;
+  line-height: 1;
+}
+.s20Arrow {
+  font-family: "Caveat", cursive;
+  color: var(--red);
+  font-size: 0.62em;
+  white-space: nowrap;
+}
+.s20Projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 2rem 1.6rem;
+}
+.s20Project {
+  position: relative;
+  background: #fffdf4;
+  border: 2px solid var(--ink);
+  padding: 1.1rem;
+  box-shadow: 6px 7px 0 rgba(43, 33, 24, 0.85);
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+}
+.s20Project:nth-child(odd) {
+  transform: rotate(-0.8deg);
+}
+.s20Project:nth-child(even) {
+  transform: rotate(0.9deg) translateY(1rem);
+}
+.s20Tape {
+  position: absolute;
+  top: -0.8rem;
+  left: 50%;
+  width: 7rem;
+  height: 1.5rem;
+  margin-left: -3.5rem;
+  background: rgba(240, 205, 110, 0.75);
+  transform: rotate(-3deg);
+  border-left: 2px dashed rgba(43, 33, 24, 0.3);
+  border-right: 2px dashed rgba(43, 33, 24, 0.3);
+}
+.s20ProjNum {
+  font-family: "Caveat", cursive;
+  font-size: 1.45rem;
+  color: var(--blue);
+  line-height: 1;
+}
+.s20 .thumbImg {
+  border: 2px solid var(--ink);
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+}
+.s20 .thumbFallback {
+  border: 2px dashed var(--blue);
+  background:
+    radial-gradient(circle at 20% 30%, rgba(194, 59, 42, 0.25), transparent 6rem),
+    #fdf6e3;
+  font-family: "Caveat", cursive;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+.s20ProjBody h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.65rem;
+  margin: 0 0 0.5rem;
+}
+.s20ProjBody p {
+  margin: 0 0 0.7rem;
+}
+.s20 .stackTags li,
+.s20 .techList li {
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.8rem;
+  background: #fff;
+}
+.s20 .techList li:nth-child(3n) {
+  background: #f3d36b;
+  transform: rotate(-2deg);
+}
+.s20 .techList li:nth-child(4n) {
+  background: #bcd3f5;
+  transform: rotate(2deg);
+}
+.s20 .productLinks a {
+  color: var(--red);
+}
+.s20About {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 2rem;
+  background: rgba(255, 253, 244, 0.75);
+  border: 2px solid var(--ink);
+  padding: clamp(1.2rem, 4vw, 2.4rem);
+  transform: rotate(-0.3deg);
+}
+.s20Footer {
+  padding: 2rem 0 1rem;
+  display: grid;
+  gap: 1.4rem;
+  border-top: 3px dashed var(--red);
+}
+
+/* ---------- 21 Grainy gradient ---------- */
+.s21 {
+  --ink: #2a2230;
+  background: #f3ece4;
+  color: var(--ink);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 300;
+}
+.s21Hero {
+  position: relative;
+  overflow: hidden;
+  padding: 3rem clamp(1rem, 6vw, 5rem) 4rem;
+  color: #fdf6ec;
+  isolation: isolate;
+}
+.s21Horizon {
+  position: absolute;
+  inset: -30% -20% auto;
+  height: 135%;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 55% 42% at 50% 58%, #ff5a3c 0%, #e91e63 34%, rgba(233, 30, 99, 0) 68%),
+    radial-gradient(ellipse 90% 60% at 50% 30%, #7a2ea0 0%, #2c2a72 48%, #101736 78%),
+    linear-gradient(180deg, #101736 0%, #3b2a7a 52%, #c2185b 82%, #f3ece4 100%);
+  border-radius: 0 0 50% 50% / 0 0 18% 18%;
+}
+.s21Horizon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.55) 0.6px, transparent 0.7px),
+    radial-gradient(rgba(0, 0, 0, 0.4) 0.6px, transparent 0.7px);
+  background-size: 3px 3px, 5px 5px;
+  background-position: 0 0, 2px 3px;
+  mix-blend-mode: overlay;
+}
+.s21Role {
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 0.75rem;
+  margin: 0;
+}
+.s21Name {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(3.2rem, 14vw, 12rem);
+  line-height: 0.92;
+  margin: 1.2rem 0 0 -0.04em;
+  letter-spacing: -0.02em;
+  width: 108%;
+}
+.s21Name span {
+  display: block;
+}
+.s21Name em {
+  font-style: italic;
+  font-weight: 500;
+}
+.s21Intro {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.25rem, 3vw, 1.9rem);
+  line-height: 1.35;
+  max-width: 30ch;
+  margin: 2rem 0 1.4rem;
+}
+.s21 .s21Hero .contactNav a {
+  text-decoration: none;
+  border-bottom: 1px solid rgba(253, 246, 236, 0.7);
+  padding-bottom: 0.15rem;
+  font-size: 0.92rem;
+}
+.s21Facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 1.2rem;
+  margin: 3rem 0 0;
+  border-top: 1px solid rgba(253, 246, 236, 0.45);
+  padding-top: 1.2rem;
+  font-size: 0.9rem;
+}
+.s21Facts dt {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.68rem;
+  opacity: 0.85;
+}
+.s21Facts dd {
+  margin: 0.35rem 0 0;
+}
+.s21Section {
+  padding: 3.5rem clamp(1rem, 6vw, 5rem);
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+.s21Section h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  margin: 0 0 2rem;
+}
+.s21Projects {
+  display: grid;
+  gap: 0;
+}
+.s21Project {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  gap: 0.4rem 1.4rem;
+  padding: 2rem 0;
+  border-top: 1px solid rgba(42, 34, 48, 0.25);
+}
+.s21Project .thumbImg,
+.s21Project .thumbFallback {
+  grid-column: 2;
+  max-width: 560px;
+  border-radius: 2px;
+}
+.s21 .thumbFallback {
+  background:
+    radial-gradient(ellipse at 50% 110%, rgba(233, 30, 99, 0.5), transparent 65%),
+    linear-gradient(180deg, #2c2a72, #7a2ea0);
+  color: #fdf6ec;
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.5rem;
+}
+.s21Project > div:last-child {
+  grid-column: 2;
+}
+.s21ProjNum {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-size: 1.6rem;
+  color: #c2185b;
+}
+.s21Project h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  margin: 0.8rem 0 0.6rem;
+}
+.s21Project p {
+  margin: 0 0 0.7rem;
+  max-width: 62ch;
+}
+.s21 .stackTags li,
+.s21 .techList li {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+.s21 .stackTags li::after,
+.s21 .techList li::after {
+  content: " ·";
+  color: #c2185b;
+}
+.s21 .productLinks a {
+  color: #a4134f;
+}
+.s21About {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 2.5rem;
+}
+.s21About .aboutParas p:first-child::first-letter {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 3.2em;
+  float: left;
+  line-height: 0.85;
+  padding-right: 0.12em;
+  color: #c2185b;
+}
+.s21Footer {
+  padding: 3rem clamp(1rem, 6vw, 5rem) 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  gap: 2rem;
+  border-top: 1px solid rgba(42, 34, 48, 0.25);
+}
+.s21Footer .contactNav a {
+  font-size: 0.92rem;
+}
+
+/* ---------- 22 Experimental poster ---------- */
+.s22 {
+  --ink: #17181c;
+  background: #fbfbf8;
+  color: var(--ink);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+.s22Hero {
+  position: relative;
+  padding: 1.2rem clamp(1rem, 4vw, 3rem) 3rem;
+  overflow: hidden;
+}
+.s22Feeling {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  max-width: 42ch;
+}
+.s22Cut {
+  position: relative;
+  height: clamp(220px, 42vw, 460px);
+  margin: 1.6rem calc(-1 * clamp(1rem, 4vw, 3rem)) 0;
+  background: var(--ink);
+  overflow: hidden;
+}
+.s22Cut img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.9) brightness(1.12);
+  clip-path: polygon(0 0, 72% 0, 58% 100%, 0 100%);
+}
+.s22Cut span {
+  position: absolute;
+  right: 6%;
+  top: 12%;
+  width: clamp(90px, 18vw, 220px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fbfbf8;
+  mix-blend-mode: difference;
+}
+.s22Cut i {
+  position: absolute;
+  left: 52%;
+  bottom: -10%;
+  width: clamp(70px, 14vw, 170px);
+  aspect-ratio: 1;
+  background: #fbfbf8;
+  transform: rotate(24deg);
+  mix-blend-mode: difference;
+}
+.s22Role {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 1.6rem 0 0;
+}
+.s22Name {
+  font-size: clamp(2.7rem, 11.5vw, 10rem);
+  line-height: 0.9;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  margin: 0.4rem 0;
+  text-transform: uppercase;
+}
+.s22Name span {
+  display: block;
+}
+.s22Name span:last-child {
+  -webkit-text-stroke: 2px var(--ink);
+  color: transparent;
+}
+.s22Intro {
+  font-size: clamp(1.1rem, 2.6vw, 1.55rem);
+  max-width: 38ch;
+  line-height: 1.35;
+}
+.s22 .contactNav a {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+  text-underline-offset: 4px;
+}
+.s22Credits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.4rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 0.55rem 0;
+  margin: 2rem 0 0;
+}
+.s22Section {
+  padding: 3rem clamp(1rem, 4vw, 3rem);
+}
+.s22Section h2 {
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.6rem;
+}
+.s22Projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 1rem;
+}
+.s22Project {
+  border: 2px solid var(--ink);
+  padding: 1.1rem;
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+  background: #fbfbf8;
+}
+.s22Project:nth-child(even) {
+  background: var(--ink);
+  color: #fbfbf8;
+}
+.s22ProjNum {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8rem;
+}
+.s22 .thumbImg {
+  filter: grayscale(1) contrast(1.65) brightness(1.05);
+  clip-path: polygon(0 0, 100% 0, 100% 84%, 82% 100%, 0 100%);
+}
+.s22 .thumbFallback {
+  background: var(--ink);
+  color: #fbfbf8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  clip-path: polygon(0 0, 100% 0, 100% 84%, 82% 100%, 0 100%);
+}
+.s22Project:nth-child(even) .thumbFallback {
+  background: #fbfbf8;
+  color: var(--ink);
+}
+.s22ProjBody h3 {
+  font-size: 1.7rem;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.6rem;
+  line-height: 1.05;
+}
+.s22ProjBody p {
+  margin: 0 0 0.7rem;
+}
+.s22 .stackTags li,
+.s22 .techList li {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  padding: 0.18rem 0.5rem;
+}
+.s22About {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 2.5rem;
+  max-width: 1100px;
+}
+.s22Footer {
+  padding: 2.5rem clamp(1rem, 4vw, 3rem) 1rem;
+  display: grid;
+  gap: 1.6rem;
+  background: var(--ink);
+  color: #fbfbf8;
+}
+.s22Footer .s22Credits {
+  border-color: #fbfbf8;
+  margin: 0;
+}
+
+/* ---------- 23 Spectrum gradient ---------- */
+.s23 {
+  --ink: #ece9e2;
+  background: #111114;
+  color: var(--ink);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 300;
+}
+.s23Hero {
+  position: relative;
+  overflow: hidden;
+  padding: 2.5rem clamp(1rem, 6vw, 5rem) 3.5rem;
+}
+.s23Spectrum {
+  position: absolute;
+  inset: -55% -25% auto;
+  height: 115%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 62%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.55) 12%, rgba(255, 255, 255, 0) 30%),
+    conic-gradient(
+      from 200deg at 50% 62%,
+      #ff2d55, #ff9500, #ffd60a, #30d158, #64d2ff, #0a84ff, #bf5af2, #ff2d55
+    );
+  filter: blur(46px) saturate(1.25);
+  opacity: 0.92;
+  clip-path: polygon(0 0, 100% 0, 100% 58%, 0 88%);
+}
+.s23Hero > *:not(.s23Spectrum) {
+  position: relative;
+}
+.s23Role {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #111114;
+  background: rgba(255, 255, 255, 0.72);
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.35rem 0.7rem;
+  margin: 0;
+}
+.s23Name {
+  margin: clamp(6rem, 22vw, 13rem) 0 0;
+  font-size: clamp(3rem, 12.5vw, 10.5rem);
+  line-height: 0.92;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #f4f1ea;
+}
+.s23Name span {
+  display: block;
+}
+.s23Dense {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 1.2rem 2.5rem;
+  margin-top: 2.2rem;
+  border-top: 1px solid rgba(236, 233, 226, 0.35);
+  padding-top: 1.4rem;
+  font-size: 0.98rem;
+}
+.s23Dense p {
+  margin: 0;
+  max-width: 52ch;
+}
+.s23Intro {
+  font-size: clamp(1.15rem, 2.6vw, 1.6rem);
+  line-height: 1.35;
+  font-weight: 400;
+}
+.s23 .contactNav a {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+  text-underline-offset: 4px;
+}
+.s23Section {
+  padding: 3.2rem clamp(1rem, 6vw, 5rem);
+  max-width: 1240px;
+  margin: 0 auto;
+  width: 100%;
+}
+.s23Section h2 {
+  font-size: clamp(2rem, 6vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.8rem;
+}
+.s23Projects {
+  display: grid;
+  gap: 0;
+}
+.s23Project {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0.5rem 1.4rem;
+  padding: 2rem 0;
+  border-top: 1px solid rgba(236, 233, 226, 0.22);
+}
+.s23Project::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: min(180px, 40%);
+  height: 2px;
+  background: linear-gradient(90deg, #ff2d55, #ffd60a, #30d158, #0a84ff, #bf5af2);
+}
+.s23ProjNum {
+  font-family: "IBM Plex Mono", monospace;
+  color: rgba(236, 233, 226, 0.65);
+}
+.s23Project .thumbImg,
+.s23Project .thumbFallback {
+  grid-column: 2;
+  max-width: 520px;
+}
+.s23Project > div:last-child {
+  grid-column: 2;
+}
+.s23 .thumbFallback {
+  background:
+    radial-gradient(circle at 50% 130%, rgba(255, 255, 255, 0.85), transparent 55%),
+    conic-gradient(from 210deg at 50% 120%, #ff2d55, #ffd60a, #30d158, #0a84ff, #bf5af2, #ff2d55);
+  color: #111114;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.s23Project h3 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0.9rem 0 0.6rem;
+}
+.s23Project p {
+  margin: 0 0 0.7rem;
+  max-width: 64ch;
+  color: rgba(236, 233, 226, 0.88);
+}
+.s23 .stackTags li,
+.s23 .techList li {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  border: 1px solid rgba(236, 233, 226, 0.4);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+.s23 .productLinks a {
+  color: #ffd60a;
+}
+.s23About {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 2.5rem;
+}
+.s23Footer {
+  padding: 3rem clamp(1rem, 6vw, 5rem) 1rem;
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  gap: 2rem;
+  border-top: 1px solid rgba(236, 233, 226, 0.22);
+}
+
+/* ---------- 24 Brutalist typography ---------- */
+.s24 {
+  --ink: #111;
+  --spot: #e63a00;
+  background:
+    radial-gradient(rgba(17, 17, 17, 0.14) 0.7px, transparent 0.8px),
+    #efe7d8;
+  background-size: 7px 7px, auto;
+  color: var(--ink);
+  font-family: "Archivo", system-ui, sans-serif;
+}
+.s24Hero {
+  padding: 1.4rem clamp(0.8rem, 3vw, 2.5rem) 2.5rem;
+  border-bottom: 10px solid var(--ink);
+}
+.s24MonoCell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  font-size: 0.78rem;
+  border: 3px solid var(--ink);
+  padding: 0.7rem 0.9rem;
+  background: #efe7d8;
+}
+.s24MonoCell span:nth-child(2) {
+  color: var(--spot);
+}
+.s24Name {
+  font-family: "Anton", "Archivo", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(4.2rem, 19vw, 17rem);
+  line-height: 0.84;
+  letter-spacing: 0.005em;
+  margin: 1.2rem 0 0;
+}
+.s24Name span {
+  display: block;
+}
+.s24Name span:nth-child(2) {
+  color: var(--spot);
+  margin-left: clamp(0px, 8vw, 7rem);
+}
+.s24Name span:nth-child(3) {
+  text-align: right;
+}
+.s24Role {
+  font-family: "Anton", "Archivo", sans-serif;
+  text-transform: uppercase;
+  font-size: clamp(1.5rem, 5vw, 3rem);
+  line-height: 1;
+  margin: 1.4rem 0 0;
+  background: var(--ink);
+  color: #efe7d8;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.35rem 0.8rem;
+}
+.s24Intro {
+  font-size: clamp(1.15rem, 2.8vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.3;
+  max-width: 36ch;
+  margin: 1.6rem 0;
+}
+.s24 .contactNav a {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  border: 3px solid var(--ink);
+  padding: 0.4rem 0.8rem;
+  text-decoration: none;
+  background: #efe7d8;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.s24 .contactNav a:hover {
+  background: var(--spot);
+  color: #fff;
+}
+.s24Keywords {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  margin: 1.8rem 0 0;
+  border-top: 3px solid var(--ink);
+  padding-top: 0.8rem;
+}
+.s24Section {
+  padding: 2.8rem clamp(0.8rem, 3vw, 2.5rem);
+  border-bottom: 10px solid var(--ink);
+}
+.s24Section h2 {
+  font-family: "Anton", "Archivo", sans-serif;
+  font-weight: 400;
+  font-size: clamp(3rem, 11vw, 8rem);
+  line-height: 0.9;
+  margin: 0 0 1.8rem;
+  text-transform: uppercase;
+}
+.s24Projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 0;
+  border: 4px solid var(--ink);
+}
+.s24Project {
+  border: 2px solid var(--ink);
+  margin: -2px;
+  padding: 1.1rem;
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+  background: #efe7d8;
+}
+.s24Project:nth-child(3n) {
+  background: var(--ink);
+  color: #efe7d8;
+}
+.s24ProjNum {
+  font-family: "Anton", "Archivo", sans-serif;
+  font-size: 3rem;
+  line-height: 0.9;
+  color: var(--spot);
+}
+.s24 .thumbImg {
+  filter: grayscale(1) contrast(1.7);
+  border: 4px solid var(--ink);
+}
+.s24 .thumbFallback {
+  background: var(--ink);
+  color: #efe7d8;
+  font-family: "Anton", "Archivo", sans-serif;
+  font-weight: 400;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  border: 4px solid var(--ink);
+}
+.s24Project:nth-child(3n) .thumbFallback {
+  background: var(--spot);
+  color: #fff;
+}
+.s24Project h3 {
+  font-family: "Anton", "Archivo", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 2rem;
+  line-height: 1;
+  margin: 0 0 0.7rem;
+}
+.s24Project p {
+  margin: 0 0 0.7rem;
+  font-weight: 500;
+}
+.s24 .stackTags li,
+.s24 .techList li {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 2px solid currentColor;
+  padding: 0.18rem 0.5rem;
+}
+.s24 .productLinks a {
+  font-family: "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+  color: var(--spot);
+}
+.s24Project:nth-child(3n) .productLinks a {
+  color: #ffb199;
+}
+.s24About {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 2rem;
+  font-weight: 500;
+}
+.s24Footer {
+  padding: 2.8rem clamp(0.8rem, 3vw, 2.5rem) 0;
+  display: grid;
+  gap: 2rem;
+}
+.s24FootName {
+  font-family: "Anton", "Archivo", sans-serif;
+  text-transform: uppercase;
+  font-size: clamp(2.4rem, 10.5vw, 9rem);
+  line-height: 0.88;
+  margin: 1rem 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  color: var(--spot);
+}
+
+/* ---------- 25 Fragmented photography ---------- */
+.s25 {
+  --ink: #33383b;
+  --muted: #7d8a8d;
+  background:
+    linear-gradient(180deg, #dfe8e6 0%, #eef0ea 34%, #f4f2ec 100%);
+  color: var(--ink);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 300;
+}
+.s25Hero {
+  position: relative;
+  min-height: 92vh;
+  padding: clamp(2rem, 8vh, 6rem) clamp(1rem, 6vw, 5rem) 4rem;
+  overflow: hidden;
+}
+.s25Fragments span,
+.s25Fragments i,
+.s25Fragments b,
+.s25Fragments em {
+  position: absolute;
+  display: block;
+}
+.s25Fragments span {
+  right: 8%;
+  top: 10%;
+  width: min(420px, 62vw);
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(150deg, #aebfb8, #6f8580 55%, #43544f);
+  transform: rotate(1.5deg);
+}
+.s25Fragments i {
+  right: 34%;
+  top: 46%;
+  width: min(260px, 44vw);
+  aspect-ratio: 16 / 7;
+  background: linear-gradient(90deg, #c8d2cc, #8fa39b);
+  transform: translateX(18%) rotate(-2deg);
+}
+.s25Fragments b {
+  right: 5%;
+  top: 62%;
+  width: min(120px, 24vw);
+  aspect-ratio: 1 / 2.4;
+  background: #54665f;
+  transform: rotate(3deg);
+}
+.s25Fragments em {
+  right: 46%;
+  top: 16%;
+  width: min(90px, 18vw);
+  aspect-ratio: 1;
+  background: rgba(255, 255, 255, 0.55);
+  transform: rotate(-6deg);
+}
+.s25Label {
+  position: relative;
+  max-width: 560px;
+  background: rgba(250, 249, 245, 0.92);
+  border-left: 3px solid var(--ink);
+  padding: clamp(1.4rem, 4vw, 2.6rem);
+  margin-top: clamp(4rem, 18vh, 11rem);
+}
+.s25Role {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin: 0;
+}
+.s25Name {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 8vw, 5.2rem);
+  line-height: 1.02;
+  margin: 0.8rem 0;
+}
+.s25Name span {
+  display: block;
+}
+.s25Name span:last-child {
+  font-style: italic;
+}
+.s25Intro {
+  font-size: 1.12rem;
+  line-height: 1.5;
+  margin: 0 0 1rem;
+}
+.s25Caption {
+  color: var(--muted);
+  font-size: 0.92rem;
+  border-top: 1px solid rgba(51, 56, 59, 0.25);
+  padding-top: 0.9rem;
+}
+.s25 .contactNav a {
+  font-size: 0.9rem;
+  text-underline-offset: 4px;
+}
+.s25Section {
+  padding: 4rem clamp(1rem, 6vw, 5rem);
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+.s25Section h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  margin: 0 0 2.4rem;
+}
+.s25Projects {
+  display: grid;
+  gap: clamp(3rem, 8vw, 6rem);
+}
+.s25Project {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 1.6rem 3rem;
+  align-items: start;
+}
+.s25Project:nth-child(even) .s25ProjMedia {
+  order: 2;
+  transform: translateY(1.6rem);
+}
+.s25ProjMedia {
+  position: relative;
+  padding-bottom: 2.2rem;
+}
+.s25ProjMedia .thumbImg,
+.s25ProjMedia .thumbFallback {
+  width: 88%;
+  filter: saturate(0.72) contrast(0.96);
+}
+.s25 .thumbFallback {
+  background: linear-gradient(155deg, #b7c4bd, #71857d 60%, #4a5a54);
+  color: #f4f2ec;
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.5rem;
+  text-align: left;
+  place-items: end start;
+}
+.s25ProjMedia span,
+.s25ProjMedia i {
+  position: absolute;
+  display: block;
+  background: #93a69d;
+}
+.s25ProjMedia span {
+  right: 0;
+  top: 12%;
+  width: 26%;
+  aspect-ratio: 1 / 1.8;
+  transform: translateX(8%) rotate(2deg);
+  opacity: 0.75;
+}
+.s25ProjMedia i {
+  left: 18%;
+  bottom: 0;
+  width: 52%;
+  height: 1.1rem;
+  transform: rotate(-1.5deg);
+  background: #c3cec7;
+}
+.s25ProjLabel {
+  max-width: 52ch;
+  border-left: 1px solid rgba(51, 56, 59, 0.35);
+  padding-left: 1.4rem;
+}
+.s25ProjLabel > span {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+.s25ProjLabel h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  margin: 0.4rem 0 0.7rem;
+  line-height: 1.08;
+}
+.s25ProjLabel p {
+  margin: 0 0 0.8rem;
+}
+.s25 .stackTags li,
+.s25 .techList li {
+  font-size: 0.82rem;
+  color: #55605f;
+}
+.s25 .stackTags li::after,
+.s25 .techList li::after {
+  content: " /";
+  color: var(--muted);
+}
+.s25 .productLinks a {
+  color: #33544c;
+}
+.s25About {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 2.5rem;
+}
+.s25Footer {
+  padding: 3rem clamp(1rem, 6vw, 5rem) 1rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  gap: 2rem;
+  border-top: 1px solid rgba(51, 56, 59, 0.25);
+}
+
+/* ---------- 26 Industrial sci-fi ---------- */
+.s26 {
+  --ink: #1d1f22;
+  --panel: #c9cbc9;
+  --panel2: #a9aba9;
+  --orange: #ff6a1a;
+  background:
+    radial-gradient(rgba(29, 31, 34, 0.28) 1px, transparent 1.2px),
+    #8f918f;
+  background-size: 14px 14px, auto;
+  color: var(--ink);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  padding-left: clamp(0.8rem, 3vw, 2.5rem);
+  padding-right: clamp(0.8rem, 3vw, 2.5rem);
+}
+.s26Hero {
+  background: var(--panel);
+  border: 3px solid var(--ink);
+  clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 44px 100%, 0 calc(100% - 44px));
+  padding: clamp(1.2rem, 4vw, 3rem);
+  margin-top: 1.4rem;
+  position: relative;
+  overflow: hidden;
+}
+.s26TopBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 0.8rem;
+}
+.s26Code {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  font-size: clamp(5rem, 20vw, 16rem);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  margin: 1rem 0 0;
+  color: transparent;
+  -webkit-text-stroke: 3px var(--ink);
+  clip-path: polygon(0 0, 92% 0, 100% 22%, 100% 100%, 8% 100%, 0 78%);
+}
+.s26Name {
+  font-size: clamp(2.8rem, 10vw, 8rem);
+  line-height: 0.92;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  margin: 0.6rem 0 0;
+}
+.s26Name span {
+  display: block;
+}
+.s26Name span:last-child {
+  margin-left: clamp(0px, 7vw, 6rem);
+}
+.s26Role {
+  font-family: "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.82rem;
+  margin: 1.2rem 0 0;
+}
+.s26Intro {
+  font-size: clamp(1.1rem, 2.6vw, 1.55rem);
+  line-height: 1.4;
+  max-width: 38ch;
+  margin: 1rem 0 1.6rem;
+}
+.s26Orange {
+  background: var(--orange);
+  border: 3px solid var(--ink);
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
+  padding: 1rem 1.2rem;
+  max-width: 720px;
+}
+.s26Orange > span {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  margin-bottom: 0.7rem;
+}
+.s26Orange .contactNav a {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-underline-offset: 4px;
+}
+.s26Diagram {
+  width: min(560px, 100%);
+  height: auto;
+  margin-top: 2rem;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.s26Diagram text {
+  fill: var(--ink);
+  stroke: none;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+.s26Keywords {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  margin: 1.6rem 0 0;
+  border-top: 2px dashed var(--ink);
+  padding-top: 0.9rem;
+}
+.s26Section {
+  background: var(--panel);
+  border: 3px solid var(--ink);
+  margin-top: 1.4rem;
+  padding: clamp(1.2rem, 4vw, 2.6rem);
+  clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%);
+}
+.s26Section:nth-of-type(even) {
+  background: var(--panel2);
+  margin-left: clamp(0px, 4vw, 3.5rem);
+}
+.s26Section h2 {
+  font-size: clamp(1.9rem, 6vw, 3.6rem);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin: 0 0 1.8rem;
+}
+.s26Section h2 span {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.42em;
+  vertical-align: super;
+  background: var(--orange);
+  border: 2px solid var(--ink);
+  padding: 0.15rem 0.45rem;
+  margin-right: 0.6rem;
+}
+.s26Projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 1rem;
+}
+.s26Project {
+  background: #d7d9d7;
+  border: 3px solid var(--ink);
+  clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+  padding: 1.1rem;
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+}
+.s26Project:nth-child(4n + 2) {
+  background:
+    repeating-linear-gradient(45deg, rgba(29, 31, 34, 0.14) 0 6px, transparent 6px 14px),
+    #d7d9d7;
+}
+.s26ProjNum {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+}
+.s26 .thumbImg {
+  filter: saturate(0.55) contrast(1.08);
+  border: 3px solid var(--ink);
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+}
+.s26 .thumbFallback {
+  background:
+    repeating-linear-gradient(45deg, rgba(29, 31, 34, 0.2) 0 5px, transparent 5px 12px),
+    #b9bbb9;
+  border: 3px solid var(--ink);
+  font-family: "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+}
+.s26Project h3 {
+  font-size: 1.65rem;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0 0 0.6rem;
+}
+.s26Project p {
+  margin: 0 0 0.7rem;
+}
+.s26 .stackTags li,
+.s26 .techList li {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 2px solid var(--ink);
+  padding: 0.18rem 0.5rem;
+  background: #e8eae8;
+}
+.s26 .productLinks a {
+  font-family: "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+.s26About {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 2rem;
+}
+.s26Footer {
+  background: var(--ink);
+  color: #e8eae8;
+  border: 3px solid var(--ink);
+  margin-top: 1.4rem;
+  padding: clamp(1.2rem, 4vw, 2.6rem);
+  display: grid;
+  gap: 1.6rem;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), calc(100% - 34px) 100%, 0 100%);
+}
+.s26Footer .contactNav a {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.88rem;
+}
+.s26Footer > p {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  margin: 0;
+  color: var(--orange);
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 560px) {
+  .s19Name {
+    font-size: 11.5vw;
+  }
+  .s19Name span:last-child {
+    margin-left: 7vw;
+  }
+  .s20Name {
+    font-size: 12.5vw;
+  }
+  .s21Name {
+    font-size: 13vw;
+  }
+  .s22Name {
+    font-size: 10.8vw;
+  }
+  .s23Name {
+    font-size: 12vw;
+  }
+  .s24Name {
+    font-size: 19vw;
+  }
+  .s26Name {
+    font-size: 9.2vw;
+  }
+  .s26Code {
+    font-size: 18vw;
+  }
+  .s19Project:nth-child(3n + 2) {
+    transform: none;
+  }
+  .s20Project:nth-child(even) {
+    transform: rotate(0.6deg);
+  }
+  .s21Project,
+  .s23Project {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .s21Project .thumbImg,
+  .s21Project .thumbFallback,
+  .s21Project > div:last-child,
+  .s23Project .thumbImg,
+  .s23Project .thumbFallback,
+  .s23Project > div:last-child {
+    grid-column: 1;
+  }
+  .s25Project:nth-child(even) .s25ProjMedia {
+    order: 0;
+    transform: none;
+  }
+  .s25Label {
+    margin-top: 9rem;
+  }
+  .s26Section:nth-of-type(even) {
+    margin-left: 0;
+  }
+}

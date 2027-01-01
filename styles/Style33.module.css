@@ -1,0 +1,770 @@
+/* Style 33, Museum archive placard, Path A.
+   The registrar's flat file on a storage table: one oversized tombstone
+   placard, a finding aid, tabbed object folders with sleeved photographs
+   or label specimens, ruled curatorial index cards, a holdings index
+   with true use counts, and request slips. Newsreader for the placard
+   voice, IBM Plex Mono for every registrar's stamp and file number. */
+
+.page {
+  --board: #d9dedb;
+  --board-deep: #c9d1cc;
+  --card: #fdfcf7;
+  --card-shade: #f4f1e6;
+  --folder: #e9dcbc;
+  --folder-edge: #d8c491;
+  --ink: #22271f;
+  --ink-soft: #42483c;
+  --ink-faint: #5b6152;
+  --stamp: #274b73;
+  --pencil: #a83a28;
+  --rule: rgba(34, 39, 31, 0.3);
+  --rule-soft: rgba(34, 39, 31, 0.16);
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", "Courier New", monospace;
+
+  position: relative;
+  overflow-x: clip;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 47px,
+      rgba(34, 39, 31, 0.05) 47px,
+      rgba(34, 39, 31, 0.05) 48px
+    ),
+    linear-gradient(180deg, #e2e7e3 0%, var(--board) 30%, var(--board-deep) 100%);
+  color: var(--ink);
+  font-family: var(--serif);
+  padding: clamp(1rem, 3vw, 2.5rem) clamp(0.75rem, 4vw, 3rem) 8rem;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+.page a {
+  color: inherit;
+}
+
+.page a:focus-visible {
+  outline: 3px solid var(--stamp);
+  outline-offset: 3px;
+}
+
+/* ---------- Tombstone placard ---------- */
+
+.placard {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7),
+    0 28px 56px -28px rgba(34, 39, 31, 0.5);
+  padding: clamp(1.5rem, 5vw, 4rem);
+}
+
+/* Two punched binder holes down the left edge of the placard. */
+.placard::before,
+.placard::after {
+  content: "";
+  position: absolute;
+  left: 1.1rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background: var(--board);
+  box-shadow: inset 0 1px 3px rgba(34, 39, 31, 0.45);
+}
+
+.placard::before {
+  top: 18%;
+}
+
+.placard::after {
+  bottom: 18%;
+}
+
+.placardTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 0.9rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.fileStamp {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stamp);
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(2.6rem, 8.5vw, 6.2rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+}
+
+.role {
+  margin: 0.6rem 0 0;
+  font-size: clamp(1.25rem, 3vw, 1.9rem);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.intro {
+  margin: clamp(1.5rem, 3.5vw, 2.5rem) 0 0;
+  max-width: 34em;
+  font-size: clamp(1.2rem, 2.6vw, 1.65rem);
+  line-height: 1.45;
+}
+
+.extras {
+  margin: 1.1rem 0 0;
+  max-width: 62ch;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.tombstone {
+  margin: clamp(1.75rem, 4vw, 2.75rem) 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.tombstone > div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.tombstone dt {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pencil);
+  padding-top: 0.25rem;
+}
+
+.tombstone dd {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+.stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: clamp(1.5rem, 3.5vw, 2.25rem);
+}
+
+.stamp {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--stamp);
+  border: 2px solid var(--stamp);
+  border-radius: 3px;
+  padding: 0.65rem 1rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.stamp:hover {
+  background: var(--stamp);
+  color: var(--card);
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  max-width: 1080px;
+  margin: clamp(3rem, 7vw, 5.5rem) auto 0;
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.5rem;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 0.7rem;
+  margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+
+.sectionTag {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pencil);
+}
+
+.sectionHead h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4.5vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.sectionCount {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+
+/* ---------- Finding aid ---------- */
+
+.findingAid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  box-shadow: 0 18px 36px -24px rgba(34, 39, 31, 0.45);
+}
+
+.findingAid li + li {
+  border-top: 1px solid var(--rule-soft);
+}
+
+.findingAid a {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.95rem 1.25rem;
+  min-height: 44px;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.findingAid a:hover {
+  background: var(--card-shade);
+}
+
+.findingNo {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--stamp);
+  white-space: nowrap;
+}
+
+.findingTitle {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.findingDots {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 2px dotted var(--rule);
+  transform: translateY(-0.25rem);
+}
+
+.findingMeta {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+/* ---------- Object folders ---------- */
+
+.folders {
+  display: grid;
+  gap: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.folder {
+  scroll-margin-top: 1.5rem;
+}
+
+.folderTab {
+  display: inline-block;
+  margin: 0 0 -1px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--folder);
+  border: 1px solid var(--folder-edge);
+  border-bottom: none;
+  border-radius: 8px 14px 0 0;
+  padding: 0.55rem 1.4rem 0.7rem 1.1rem;
+  color: var(--ink-soft);
+}
+
+/* Tabs step across the folder tops like a real file drawer. */
+.tab0 .folderTab { margin-left: 2%; max-width: 98%; }
+.tab1 .folderTab { margin-left: 18%; max-width: 82%; }
+.tab2 .folderTab { margin-left: 34%; max-width: 66%; }
+.tab3 .folderTab { margin-left: 48%; max-width: 52%; }
+
+.folderSheet {
+  background: linear-gradient(180deg, #efe3c2 0, var(--folder) 3.2rem, #f3ead2 100%);
+  border: 1px solid var(--folder-edge);
+  box-shadow: 0 24px 44px -26px rgba(34, 39, 31, 0.55);
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.folderGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3.5vw, 2.5rem);
+  align-items: start;
+}
+
+.label {
+  background: var(--card);
+  border: 1px solid var(--rule-soft);
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+}
+
+.labelNo {
+  margin: 0 0 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pencil);
+}
+
+.objectTitle {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.02;
+  overflow-wrap: break-word;
+}
+
+.objectByline {
+  margin: 0.45rem 0 0;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.medium {
+  margin: 1.15rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule-soft);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.medium span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 0.3rem;
+}
+
+.seeAlso {
+  list-style: none;
+  margin: 1.15rem 0 0;
+  padding: 0;
+}
+
+.seeAlso li + li {
+  margin-top: 0.35rem;
+}
+
+.seeAlso a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--stamp);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.seeAlso a:hover {
+  color: var(--pencil);
+}
+
+/* Archival sleeve with corner mounts */
+.sleeve {
+  margin: 0;
+  background: rgba(253, 252, 247, 0.55);
+  border: 1px solid rgba(34, 39, 31, 0.22);
+  padding: clamp(0.7rem, 2vw, 1.1rem);
+}
+
+.sleeveImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule-soft);
+}
+
+.noPhoto {
+  display: grid;
+  place-items: center;
+  gap: 0.9rem;
+  aspect-ratio: 4 / 3;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 27px,
+      rgba(39, 75, 115, 0.12) 27px,
+      rgba(39, 75, 115, 0.12) 28px
+    ),
+    var(--card);
+  border: 1px solid var(--rule-soft);
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.noPhotoInitials {
+  font-size: clamp(2.6rem, 7vw, 4.4rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--stamp);
+  line-height: 1;
+}
+
+.noPhotoLine {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  line-height: 1.7;
+}
+
+.sleeveCaption {
+  margin-top: 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.folderBody {
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+  background: var(--card);
+  border: 1px solid var(--rule-soft);
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+}
+
+.folderBody p {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 1.08rem;
+  line-height: 1.68;
+}
+
+.folderBody p + p {
+  margin-top: 0.9rem;
+}
+
+/* ---------- Curatorial index cards ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.indexCard {
+  background:
+    linear-gradient(180deg, transparent 0, transparent 3.4rem, rgba(168, 58, 40, 0.55) 3.4rem, rgba(168, 58, 40, 0.55) calc(3.4rem + 1px), transparent calc(3.4rem + 1px)),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 30px,
+      rgba(39, 75, 115, 0.14) 30px,
+      rgba(39, 75, 115, 0.14) 31px
+    ),
+    var(--card);
+  border: 1px solid var(--rule);
+  box-shadow: 0 18px 36px -24px rgba(34, 39, 31, 0.45);
+  padding: 1.1rem clamp(1.1rem, 2.5vw, 1.75rem) 1.6rem;
+  transition: transform 200ms ease;
+}
+
+.indexCard:nth-child(odd) {
+  transform: rotate(-0.4deg);
+}
+
+.indexCard:nth-child(even) {
+  transform: rotate(0.35deg);
+}
+
+.indexCard:hover {
+  transform: rotate(0deg);
+}
+
+.cardLabel {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pencil);
+}
+
+.indexCard h3 {
+  margin: 0.85rem 0 0;
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.cardBody {
+  margin: 0.85rem 0 0;
+  font-size: 1.03rem;
+  line-height: 1.66;
+  color: var(--ink-soft);
+}
+
+.educationCard {
+  background-color: var(--card-shade);
+}
+
+/* ---------- Holdings index ---------- */
+
+.holdingsNote {
+  margin: 0 0 1.5rem;
+  max-width: 66ch;
+  font-size: 1.03rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.holdings {
+  list-style: none;
+  margin: 0;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  background: var(--card);
+  border: 1px solid var(--rule);
+  box-shadow: 0 18px 36px -24px rgba(34, 39, 31, 0.45);
+  columns: 3;
+  column-gap: 2.5rem;
+}
+
+.holdings li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  padding: 0.42rem 0;
+  break-inside: avoid;
+}
+
+.holdingNo {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--stamp);
+  white-space: nowrap;
+}
+
+.holdingName {
+  font-size: 1.02rem;
+  font-weight: 500;
+}
+
+.holdingCount {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--pencil);
+  white-space: nowrap;
+}
+
+/* ---------- Request slips ---------- */
+
+.slips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.slip {
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+  background: var(--card);
+  border: 1px dashed var(--ink-faint);
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.slip:hover {
+  border-color: var(--stamp);
+  background: var(--card-shade);
+}
+
+.slipNo {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stamp);
+}
+
+.slipTitle {
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.slipAction {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pencil);
+}
+
+/* ---------- Checkout card ---------- */
+
+.checkout {
+  max-width: 1080px;
+  margin: clamp(3rem, 7vw, 5.5rem) auto 0;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  box-shadow: 0 24px 48px -28px rgba(34, 39, 31, 0.5);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.checkout .stamps {
+  justify-content: center;
+}
+
+.checkoutName {
+  margin: 1rem 0 0;
+  font-size: clamp(2rem, 5.5vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.02;
+}
+
+.colophon {
+  margin: 1.75rem auto 0;
+  max-width: 62ch;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.75;
+  color: var(--ink-faint);
+}
+
+/* ---------- Responsive recomposition ---------- */
+
+@media (max-width: 860px) {
+  .folderGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cards,
+  .slips {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .holdings {
+    columns: 2;
+  }
+
+  .tab1 .folderTab { margin-left: 14%; }
+  .tab2 .folderTab { margin-left: 26%; }
+  .tab3 .folderTab { margin-left: 38%; }
+}
+
+@media (max-width: 560px) {
+  .placard::before,
+  .placard::after {
+    display: none;
+  }
+
+  .tombstone > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+
+  .holdings {
+    columns: 1;
+  }
+
+  .findingAid a {
+    flex-wrap: wrap;
+    gap: 0.3rem 0.8rem;
+  }
+
+  .findingDots {
+    display: none;
+  }
+
+  .findingMeta {
+    flex-basis: 100%;
+  }
+
+  .tab0 .folderTab,
+  .tab1 .folderTab,
+  .tab2 .folderTab,
+  .tab3 .folderTab {
+    margin-left: 0;
+  }
+
+  .indexCard:nth-child(odd),
+  .indexCard:nth-child(even) {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after {
+    transition: none;
+  }
+
+  .indexCard:nth-child(odd),
+  .indexCard:nth-child(even) {
+    transform: none;
+  }
+}

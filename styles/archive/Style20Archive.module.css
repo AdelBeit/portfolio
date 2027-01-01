@@ -1,0 +1,363 @@
+/* Style 20 — Photo doodle / second world.
+   Colour scenes stop at a clean cut; bare cream paper below,
+   one tiny felt-tip builder working in the margin. */
+
+.page {
+  --cream: #f6efdd;
+  --cream-deep: #efe3c8;
+  --ink: #1d2433;
+  --ink-soft: #3c4457;
+  --pen-red: #a92c20;
+  --teal: #2e7f96;
+  --maxw: 1240px;
+  background:
+    radial-gradient(1200px 500px at 50% -120px, rgba(233, 161, 59, 0.14), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(29, 36, 51, 0.016) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, rgba(29, 36, 51, 0.012) 0 1px, transparent 1px 7px),
+    var(--cream);
+  color: var(--ink);
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: clip;
+  padding: 0 0 150px;
+}
+
+.page * { box-sizing: border-box; }
+
+.page a { color: var(--ink); }
+.page a:focus-visible {
+  outline: 3px solid var(--pen-red);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- scenes and the cut ---------- */
+.sceneWrap {
+  position: relative;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  overflow: hidden;
+  /* the clean cut: one straight edge, a hairline of shadow on the paper */
+  border-bottom: 3px solid var(--ink);
+  box-shadow: 0 10px 18px -14px rgba(29, 36, 51, 0.55);
+  background: var(--teal);
+}
+.sceneWrap::after {
+  /* photographic grain, kept inside the picture only */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 90% at 50% 40%, transparent 62%, rgba(20, 26, 40, 0.22));
+  mix-blend-mode: overlay;
+}
+.sceneSvg { display: block; width: 100%; height: auto; }
+.hero .sceneSvg { aspect-ratio: 1200 / 540; }
+.strip .sceneSvg { aspect-ratio: 1200 / 380; }
+.colophon .sceneSvg { aspect-ratio: 1200 / 200; }
+
+.sceneCaption {
+  position: absolute;
+  left: 14px;
+  bottom: 10px;
+  z-index: 2;
+  margin: 0;
+  padding: 4px 10px;
+  background: rgba(246, 239, 221, 0.92);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.strip { margin: 0; }
+.strip .sceneCaption { position: static; background: none; padding: 8px 2px 0; color: var(--ink-soft); }
+
+.photoPrint {
+  position: absolute;
+  z-index: 2;
+  right: 6%;
+  top: 12%;
+  width: min(42%, 460px);
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: #fffdf6;
+  padding: 10px 10px 26px;
+  box-shadow: 0 14px 30px rgba(20, 26, 40, 0.35);
+  transform: rotate(1.2deg);
+}
+
+/* ---------- doodles ---------- */
+.doodleSvg { display: block; width: 100%; height: auto; overflow: visible; }
+.penStroke { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.builder { stroke: var(--ink); stroke-width: 4.5; }
+.aside {
+  font-family: Caveat, "Segoe Script", cursive;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--pen-red);
+  margin: 0;
+  line-height: 1.15;
+}
+.heroDoodleWrap {
+  position: relative;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.heroDoodleWrap .doodleSvg { max-height: 170px; }
+.heroAside { position: absolute; right: 5%; top: 18px; transform: rotate(-2deg); max-width: 240px; }
+
+.doodleFigure { margin: 0; text-align: center; }
+.doodleFigure .doodleSvg { max-width: 340px; margin: 0 auto; }
+.doodleFigure .aside { transform: rotate(-1.5deg); }
+
+/* ---------- hero text on bare paper ---------- */
+.heroText {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 8px 24px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 24px 56px;
+}
+.role {
+  margin: 0 0 6px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: var(--pen-red);
+}
+.name {
+  margin: 0;
+  font-size: clamp(3rem, 9.5vw, 7.2rem);
+  line-height: 0.94;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.name span { display: block; }
+.intro { font-size: clamp(1.15rem, 2.2vw, 1.5rem); line-height: 1.4; margin: 20px 0 0; max-width: 34ch; }
+.heroSide { min-width: 0; }
+.extras { line-height: 1.65; color: var(--ink-soft); margin: 6px 0 18px; font-size: 1rem; }
+.contacts { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.contacts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 3px solid var(--ink);
+}
+.contacts a:hover { color: var(--pen-red); border-bottom-color: var(--pen-red); }
+.marginNote {
+  margin: 16px 0 0;
+  font-family: Caveat, "Segoe Script", cursive;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  transform: rotate(-1deg);
+}
+.indexLabel {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pen-red);
+  margin: 0 0 10px;
+}
+.keywordIndex {
+  max-width: var(--maxw);
+  margin: 34px auto 0;
+  padding: 18px 24px 4px;
+  border-top: 2px dashed rgba(29, 36, 51, 0.35);
+}
+.keywordIndex ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px 28px;
+  font-size: 0.95rem;
+}
+.keywordIndex li span { color: var(--pen-red); font-weight: 800; margin-right: 8px; font-size: 0.8rem; }
+
+/* ---------- sections / projects ---------- */
+.section { max-width: var(--maxw); margin: 0 auto; padding: 72px 24px 0; }
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 32px;
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 12px;
+  margin-bottom: 40px;
+}
+.sectionHead h2 { margin: 0; font-size: clamp(1.9rem, 4.5vw, 3.2rem); font-weight: 800; letter-spacing: -0.015em; }
+
+.project { margin-bottom: 76px; }
+.projectBody {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 12px 48px;
+  align-items: start;
+  padding-top: 10px;
+}
+.projectBodyFlip .doodleFigure { order: 2; }
+.projectText h3 { margin: 0 0 12px; font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 800; }
+.projectText p { line-height: 1.65; color: var(--ink-soft); margin: 0 0 14px; max-width: 62ch; font-size: 1.02rem; }
+.stackLine { font-size: 0.95rem !important; color: var(--ink) !important; }
+.stackLine .indexLabel { display: inline; margin-right: 6px; }
+.projectLinks { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 6px; }
+.projectLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  font-weight: 800;
+  text-decoration: none;
+  border: 2.5px solid var(--ink);
+  background: var(--cream);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.projectLinks a:hover { color: var(--pen-red); border-color: var(--pen-red); box-shadow: 3px 3px 0 var(--pen-red); }
+
+/* ---------- journal ---------- */
+.journal {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px 44px;
+  background: repeating-linear-gradient(0deg, transparent 0 31px, rgba(46, 127, 150, 0.18) 31px 32px);
+  padding: 8px 4px 24px;
+}
+.journalEntry h3 {
+  margin: 0 0 14px;
+  font-family: Caveat, "Segoe Script", cursive;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--pen-red);
+}
+.journalEntry p { line-height: 2; margin: 0 0 12px; color: var(--ink); font-size: 1rem; }
+.educationStamp {
+  grid-column: 1 / -1;
+  justify-self: start;
+  border: 3px double var(--pen-red);
+  padding: 18px 26px;
+  transform: rotate(-1.2deg);
+  max-width: 460px;
+  background: rgba(246, 239, 221, 0.7);
+}
+.educationStamp strong { font-size: 1.3rem; display: block; }
+.educationStamp p { margin: 4px 0; color: var(--ink-soft); line-height: 1.5; }
+.educationStamp .doodleSvg { max-width: 180px; }
+
+/* ---------- stack index ---------- */
+.stackIndex {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 32px;
+  font-size: 1.02rem;
+  font-weight: 500;
+}
+.stackIndex li { border-bottom: 1.5px dotted rgba(29, 36, 51, 0.4); padding-bottom: 6px; }
+.stackIndex li span { color: var(--pen-red); font-weight: 800; font-size: 0.8rem; margin-right: 10px; }
+.stackIndex li em { font-style: normal; color: var(--pen-red); font-weight: 800; margin-left: 10px; }
+
+/* ---------- postcards ---------- */
+.postcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; }
+.postcard {
+  background: #fdf8ea;
+  border: 2px solid rgba(29, 36, 51, 0.25);
+  box-shadow: 0 16px 34px -22px rgba(29, 36, 51, 0.5);
+  padding-bottom: 22px;
+}
+.postcard:nth-child(odd) { transform: rotate(-0.8deg); }
+.postcard:nth-child(even) { transform: rotate(0.8deg); }
+.postcardStrip { position: relative; overflow: hidden; border-bottom: 3px solid var(--ink); }
+.postcardStrip .sceneSvg { aspect-ratio: 600 / 120; }
+.stamp {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 46px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  border: 2px dashed var(--pen-red);
+  color: var(--pen-red);
+  font-weight: 800;
+  transform: rotate(4deg);
+}
+.postcardTitle {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 18px 24px 6px;
+  font-family: Caveat, "Segoe Script", cursive;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.postcardTitle:hover { color: var(--pen-red); text-decoration: underline; text-underline-offset: 4px; }
+.postcard .aside { padding: 0 24px; font-size: 1.3rem; }
+
+/* ---------- colophon ---------- */
+.colophon { margin-top: 84px; }
+.colophonText {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 22px 24px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 48px;
+  align-items: center;
+  justify-content: space-between;
+}
+.colophonText p { margin: 0; line-height: 1.6; max-width: 52ch; }
+
+/* gentle bob for the builder, nothing essential moves */
+@media (prefers-reduced-motion: no-preference) {
+  .doodleFigure .doodleSvg { animation: s20bob 3.2s ease-in-out infinite; }
+  @keyframes s20bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2.5px); }
+  }
+  .contacts a, .projectLinks a, .postcardTitle { transition: color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .heroText { grid-template-columns: 1fr; }
+  .journal { grid-template-columns: 1fr; }
+  .keywordIndex ol, .stackIndex { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .postcards { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .projectBody { grid-template-columns: 1fr; }
+  .projectBodyFlip .doodleFigure { order: 0; }
+  .heroAside { position: static; margin-top: 4px; }
+  .photoPrint { width: 58%; top: 8%; right: 4%; padding: 6px 6px 16px; }
+  .section { padding-top: 52px; }
+  .project { margin-bottom: 56px; }
+}
+@media (max-width: 380px) {
+  .keywordIndex ol, .stackIndex { grid-template-columns: 1fr; }
+  .name { font-size: 2.7rem; }
+  .sceneCaption { font-size: 0.66rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page *, .page *::before, .page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .postcard, .educationStamp, .photoPrint, .aside, .marginNote { transform: none; }
+}

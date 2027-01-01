@@ -1,0 +1,626 @@
+/* Style 19, Visible grid (Path A).
+   One ink on white stock. Five big square cells across; heavy lines
+   run off the trim, complete over the greyed photograph fields and
+   cutting through the giant light type. Elsewhere the lattice ends
+   and only the lines that cut the type, and full-bleed rules, run on.
+   No margin kept all round, no frame, no second colour. */
+
+.page {
+  --paper: #f3f3f1;
+  --ink: #151515;
+  --cell: 20vw;
+  --line: clamp(3px, 0.42vw, 6px);
+  --edge: 2vw;
+  --ox: calc(var(--cell) * -0.38);
+  --oy: calc(var(--cell) * -0.62);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Geist", "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  isolation: isolate;
+  padding-bottom: 10rem;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+.page a {
+  color: inherit;
+}
+
+.page a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Hero: title on the lines */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--ink) var(--line), transparent var(--line)),
+    linear-gradient(to bottom, var(--ink) var(--line), transparent var(--line));
+  background-size: var(--cell) var(--cell);
+  background-position: var(--ox) var(--oy);
+}
+
+/* Greyed photograph field: left edge on a grid line (2.62 cells),
+   top edge on a grid line (0.38 cells), two cells tall,
+   running off the right trim. */
+.heroField {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--cell) * 2.62);
+  top: calc(var(--cell) * 0.38);
+  right: 0;
+  height: calc(var(--cell) * 2);
+}
+
+.greyed {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(0.52) brightness(1.28);
+}
+
+.heroType {
+  position: relative;
+  z-index: 2;
+  padding: calc(var(--cell) * 0.52) var(--edge) 0;
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(58px, 12.4vw, 196px);
+  font-weight: 300;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.name span {
+  display: block;
+}
+
+.role {
+  margin: calc(var(--cell) * 0.34) 0 0 calc(var(--cell) * 0.62);
+  font-size: clamp(32px, 5.6vw, 86px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* Small facts gathered in one place: a solid block along the trim
+   carrying contacts and counts reversed out. */
+.heroStrip,
+.colophon {
+  position: relative;
+  z-index: 4;
+  margin-top: auto;
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 32px;
+  padding: 10px var(--edge);
+}
+
+.stripLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+
+.stripLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.stripFacts {
+  margin: 0;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.heroStrip a:focus-visible,
+.colophon a:focus-visible {
+  outline-color: var(--paper);
+}
+
+/* Intro */
+
+.intro {
+  border-top: var(--line) solid var(--ink);
+  padding: calc(var(--cell) * 0.5) var(--edge) calc(var(--cell) * 0.62);
+}
+
+.introSentence {
+  margin: 0;
+  max-width: 38ch;
+  font-size: clamp(26px, 3.4vw, 48px);
+  font-weight: 300;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.introExtras {
+  margin: 40px 0 0 calc(var(--cell) * 1);
+  max-width: 62ch;
+  font-size: 17px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* Sections */
+
+.section {
+  border-top: var(--line) solid var(--ink);
+}
+
+/* The band the lines cut: verticals at the cell pitch and one
+   horizontal through the letters, wherever it falls. */
+.sectionBand,
+.projectBand {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--cell) * 0.3) var(--edge) calc(var(--cell) * 0.22);
+}
+
+.sectionBand::after,
+.projectBand::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--ink) var(--line), transparent var(--line)),
+    linear-gradient(
+      to bottom,
+      transparent calc(58% - var(--line) / 2),
+      var(--ink) calc(58% - var(--line) / 2),
+      var(--ink) calc(58% + var(--line) / 2),
+      transparent calc(58% + var(--line) / 2)
+    );
+  background-size: var(--cell) 100%, 100% 100%;
+  background-position: var(--ox) 0, 0 0;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: clamp(52px, 8vw, 124px);
+  font-weight: 300;
+  line-height: 0.96;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+.sectionHead {
+  margin-bottom: calc(var(--cell) * 0.1);
+}
+
+.sectionMeta {
+  margin: 0;
+  padding: 14px var(--edge) 0;
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Projects */
+
+.project {
+  border-top: var(--line) solid var(--ink);
+  margin-top: calc(var(--cell) * 0.5);
+}
+
+.project:first-child {
+  margin-top: calc(var(--cell) * 0.42);
+}
+
+.projectBand {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--cell) * 0.24);
+  padding-top: calc(var(--cell) * 0.2);
+  padding-bottom: calc(var(--cell) * 0.16);
+}
+
+.projectNumber {
+  font-size: clamp(28px, 3.4vw, 52px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.projectTitle {
+  margin: 0;
+  font-size: clamp(38px, 5.4vw, 82px);
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.projectBody {
+  display: grid;
+  align-items: start;
+  margin-top: calc(var(--cell) * 0.24);
+}
+
+.figureWide {
+  grid-template-columns: calc(var(--cell) * 3) 1fr;
+}
+
+.figureNarrow {
+  grid-template-columns: calc(var(--cell) * 2) 1fr;
+}
+
+.projectFlip.figureWide {
+  grid-template-columns: 1fr calc(var(--cell) * 3);
+}
+
+.projectFlip.figureNarrow {
+  grid-template-columns: 1fr calc(var(--cell) * 2);
+}
+
+.projectFlip .figure {
+  order: 2;
+}
+
+.projectFlip .projectText {
+  order: 1;
+}
+
+.figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.figureField {
+  position: relative;
+  overflow: hidden;
+}
+
+.figureWide .figureField {
+  aspect-ratio: 3 / 2;
+}
+
+.figureNarrow .figureField {
+  aspect-ratio: 1 / 1;
+}
+
+.figureField::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--ink) var(--line), transparent var(--line)),
+    linear-gradient(to bottom, var(--ink) var(--line), transparent var(--line));
+  background-size: var(--cell) var(--cell);
+  background-position: var(--ox) var(--oy);
+}
+
+.caption {
+  padding: 10px var(--edge) 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* No screenshot: a solid block carrying the stack count reversed
+   out, one bar per tool. Never a free square for balance. */
+.figureBlock {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.blockCount {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--edge);
+}
+
+.blockNumber {
+  font-size: clamp(72px, 9vw, 144px);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+.blockWord {
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+.blockBars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.blockBar {
+  width: 26px;
+  height: var(--line);
+  background: var(--paper);
+}
+
+.projectText {
+  min-width: 0;
+  padding: 6px var(--edge) 0 calc(var(--cell) * 0.24);
+}
+
+.projectFlip .projectText {
+  padding: 6px calc(var(--cell) * 0.24) 0 var(--edge);
+}
+
+.projectPara {
+  margin: 0 0 18px;
+  max-width: 60ch;
+  font-size: 18px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.stackLine {
+  margin: 26px 0 0;
+  max-width: 60ch;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.stackLabel {
+  font-weight: 700;
+}
+
+.projectLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 30px;
+  margin-top: 10px;
+}
+
+.projectLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
+
+/* About */
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 5fr 4fr 3fr;
+  gap: calc(var(--cell) * 0.24);
+  padding: calc(var(--cell) * 0.34) var(--edge) 0;
+  align-items: start;
+}
+
+.aboutColumn:nth-child(2) {
+  margin-top: calc(var(--cell) * 0.5);
+}
+
+.aboutColumn:nth-child(3) {
+  margin-top: calc(var(--cell) * 1);
+}
+
+.aboutPara {
+  margin: 0 0 18px;
+  font-size: 17px;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.education {
+  margin: calc(var(--cell) * 0.5) 0 0;
+  border-top: var(--line) solid var(--ink);
+  padding: 20px var(--edge) calc(var(--cell) * 0.42);
+  font-size: clamp(22px, 2.8vw, 40px);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.educationLabel {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Tools */
+
+.toolList {
+  margin: 0;
+  padding: calc(var(--cell) * 0.34) var(--edge) calc(var(--cell) * 0.5);
+  font-size: clamp(28px, 4vw, 58px);
+  font-weight: 300;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/* Writing */
+
+.blogList {
+  list-style: none;
+  margin: calc(var(--cell) * 0.34) 0 calc(var(--cell) * 0.5);
+  padding: 0;
+}
+
+.blogLink {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 32px;
+  border-top: var(--line) solid var(--ink);
+  padding: 22px var(--edge);
+  font-size: clamp(26px, 3.8vw, 54px);
+  font-weight: 300;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+  text-wrap: balance;
+}
+
+.blogList li:last-child .blogLink {
+  border-bottom: var(--line) solid var(--ink);
+}
+
+.blogLink span:first-child {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.colophon {
+  margin-top: 0;
+}
+
+/* States */
+
+@media (hover: hover) and (pointer: fine) {
+  .stripLink,
+  .projectLink {
+    transition: text-decoration-thickness 150ms ease;
+  }
+
+  .stripLink:hover,
+  .projectLink:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  .blogLink {
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .blogLink:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+.stripLink:active,
+.projectLink:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after {
+    transition: none !important;
+  }
+
+  .stripLink:active,
+  .projectLink:active {
+    transform: none;
+  }
+}
+
+/* Recomposition */
+
+@media (max-width: 900px) {
+  .page {
+    --cell: 25vw;
+    --line: 3px;
+    --edge: 4vw;
+  }
+
+  .heroField {
+    left: calc(var(--cell) * 1.62);
+    top: calc(var(--cell) * 2.38);
+    height: calc(var(--cell) * 2);
+  }
+
+  .name {
+    font-size: clamp(52px, 14.6vw, 110px);
+  }
+
+  .role {
+    font-size: clamp(30px, 8.4vw, 56px);
+  }
+
+  .introExtras {
+    margin-left: 0;
+  }
+
+  .projectBody,
+  .figureWide,
+  .figureNarrow,
+  .projectFlip.figureWide,
+  .projectFlip.figureNarrow {
+    grid-template-columns: 1fr;
+  }
+
+  .projectFlip .figure {
+    order: 1;
+  }
+
+  .projectFlip .projectText {
+    order: 2;
+  }
+
+  .figureWide .figureField,
+  .figureNarrow .figureField {
+    aspect-ratio: 2 / 1;
+  }
+
+  .projectText,
+  .projectFlip .projectText {
+    padding: 20px var(--edge) 0;
+  }
+
+  .aboutGrid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .aboutColumn:nth-child(2),
+  .aboutColumn:nth-child(3) {
+    margin-top: 0;
+  }
+
+  .blogLink {
+    gap: 16px;
+  }
+}
